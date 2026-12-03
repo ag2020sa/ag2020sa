@@ -9,7 +9,12 @@
   window.__sim = sim;
   function add(mint, vSol, opts = {}) { sim.set(mint, Object.assign({ vSol, vol: [], buys: [], sells: [], amm: false, liq: 0, hot: Math.random() < 0.4 }, opts)); }
   class FakeWS {
-    constructor(url) { this.url = url; setTimeout(() => { this.onopen && this.onopen(); this.loop(); }, 60); }
+    constructor(url) {
+      this.url = url; this.readyState = 0;
+      // بث سولانا غير محاكى هنا: اتصال صامت (لا تأكيد للاشتراكات) فتعمل الصفحة بمصادرها الاحتياطية
+      if (!String(url).includes('pumpportal')) { setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
+      setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.loop(); }, 60);
+    }
     send() {} close() {}
     emit(o) { this.onmessage && this.onmessage({ data: JSON.stringify(o) }); }
     loop() {
