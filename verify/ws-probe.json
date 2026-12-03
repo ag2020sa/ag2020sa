@@ -1,0 +1,1253 @@
+{
+  "ranAt": "2026-12-03T19:29:26.939Z",
+  "seconds": 150,
+  "target": "https://ag2020sa.github.io/ag2020sa/",
+  "launchesOnChain": 62,
+  "pumpportal": {
+    "opened": true,
+    "truth": 62,
+    "hit": 23,
+    "pct": 37,
+    "latencySec": {
+      "n": 23,
+      "median": 0.83,
+      "p90": 1.18,
+      "max": 1.91
+    }
+  },
+  "coinsDiscovered": 69,
+  "discoveredFirstBy": {
+    "wss://solana-rpc.publicnode.com": 52,
+    "pumpportal": 17
+  },
+  "sample": {
+    "coins": 30,
+    "tradesOnChain": 1545
+  },
+  "endpoints": [
+    {
+      "url": "wss://solana-rpc.publicnode.com",
+      "ws": {
+        "main": {
+          "opened": true,
+          "openMs": 47,
+          "error": null,
+          "closes": []
+        },
+        "trade": {
+          "opened": true,
+          "openMs": 101,
+          "error": null,
+          "closes": []
+        },
+        "acct": {
+          "opened": true,
+          "openMs": 150,
+          "error": null,
+          "closes": []
+        },
+        "prog": {
+          "opened": true,
+          "openMs": 208,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 61,
+              "code": 1005,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": true,
+          "openMs": 258,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 21,
+              "code": 1005,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 692,
+      "createsProcessed": {
+        "sub": "ok",
+        "notes": 142,
+        "truth": 62,
+        "hit": 60,
+        "pct": 97,
+        "latencySec": {
+          "n": 60,
+          "median": 0.86,
+          "p90": 1.18,
+          "max": 1.42
+        }
+      },
+      "createsConfirmed": {
+        "sub": "ok",
+        "notes": 73,
+        "truth": 62,
+        "hit": 62,
+        "pct": 100,
+        "latencySec": {
+          "n": 62,
+          "median": 0.98,
+          "p90": 1.34,
+          "max": 1.38
+        }
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 63,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 1224,
+        "kbPerSec": 4.5,
+        "sampleNotesVsTrades": 0.49
+      },
+      "programCurves": {
+        "sub": "ok",
+        "notes": 1417,
+        "perSec": 23.6,
+        "kbPerSec": 14.7
+      },
+      "programAllLogs": {
+        "sub": "ok",
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://api.mainnet-beta.solana.com",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 0.3,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 0.3,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 0.4,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 0.9,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 0.6,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana.drpc.org",
+      "ws": {
+        "main": {
+          "opened": true,
+          "openMs": 470,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 0.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": true,
+          "openMs": 620,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 1.7,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": true,
+          "openMs": 801,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 1.7,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": true,
+          "openMs": 2103,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 2.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": true,
+          "openMs": 1662,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 1.7,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 1,
+        "firstErr": "{\"message\":\"method is not available on free plan\",\"code\":35}",
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 1,
+        "firstErr": "{\"message\":\"method is not available on free plan\",\"code\":35}",
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": "{\"message\":\"method is not available on free plan\",\"code\":35}",
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": "{\"message\":\"method is not available on free plan\",\"code\":35}",
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana.api.onfinality.io/public-ws",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": true,
+          "openMs": 3002,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 11.1,
+              "code": 1008,
+              "reason": "Subscription rate limit exceeded"
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": true,
+          "openMs": 4552,
+          "error": null,
+          "closes": [
+            {
+              "atSec": 20,
+              "code": 1005,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [
+        "{\"code\":-32093,\"message\":\"Subscription rate limit exceeded. Please reduce the frequency of subscription requests.\"}"
+      ],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 2,
+        "subsErr": 4,
+        "firstErr": "{\"code\":-32029,\"message\":\"Too Many Requests, Please apply an OnFinality API key or contact us to receive a higher rate limit\"}",
+        "okTx": 4,
+        "failedTx": 0,
+        "tradeEvents": 4,
+        "kbPerSec": 0.1,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 2,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": "{\"code\":-32029,\"message\":\"Too Many Requests, Please apply an OnFinality API key or contact us to receive a higher rate limit\"}",
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana-mainnet.public.blastapi.io",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.7,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana-mainnet.rpc.extrnode.com",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.9,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana.blockpi.network/v1/ws/public",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 5.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.7,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.9,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://rpc.ankr.com/solana/ws",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 1.4,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.8,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.2,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://solana.rpc.subquery.network/public",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.3,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 4.4,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    },
+    {
+      "url": "wss://endpoints.omniatech.io/v1/ws/sol/mainnet/public",
+      "ws": {
+        "main": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.9,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "trade": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 2.8,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "acct": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 1.5,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "prog": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 5.1,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        },
+        "all": {
+          "opened": false,
+          "openMs": null,
+          "error": "ws error",
+          "closes": [
+            {
+              "atSec": 3.6,
+              "code": 1006,
+              "reason": ""
+            }
+          ]
+        }
+      },
+      "connErrors": [],
+      "slots": 0,
+      "createsProcessed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "createsConfirmed": {
+        "sub": null,
+        "notes": 0,
+        "truth": 62,
+        "hit": 0,
+        "pct": 0,
+        "latencySec": null
+      },
+      "perCoinLogs": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "okTx": 0,
+        "failedTx": 0,
+        "tradeEvents": 0,
+        "kbPerSec": 0,
+        "kbPerSecLast30": 0,
+        "subsAtEnd": 0,
+        "sampleCoverage": {
+          "truth": 1545,
+          "hit": 0,
+          "pct": 0,
+          "latencySec": null
+        }
+      },
+      "perCoinAccount": {
+        "subsSent": 69,
+        "subsOk": 0,
+        "subsErr": 0,
+        "firstErr": null,
+        "notes": 0,
+        "kbPerSec": 0,
+        "sampleNotesVsTrades": 0
+      },
+      "programCurves": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "kbPerSec": 0
+      },
+      "programAllLogs": {
+        "sub": null,
+        "notes": 0,
+        "perSec": 0,
+        "failedPct": null,
+        "kbPerSec": 0
+      }
+    }
+  ]
+}
