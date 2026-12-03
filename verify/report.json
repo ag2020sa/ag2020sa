@@ -1,0 +1,481 @@
+{
+  "ranAt": "2026-12-03T16:02:31.182Z",
+  "minutes": 9,
+  "target": "http://localhost:8787/",
+  "hosting": {
+    "url": "https://rawcdn.githack.com/ag2020sa/ag2020sa/1c9d1e1879ec5f2c99ba1d0dec094a246754bb96/index.html",
+    "ok": false
+  },
+  "errors": [
+    "hosted page did not start (https://rawcdn.githack.com/ag2020sa/ag2020sa/1c9d1e1879ec5f2c99ba1d0dec094a246754bb96/index.html); html=<!DOCTYPE html><html lang=\"en\"><head>\n\n<meta charset=\"utf-8\">\n<title>External Content Notice | rawgit.hack</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"desc",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "coins": {
+    "total": 62,
+    "curve": 60,
+    "amm": 2,
+    "bySource": {
+      "pp": 62
+    },
+    "withDexData": 0,
+    "withUniqueBuyers": 0
+  },
+  "completeness": {
+    "chainCreatesSinceOpen": 238,
+    "receivedByPage": 57,
+    "missing": [
+      {
+        "sig": "4YBpBz4zt6Pzb669enhfqrdF4C3KxrbUGihjFPrVwcdi4KoEMv7Yv1PNJXxc23rKRiCn7nzki5mK1BwL2D7fWXxr",
+        "t": 1796313664000
+      },
+      {
+        "sig": "WkfQNt1jfZCH3SMtQbvRShphnhEGFSuY58ygmcEA6hYMbKp8gG8KR1Fg6FGcqJbDhuHauqewQctF9BPPKNK64vQ",
+        "t": 1796313654000
+      },
+      {
+        "sig": "QjHiY6hmwcUbqHdJ1AAU92j2WbNCwdGpePf3sCtWzyE3ZaM43hmHaaZZpW6LEX1921dQ8UMH76zEUU6ZEsD4oDd",
+        "t": 1796313650000
+      },
+      {
+        "sig": "V9GRGrMyDKQEauB8Sf5XHZ75G4eQzamxgNt5YHxMCPCkLH5w1w5xoq3bWcUyyHuHdiGL94MoqraZkLuYeJ6ZWQN",
+        "t": 1796313649000
+      },
+      {
+        "sig": "2pcAWPV22UDPYUYUAmDTdguut4T37hpsSfHCGeBEcwiwqYJHh2mcjzKGbUMRN82Utiw1gtpvbMuucL6gfCtRYqBK",
+        "t": 1796313648000
+      },
+      {
+        "sig": "3wjQpgA73HF5PPboZnjk4HShogVDLUR9r9DEhuzo6CpyQmXhQNG8VoJ8AHHMijsDRUtaP8Ti1dCSp26nBRYwZmYG",
+        "t": 1796313647000
+      },
+      {
+        "sig": "35cQS5BWKJg2hUxddVzm7mGZ7FkN6LnxYvgcsWmTxww3VnUBAYjqAwdwh45SFgCM19bfEzEoLfZHGKakn2GBPtjn",
+        "t": 1796313647000
+      },
+      {
+        "sig": "t63NEFWfWJmw8Xu5JHXmYV32osoGkvCbxTKqYwAfVQnmRk84hq9CXSaBcEhK7UVXgKWSm8aVBhmtC4Y1Gb1txFg",
+        "t": 1796313644000
+      },
+      {
+        "sig": "3m9Fzft3VfU7VDWq5oTZcY1X5M5yTKBmeqDjjCKdnYqaGCTpjxaZ1rYEnYBPhus1vdVPM53VyVj1KyBwkb4kyjbQ",
+        "t": 1796313644000
+      },
+      {
+        "sig": "4n2XtEsfUM9jgkFVBUfRLvNngT5vemFbM9RTgkmKEc4oSqQ4atCZukS6QY92jvKrS5M1xRqwyJY3RnnE13Z95u1W",
+        "t": 1796313643000
+      },
+      {
+        "sig": "3Ds1pEyL79NMQujrn9SxuSQU6nsEeZFd4Ue92NHwf2spAVuV5S2cx6NMqSmuEWDaJshS9RMJGvDTUtEEKJy34psy",
+        "t": 1796313640000
+      },
+      {
+        "sig": "2CyPCD5d1vad4rkLMvcgaua3GHVv2J1zjCEvHqfq5omBq72yzJ5wYrwYi2sTyydqput6tyLKMTJjXskZBx8c4C8b",
+        "t": 1796313639000
+      },
+      {
+        "sig": "4Ym1HfVcg2hMbf5au7ssHjXshM5qH6U8s6QZwHY4PiVx9BjsiuqeJjJyBdM4iUwSHVXorYJ5WVjJDZAJ4iPmQUG1",
+        "t": 1796313637000
+      },
+      {
+        "sig": "2XCkxUsqV3LbuQ5YPpVpbtUL4x3LkjJG8pPao6U2yscXG1agC5sBwtq4LM2VQnHtKgVKQ9tZ7koQexGL3H38TfzB",
+        "t": 1796313634000
+      },
+      {
+        "sig": "3xhii5RJDmti5726u9zKLEo97kc69FhYaXFnE94fZ4xy5dxbLNdfhDQ5Wy4APEN8MrMJLZQAP6wur9EeKDjHf8Sj",
+        "t": 1796313634000
+      },
+      {
+        "sig": "2pUiSoa7sEPisNcHqtqg1NTgWbNdvD1sNMS9Ka7THk4BTmvobKU7WmwqLMQCNwqNp6MzHfy7NbYHzsMd4Zg9KFg5",
+        "t": 1796313632000
+      },
+      {
+        "sig": "2PtNvRA9er3LPYV71GFaNwqCjqUuzh4nt86QANqQ6xe8gWPXx3aApg3aReoGe6D4y8zx3Ch5LMEkxvra2KMeu726",
+        "t": 1796313626000
+      },
+      {
+        "sig": "2SUxYfS92kg2xBkLKSEZqPvbGXqKvuCChp9v3YAd8Bx3N4r8Nyob3PnhTJqZh6HaDocomhDbuzyq7my7hji6bfNm",
+        "t": 1796313625000
+      },
+      {
+        "sig": "2UGDAB1JFQzyLu6for2ErvamrUdG42PGzc6V63tPvK4LEh21cekB5HUbp5ptUg1amqYfK6ajopATYsKJoCXgLiUx",
+        "t": 1796313605000
+      },
+      {
+        "sig": "5YuH1kZnTxaZszuURL6XhbBmdenMkpku97ZouxH6niudCUpBiBSVgQXbMs4uvNXK1V3avZKxJqycBRb1viABqeBL",
+        "t": 1796313602000
+      }
+    ]
+  },
+  "realLiquidity": {
+    "compared": 45,
+    "medianRelErr": 0.8270221077364851,
+    "within2pct": 0,
+    "within10pct": 1,
+    "sample": [
+      {
+        "mint": "5jQxaUPKSEroQ9Vhi4d7VtioBdtxSTAFbGLUUz3SyvVV",
+        "name": "Prawns",
+        "page": 0,
+        "chain": 0,
+        "diff": 0,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": -29.993883916
+      },
+      {
+        "mint": "DaEnaWCdsiUc4VVqDACCkqky2mDFBttzP2fuUqsRpump",
+        "name": "Lamportfolio",
+        "page": 3.0832476869999823,
+        "chain": 4e-9,
+        "diff": 3.0832476829999824,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 4.000000330961484e-9
+      },
+      {
+        "mint": "431a6PRx1F4h4iCSR3Gd7Q5ifBsxPVa9srZGr9VAkG3A",
+        "name": "DID",
+        "page": 0,
+        "chain": 0,
+        "diff": 0,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": -27.801308131
+      },
+      {
+        "mint": "FLS71PQemMBhfteSurtqDzWWnfKadXHjSHBxs5Gapump",
+        "name": "Chinese Intelligence Asset",
+        "page": 0.9876543189999758,
+        "chain": 0.033936005,
+        "diff": 0.9537183139999758,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.033936005000001046
+      },
+      {
+        "mint": "3A3mLgAM4SfiinxWKR2WsGgdQ7pmpf9ZWEcY1zLApump",
+        "name": "World",
+        "page": 0.059259257999976,
+        "chain": 0.547056561,
+        "diff": -0.487797303000024,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.5470565610000016
+      },
+      {
+        "mint": "4RtaR6wDiPcCAi9ruM5esbGuabsZ5VMDQJExwUXFxU2B",
+        "name": "It’s Not Over",
+        "page": 2.201638148080825,
+        "chain": 8e-9,
+        "diff": 2.2016381400808247,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 8.000000661922968e-9
+      },
+      {
+        "mint": "5CY5WMQqVUTBfSTNamWgc5HfeJ7oyNDgGs5ohHcfpump",
+        "name": "Official Barron Trump",
+        "page": 9.876543207999966,
+        "chain": 16.56670885,
+        "diff": -6.690165642000036,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 16.566708849999998
+      },
+      {
+        "mint": "7XsaPHkXyUcXwvJXPx8Dazk8EeSezjsyoX7ec1VLpump",
+        "name": "Impeach Trump ",
+        "page": 9.876543207999966,
+        "chain": 8.571162508,
+        "diff": 1.305380699999965,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 8.571162508
+      },
+      {
+        "mint": "DRr4vXPw9JiqDKp54m8up2Fbj4a3PhzPTYQSEGDqkmQi",
+        "name": "Jensen's Chinese Lover",
+        "page": 0,
+        "chain": 0,
+        "diff": 0,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": -27.801308131
+      },
+      {
+        "mint": "BFhdR7ccbMTEuwvRXcm9gysG1mxJhPoeALbeJCs7pump",
+        "name": "Impeach Trump Again",
+        "page": 0.6903703689999894,
+        "chain": 0.000522988,
+        "diff": 0.6898473809999894,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.0005229880000001685
+      },
+      {
+        "mint": "KDQCwfpDshUrRwtMy5RMrvqsBPFwDmd48CEQL9Xpump",
+        "name": "Impeach Trump Again",
+        "page": 0.95802468999997,
+        "chain": 0.000128097,
+        "diff": 0.95789659299997,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.0001280970000010484
+      },
+      {
+        "mint": "G5mC4ueLJivs5NUgvX2pC7kBUW7yhCJLjSx3exGEpump",
+        "name": "MS",
+        "page": 0.4602469119999846,
+        "chain": 0.257024485,
+        "diff": 0.20322242699998455,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.25702448499999875
+      },
+      {
+        "mint": "E9ozADJ88PXT19dpicLqhU3NegnNB8oFdUHuJv16pump",
+        "name": "LMEOW",
+        "page": 0.8628954937679758,
+        "chain": 0.257053585,
+        "diff": 0.6058419087679758,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.2570535850000013
+      },
+      {
+        "mint": "76pqBChjFv5RcwaZqFVzPfReTHWFhFUvG7KrutzSpump",
+        "name": "Impeach Trump Again",
+        "page": 0.6829234549999974,
+        "chain": 0.039041685,
+        "diff": 0.6438817699999974,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 0.039041685000000825
+      },
+      {
+        "mint": "CqBja1zBWH2F92tNZN1QppTQfnia8RG8oyTgCSEZpump",
+        "name": "Impeach Trump Again",
+        "page": 0.7674074059999825,
+        "chain": 3e-8,
+        "diff": 0.7674073759999824,
+        "dexAgeSec": 1796313716,
+        "vSolMinus30": 2.999999892949745e-8
+      }
+    ]
+  },
+  "netBuy5": {
+    "compared": 0,
+    "medianAbsErrSol": null,
+    "within0_25Sol": 0,
+    "sample": []
+  },
+  "dexscreener": {
+    "compared": 0,
+    "mcMedianRelErr": null,
+    "sample": []
+  },
+  "timeline": [
+    {
+      "minute": 1,
+      "coins": 3,
+      "curve": 3,
+      "amm": 0,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313214856,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 3,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 2,
+      "coins": 13,
+      "curve": 12,
+      "amm": 1,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313282222,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 13,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 3,
+      "coins": 18,
+      "curve": 17,
+      "amm": 1,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313329587,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 18,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 4,
+      "coins": 24,
+      "curve": 23,
+      "amm": 1,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313399188,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 24,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 5,
+      "coins": 33,
+      "curve": 31,
+      "amm": 2,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313459462,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 33,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 6,
+      "coins": 41,
+      "curve": 39,
+      "amm": 2,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313527483,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 41,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 7,
+      "coins": 47,
+      "curve": 45,
+      "amm": 2,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313593078,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 47,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 8,
+      "coins": 55,
+      "curve": 53,
+      "amm": 2,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313655535,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 55,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 9,
+      "coins": 62,
+      "curve": 60,
+      "amm": 2,
+      "withDex": 0,
+      "status": {
+        "pumpportal": "live",
+        "ppLastMsgAt": 1796313708220,
+        "chain": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "chainCreates": 0,
+        "chainRecovered": 0,
+        "backfill": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "backfilled": 0,
+        "dex": "error: Failed to execute 'fetch' on 'Window': Illegal invocation",
+        "dexAt": null,
+        "gt": "idle",
+        "gtAt": null,
+        "solUsd": null,
+        "coins": 62,
+        "startedAt": 1796313163759,
+        "retainMin": 120
+      }
+    }
+  ]
+}
