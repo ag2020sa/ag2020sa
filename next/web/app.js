@@ -5,7 +5,7 @@ import { createEngine } from './engine.js';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
   const NA = '<span class="mute">—</span>';
-  const PENDING = '<span class="mute" title="تُجمع صفقات العملة من البلوكتشين (ثوانٍ)">يُجمع…</span>';
+  const PENDING = '<span class="mute" title="DexScreener يفهرس العملة عادة خلال دقيقة من إطلاقها">يُفهرس…</span>';
   const waitingVol = (r) => r.m.volSrc !== 'live' && !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
   const volCell = (fmt) => (r) => (waitingVol(r) ? PENDING : fmt(r));
 
@@ -116,7 +116,7 @@ import { createEngine } from './engine.js';
     $('#status').innerHTML = [
       `<span class="pill" title="بث سولانا المباشر: كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
-      `<span class="pill" title="بث سولانا المباشر: كل صفقة لكل عملة (الفوليوم والصفقات والمشترون)"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></span>`,
+      s.liveTrades ? `<span class="pill" title="بث سولانا المباشر: كل صفقة لكل عملة (الفوليوم والصفقات والمشترون)"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></span>` : '',
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,

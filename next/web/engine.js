@@ -15,6 +15,9 @@ import { TradeFill } from '../src/sources/tradefill.js';
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
 const IDLE_UNWATCH_MS = 10 * 60_000; // عملة بلا أي نشاط 10 دقائق: نوقف بث صفقاتها، ويعود تلقائياً عند أول تغيّر في منحناها
+// بث صفقات كل عملة متوقف: قياس الكلاود (3 ديسمبر) أظهر أن المزود المجاني لا يوصلها كاملة (إشعارات ناقصة
+// وإعادة اتصال متكررة)، ويرفض طلبات الترميم (HTTP 403)، ويستهلك ~100KB/ث إضافية. الفوليوم من DexScreener.
+const TRADES = false;
 
 export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, live = true } = {}) {
   const tracker = new Tracker({ retainMs: retainMin * 60_000 });
@@ -52,7 +55,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
 
   if (live && globalThis.WebSocket) {
     feed = new LiveFeed({
-      urls: wsUrls,
+      urls: wsUrls, trades: TRADES,
       onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'live')); },
       onCurve: (curve, a, slot) => {
         const coin = tracker.coinByCurve(curve);
@@ -133,7 +136,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   }
 
   const status = () => ({
-    live: feed ? feed.status() : null, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
+    live: feed ? feed.status() : null, liveTrades: !!feed && TRADES, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
     fill: fill.info(), checks: { ...checks }, trades: tracker.stats.trades,
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
