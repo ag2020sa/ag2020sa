@@ -1,5 +1,5 @@
 name: latency-test
-# قياس الريل تايم: الفرق بين إطلاق العملة على البلوكتشين وظهورها في الصفحة المنشورة (3 دقائق)
+# قياس الريل تايم والجودة: زمن ظهور كل عملة وسيولتها وفوليومها بعد إطلاقها، واكتمال صفقاتها مقارنة بالبلوكتشين (4 دقائق)
 on:
   workflow_dispatch:
   push:
@@ -10,16 +10,17 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save playwright-core@1.49.1
-      - name: Latency test (180s)
+      - name: Latency + quality test (240s)
         env:
-          TEST_SECONDS: '180'
+          TEST_SECONDS: '240'
+          TARGET_URL: https://ag2020sa.github.io/ag2020sa/next/
         run: node tools/latency-test.mjs
       - name: Save result
         if: always()
