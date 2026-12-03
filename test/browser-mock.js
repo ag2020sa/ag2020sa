@@ -41,7 +41,8 @@
   const json = (b) => Promise.resolve(new Response(JSON.stringify(b), { status: 200, headers: { 'content-type': 'application/json' } }));
   const realFetch = window.fetch.bind(window);
   window.__calls = {};
-  window.fetch = (url, opt) => {
+  window.fetch = function (url, opt) {
+    if (this !== undefined && this !== window && this !== globalThis) throw new TypeError("Failed to execute 'fetch' on 'Window': Illegal invocation");
     const u = String(url);
     const host = (u.match(/^https:\/\/([^/]+)/) || [])[1]; if (host) window.__calls[host] = (window.__calls[host] || 0) + 1;
     if (u.includes('coinbase')) return json({ data: { amount: '180.25' } });

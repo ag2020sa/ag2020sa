@@ -32,7 +32,7 @@ export function createEngine({ retainMin = 120, rpcUrl = 'https://solana-rpc.pub
   }
 
   const status = () => ({
-    pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt,
+    pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered,
     backfill: backfill.status, backfilled: backfill.added,
     dex: markets.status.dex, dexAt: markets.lastOk.dex, gt: markets.status.gt, gtAt: markets.lastOk.gt,

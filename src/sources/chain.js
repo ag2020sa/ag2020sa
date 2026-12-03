@@ -6,7 +6,7 @@ import { PUMP_MINT_AUTHORITY } from '../solana/programs.js';
 import { decodeLogs } from '../solana/decode.js';
 
 export class ChainCreates {
-  constructor({ rpcUrl, onCreate, isKnownSig, log = () => {}, fetchImpl = globalThis.fetch, intervalMs = 15_000, startAt = Date.now() }) {
+  constructor({ rpcUrl, onCreate, isKnownSig, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), intervalMs = 15_000, startAt = Date.now() }) {
     Object.assign(this, { rpcUrl, onCreate, isKnownSig, log, fetch: fetchImpl, intervalMs, startAt });
     this.seen = new Set(); this.status = 'idle'; this.lastOkAt = null; this.recovered = 0; this.total = 0; this.timer = null;
   }

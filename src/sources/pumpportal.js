@@ -24,6 +24,7 @@ export class PumpPortalFeed {
     this.WS = WebSocketImpl;
     this.status = 'idle'; this.lastMsgAt = null; this.connectedAt = null; this.retries = 0;
     this.ws = null; this.stopped = false;
+    this.pools = {}; this.otherSample = []; // تشخيص: توزيع قيم pool في رسائل الإنشاء
   }
 
   start() {
@@ -51,6 +52,8 @@ export class PumpPortalFeed {
       if (!m || typeof m !== 'object') return;
       if (m.txType === 'create' && m.mint) {
         const c = normalizeCreate(m);
+        this.pools[c.pool] = (this.pools[c.pool] || 0) + 1;
+        if (c.pool !== 'pump' && this.otherSample.length < 3) this.otherSample.push(String(ev.data).slice(0, 600));
         if (c.pool === 'pump') this.onCreate(c); // العملات من منصات أخرى (bonk ...) خارج نطاق المستند
         return;
       }

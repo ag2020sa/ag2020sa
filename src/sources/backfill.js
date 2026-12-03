@@ -4,7 +4,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Backfill {
-  constructor({ tracker, fetchImpl = globalThis.fetch, windowMs = 20 * 60_000, maxPages = 10, gapMs = 2400 }) {
+  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 10, gapMs = 2400 }) {
     Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs });
     this.status = 'idle'; this.added = 0;
   }

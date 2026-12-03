@@ -38,7 +38,7 @@ export function parseDexPairs(arr, mints) {
 }
 
 export class Markets {
-  constructor({ tracker, log = () => {}, fetchImpl = globalThis.fetch, dexEveryMs = 2000, gtEveryMs = 2600 }) {
+  constructor({ tracker, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), dexEveryMs = 2000, gtEveryMs = 2600 }) {
     Object.assign(this, { tracker, log, fetch: fetchImpl, dexEveryMs, gtEveryMs });
     this.status = { dex: 'idle', gt: 'idle', sol: 'idle' };
     this.lastOk = { dex: null, gt: null, sol: null };

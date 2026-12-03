@@ -6,6 +6,8 @@ import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { readFile as readF } from 'node:fs/promises';
+import { decodeLogs } from '../src/solana/decode.js';
 
 const MINUTES = Number(process.env.VERIFY_MINUTES || 9);
 const MINUTE_MS = Number(process.env.VERIFY_MINUTE_MS || 60_000); // للاختبار المحلي فقط
@@ -46,6 +48,7 @@ async function curveAccounts(curves) {
       out.set(batch[k], {
         vTok: Number(b.readBigUInt64LE(8)) / 1e6, vSol: Number(b.readBigUInt64LE(16)) / 1e9,
         realTok: Number(b.readBigUInt64LE(24)) / 1e6, realSol: Number(b.readBigUInt64LE(32)) / 1e9, complete: b[48] === 1,
+        len: b.length, hex: b.subarray(0, 160).toString('hex'), owner: acc.owner,
       });
     });
   }
@@ -92,12 +95,20 @@ async function main() {
   page.on('response', (r) => { if (r.status() >= 400) log('HTTP', r.status(), r.url().slice(0, 140), r.headers()['content-type']); });
   // نختبر الرابط المنشور فعلاً إن وُجد، وإلا نسخة الكود المحلية من نفس الـ commit
   let target = 'http://localhost:8787/';
-  if (process.env.TARGET_URL && !MOCK) {
-    try {
-      const r = await fetch(process.env.TARGET_URL);
-      const ct = r.headers.get('content-type') || '';
-      if (r.ok && ct.includes('text/html')) target = process.env.TARGET_URL; else errors.push(`hosted url ${r.status} ${ct}`);
-    } catch (e) { errors.push('hosted url: ' + e.message); }
+  const HOST = process.env.TARGET_URL;
+  if (HOST && !MOCK) {
+    // ننتظر حتى ينشر GitHub Pages نفس النسخة (نقارن ملف version.json) — حتى 6 دقائق
+    const want = (await readF('version.json', 'utf8').catch(() => '')).trim();
+    for (let i = 0; i < 36; i++) {
+      try {
+        const r = await fetch(HOST.replace(/\/?$/, '/') + 'version.json?t=' + Date.now());
+        const got = r.ok ? (await r.text()).trim() : `HTTP ${r.status}`;
+        if (got === want) { target = HOST; break; }
+        if (i % 6 === 0) log('pages not ready yet:', got.slice(0, 80));
+      } catch (e) { if (i % 6 === 0) log('pages fetch error', e.message); }
+      await sleep(10_000);
+    }
+    if (target !== HOST) errors.push('GitHub Pages did not serve this version in time: ' + HOST);
   }
   let openedAt = Date.now();
   log('target', target);
@@ -188,6 +199,26 @@ async function main() {
   const missing = chainSigs.filter((s) => !pageSigs.has(s.sig));
   const bySource = rows.reduce((a, r) => ((a[r.source] = (a[r.source] || 0) + 1), a), {});
 
+  // تشخيص: لماذا لم تصل بعض الإطلاقات؟ نفك أول 8 منها من البلوكتشين
+  const missingDecoded = [];
+  for (const m of missing.slice(0, 8)) {
+    try {
+      const tx = await rpc('getTransaction', [m.sig, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
+      const logs = tx?.meta?.logMessages || [];
+      const evs = decodeLogs(logs);
+      const c = evs.find((e) => e.name === 'CreateEvent');
+      missingDecoded.push({ sig: m.sig.slice(0, 16), ix: logs.filter((l) => /Instruction: /.test(l)).map((l) => l.replace(/^Program log: Instruction: /, '')).slice(0, 6),
+        events: evs.map((e) => e.name), create: c ? { mint: c.mint, name: c.name, symbol: c.symbol, mayhem: c.mayhem, vSol: c.vSol, vTok: c.vTok, supply: c.supply, tokenProgram: c.tokenProgram } : null,
+        programs: [...new Set(logs.filter((l) => / invoke \[1\]/.test(l)).map((l) => l.split(' ')[1]))] });
+    } catch (e) { missingDecoded.push({ sig: m.sig.slice(0, 16), err: e.message }); }
+  }
+  // تشخيص: حسابات منحنى غير متسقة مع الافتراض القياسي (vSol − 30 = realSol)
+  const curveOdd = [];
+  for (const r of curveRows) {
+    const c = chainNow.get(r.curve);
+    if (c && Math.abs(c.vSol - 30 - c.realSol) > 0.01 && curveOdd.length < 6) curveOdd.push({ mint: r.mint, name: r.name, init: r.init, phase: r.m.phase, chain: c });
+  }
+
   // لقطات الشاشة
   await page.screenshot({ path: `${OUT}/desktop.png` });
   const first = await page.$('#rows tr');
@@ -204,6 +235,7 @@ async function main() {
     realLiquidity: { compared: liq.length, medianRelErr: median(liqErr), within2pct: liqErr.filter((e) => e <= 0.02).length, within10pct: liqErr.filter((e) => e <= 0.10).length, sample: liq.slice(0, 15) },
     netBuy5: { compared: net.length, medianAbsErrSol: median(netAbs), within0_25Sol: netAbs.filter((e) => e <= 0.25).length, sample: net.slice(0, 15) },
     dexscreener: { compared: dex.length, mcMedianRelErr: median(mcErr), sample: dex.slice(0, 10) },
+    diagnostics: { ppPools: final.status.ppPools, ppOtherSample: final.status.ppOtherSample, missingDecoded, curveOdd, finalStatus: final.status },
     timeline,
   };
   await writeFile(`${OUT}/report.json`, JSON.stringify(report, null, 2));

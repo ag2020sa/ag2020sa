@@ -30,7 +30,7 @@ jobs:
       - name: Live verification on real data
         env:
           VERIFY_MINUTES: ${{ github.event.inputs.minutes || '9' }}
-          TARGET_URL: https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/index.html
+          TARGET_URL: https://ag2020sa.github.io/ag2020sa/
         run: node tools/live-verify.mjs
       - name: Save report
         if: always()
