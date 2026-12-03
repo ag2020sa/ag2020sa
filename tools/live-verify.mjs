@@ -86,8 +86,10 @@ async function main() {
   }
   const page = await ctx.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('pageerror', (e) => { errors.push('pageerror: ' + e.message); log('PAGEERROR', e.message); });
+  page.on('console', (m) => { if (m.type() === 'error') { errors.push('console: ' + m.text()); log('CONSOLE', m.text()); } });
+  page.on('requestfailed', (r) => log('REQFAILED', r.url().slice(0, 140), r.failure()?.errorText));
+  page.on('response', (r) => { if (r.status() >= 400) log('HTTP', r.status(), r.url().slice(0, 140), r.headers()['content-type']); });
   // نختبر الرابط المنشور فعلاً إن وُجد، وإلا نسخة الكود المحلية من نفس الـ commit
   let target = 'http://localhost:8787/';
   if (process.env.TARGET_URL && !MOCK) {
@@ -97,9 +99,21 @@ async function main() {
       if (r.ok && ct.includes('text/html')) target = process.env.TARGET_URL; else errors.push(`hosted url ${r.status} ${ct}`);
     } catch (e) { errors.push('hosted url: ' + e.message); }
   }
-  const openedAt = Date.now();
+  let openedAt = Date.now();
+  log('target', target);
   await page.goto(target, { waitUntil: 'load' });
-  log('page opened');
+  const ready = async () => { try { await page.waitForFunction(() => window.MI && window.MI.snapshot, null, { timeout: 20_000 }); return true; } catch { return false; } };
+  let hosting = { url: target, ok: await ready() };
+  if (!hosting.ok) {
+    const html = await page.content().catch(() => '');
+    errors.push(`hosted page did not start (${target}); html=${html.slice(0, 200)}`);
+    log('hosted page did not start, falling back to local copy of the same commit');
+    target = 'http://localhost:8787/';
+    openedAt = Date.now();
+    await page.goto(target, { waitUntil: 'load' });
+    if (!(await ready())) throw new Error('page did not start locally either: ' + errors.join(' | '));
+  }
+  log('page opened at', target);
 
   const timeline = [];
   const snap = () => page.evaluate(() => window.MI.snapshot());
@@ -183,7 +197,7 @@ async function main() {
   await mob.screenshot({ path: `${OUT}/mobile.png` });
 
   const report = {
-    ranAt: new Date().toISOString(), minutes: MINUTES, target, errors,
+    ranAt: new Date().toISOString(), minutes: MINUTES, target, hosting, errors,
     coins: { total: rows.length, curve: rows.filter((r) => r.m.phase === 'curve').length, amm: rows.filter((r) => r.m.phase === 'amm').length, bySource,
       withDexData: rows.filter((r) => r.m.dexAt).length, withUniqueBuyers: rows.filter((r) => r.m.uniqueBuyers5 != null).length },
     completeness: { chainCreatesSinceOpen: chainSigs.length, receivedByPage: chainSigs.length - missing.length, missing: missing.slice(0, 20) },
