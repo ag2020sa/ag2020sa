@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملات — MEME INTELLIGENCE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7a5c'/%3E%3Ctext x='16' y='21' font-size='13' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EMI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="./web/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark">MI</span>
+    <div>
+      <h1>العملات</h1>
+      <p class="sub">كل عملة جديدة على pump.fun لحظياً، مع مؤشرات المستند</p>
+    </div>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+</header>
+
+<section class="controls">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-phase="curve" role="tab">قبل التخرج <b id="n-curve">0</b></button>
+    <button class="tab" data-phase="amm" role="tab">بعد التخرج (PumpSwap) <b id="n-amm">0</b></button>
+  </div>
+  <div class="tools">
+    <label class="sel">الترتيب
+      <select id="sort">
+        <option value="new">الأحدث أولاً</option>
+        <option value="old">الأقدم أولاً</option>
+        <option value="col">حسب العمود المختار</option>
+      </select>
+    </label>
+    <input id="q" type="search" placeholder="بحث بالاسم أو الرمز أو العنوان" autocomplete="off">
+    <button id="pause" class="btn" type="button">تجميد الترتيب</button>
+  </div>
+</section>
+
+<main>
+  <div class="scroll tablewrap">
+    <table class="coins">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="empty" id="empty">بانتظار أول عملة تنطلق…</p>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-in">
+    <button class="close" id="close" type="button" aria-label="إغلاق">×</button>
+    <div id="detail"></div>
+  </div>
+</aside>
+
+<footer class="foot">
+  تعمل الصفحة كاملة داخل متصفحك وتتصل مباشرة بمصادر مجانية: PumpPortal (الإطلاق والتخرّج) · البلوكتشين عبر RPC عام (اكتمال الإطلاقات) · DexScreener (السعر، الفوليوم، الصفقات) · GeckoTerminal (المشترون الفريدون والعملات قبل فتح الصفحة) · Coinbase (سعر SOL).
+  التتبع يبدأ عند فتح الصفحة ويتوقف عند إغلاقها. الأرقام ليست توصية استثمارية.
+</footer>
+<script type="module" src="./web/app.js"></script>
+</body>
+</html>
