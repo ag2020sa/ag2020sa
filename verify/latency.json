@@ -1,65 +1,157 @@
 {
-  "ranAt": "2026-12-03T19:14:18.337Z",
-  "seconds": 180,
-  "target": "https://ag2020sa.github.io/ag2020sa/",
-  "launchedInWindow": 81,
-  "appeared": 81,
+  "ranAt": "2026-12-03T19:53:16.318Z",
+  "seconds": 240,
+  "target": "https://ag2020sa.github.io/ag2020sa/next/",
+  "pageErrors": [],
+  "launchedInWindow": 153,
+  "appeared": 153,
   "notSeen": 0,
   "appearDelaySec": {
     "all": {
-      "n": 81,
-      "median": 8.52,
-      "p75": 11.531,
-      "p90": 14.15,
-      "max": 16.103,
-      "le3s": 19,
-      "le5s": 23,
-      "le10s": 64,
-      "le20s": 100
-    },
-    "viaPumpPortal": {
-      "n": 15,
-      "median": 0.94,
-      "p75": 1.036,
-      "p90": 1.511,
-      "max": 1.722,
+      "n": 153,
+      "median": 0.886,
+      "p75": 1.139,
+      "p90": 1.334,
+      "max": 1.672,
+      "le2s": 100,
       "le3s": 100,
       "le5s": 100,
-      "le10s": 100,
-      "le20s": 100
+      "le10s": 100
     },
-    "viaChain": {
-      "n": 66,
-      "median": 9.701,
-      "p75": 12.21,
-      "p90": 14.262,
-      "max": 16.103,
-      "le3s": 0,
-      "le5s": 6,
-      "le10s": 56,
-      "le20s": 100
+    "live": {
+      "n": 109,
+      "median": 0.898,
+      "p75": 1.159,
+      "p90": 1.346,
+      "max": 1.672,
+      "le2s": 100,
+      "le3s": 100,
+      "le5s": 100,
+      "le10s": 100
+    },
+    "pp": {
+      "n": 44,
+      "median": 0.869,
+      "p75": 1.065,
+      "p90": 1.315,
+      "max": 1.424,
+      "le2s": 100,
+      "le3s": 100,
+      "le5s": 100,
+      "le10s": 100
     }
   },
-  "liquidityFirstReadSec": {
-    "n": 81,
-    "median": 9.204,
-    "p75": 11.905,
-    "p90": 14.386,
-    "max": 16.721,
-    "le3s": 17,
-    "le5s": 20,
-    "le10s": 59,
-    "le20s": 100
+  "liquidityFirstSec": {
+    "n": 153,
+    "median": 0.905,
+    "p75": 1.215,
+    "p90": 1.336,
+    "max": 1.672,
+    "le2s": 100,
+    "le3s": 100,
+    "le5s": 100,
+    "le10s": 100
   },
-  "volumeDataFirstSec": {
-    "n": 71,
-    "median": 43.22,
-    "p75": 48.676,
-    "p90": 52.456,
-    "max": 56.46,
-    "le3s": 1,
-    "le5s": 1,
-    "le10s": 1,
-    "le20s": 1
+  "liveVolumeFirstSec": {
+    "n": 8,
+    "median": 58.326,
+    "p75": 80.076,
+    "p90": 80.513,
+    "max": 80.513,
+    "le2s": 0,
+    "le3s": 0,
+    "le5s": 0,
+    "le10s": 0
+  },
+  "anyVolumeFirstSec": {
+    "n": 94,
+    "median": 45.36,
+    "p75": 47.139,
+    "p90": 49.792,
+    "max": 56.631,
+    "le2s": 0,
+    "le3s": 0,
+    "le5s": 0,
+    "le10s": 0
+  },
+  "liveCoverageWithin30s": 0,
+  "tradeCompleteness": {
+    "coins": 1,
+    "chainTrades": 2,
+    "matched": 2,
+    "missing": 0,
+    "notTrades": 0,
+    "extra": 0,
+    "missingSample": [],
+    "pct": 100
+  },
+  "bandwidthKBps": 166.5,
+  "snapshotMs": {
+    "n": 927,
+    "median": 0.3999999999650754,
+    "p75": 0.5,
+    "p90": 0.6000000000349246,
+    "max": 2.5,
+    "le2s": 100,
+    "le3s": 100,
+    "le5s": 100,
+    "le10s": 100
+  },
+  "heapMB": 10.6,
+  "live": {
+    "creates": {
+      "status": "live",
+      "url": "wss://solana-rpc.publicnode.com",
+      "upSince": 1796327596467,
+      "lastMsgAt": 1796327835770,
+      "subs": 2,
+      "wanted": 2,
+      "notes": 534,
+      "kb": 4524,
+      "reconnects": 0,
+      "noAck": 0,
+      "stale": 0,
+      "rejected": 0,
+      "lastError": null
+    },
+    "curves": {
+      "status": "live",
+      "url": "wss://solana-rpc.publicnode.com",
+      "upSince": 1796327597222,
+      "lastMsgAt": 1796327836243,
+      "subs": 1,
+      "wanted": 1,
+      "notes": 19748,
+      "kb": 12274,
+      "reconnects": 0,
+      "noAck": 0,
+      "stale": 0,
+      "rejected": 0,
+      "lastError": null
+    },
+    "trades": {
+      "shards": 3,
+      "live": 3,
+      "subs": 101,
+      "wanted": 264,
+      "kb": 23170,
+      "notes": 9902,
+      "reconnects": 148,
+      "noAck": 0,
+      "stale": 59,
+      "moved": 0
+    }
+  },
+  "fill": {
+    "status": "error: HTTP 403",
+    "queued": 136,
+    "done": 20,
+    "failed": 46,
+    "txs": 113,
+    "added": 95
+  },
+  "checks": {
+    "missed": 471,
+    "repairs": 1382
   }
 }
