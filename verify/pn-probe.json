@@ -1,0 +1,174 @@
+{
+  "seconds": 75.8,
+  "created": 18,
+  "activeCurves": 0,
+  "conns": [
+    {
+      "name": "A",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 47.1,
+          "code": 1005
+        }
+      ],
+      "kb": 145
+    },
+    {
+      "name": "P",
+      "opened": true,
+      "closes": [],
+      "kb": 0
+    },
+    {
+      "name": "B",
+      "opened": true,
+      "closes": [],
+      "kb": 0
+    },
+    {
+      "name": "D",
+      "opened": true,
+      "closes": [],
+      "kb": 0
+    },
+    {
+      "name": "G",
+      "opened": true,
+      "closes": [],
+      "kb": 0
+    },
+    {
+      "name": "H",
+      "opened": true,
+      "closes": [],
+      "kb": 10.7
+    }
+  ],
+  "reqs": [
+    {
+      "conn": "A",
+      "tag": "A1 creates (confirmed)",
+      "method": "logsSubscribe",
+      "sentAt": 0.3,
+      "respAt": 0.4,
+      "resp": "ok",
+      "notes": 18,
+      "kb": 145
+    },
+    {
+      "conn": "P",
+      "tag": "P1 all curves",
+      "method": "programSubscribe",
+      "sentAt": 0.5,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "B",
+      "tag": "B1 hot curve processed",
+      "method": "logsSubscribe",
+      "sentAt": 15.8,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "B",
+      "tag": "B2 hot curve confirmed",
+      "method": "logsSubscribe",
+      "sentAt": 21.8,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "B",
+      "tag": "B3 hot curve default commitment",
+      "method": "logsSubscribe",
+      "sentAt": 27.8,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "A",
+      "tag": "A2 hot curve on creates conn",
+      "method": "logsSubscribe",
+      "sentAt": 33.8,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "D",
+      "tag": "D1 newest curve",
+      "method": "logsSubscribe",
+      "sentAt": 40,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "D",
+      "tag": "D2 newest mint",
+      "method": "logsSubscribe",
+      "sentAt": 40,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "D",
+      "tag": "D3 PumpSwap program",
+      "method": "logsSubscribe",
+      "sentAt": 40,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "D",
+      "tag": "D4 creates again (processed)",
+      "method": "logsSubscribe",
+      "sentAt": 40,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    },
+    {
+      "conn": "G",
+      "tag": "G1 hot curve after closing A",
+      "method": "logsSubscribe",
+      "sentAt": 50.3,
+      "respAt": null,
+      "resp": null,
+      "notes": 0,
+      "kb": 0
+    }
+  ],
+  "acctCap": {
+    "sent": 18,
+    "ok": 18,
+    "err": 0,
+    "noResp": 0,
+    "firstErr": null,
+    "firstErrIndex": null,
+    "notes": 18
+  },
+  "log": [
+    "0.4s A resp A1 creates (confirmed) ok",
+    "15.5s active curves seen 0 hottest counts ",
+    "47.1s A closed 1005"
+  ]
+}
