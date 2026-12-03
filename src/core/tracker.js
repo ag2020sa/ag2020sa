@@ -140,7 +140,7 @@ export class Tracker {
 
   row(coin) {
     return {
-      mint: coin.mint, name: coin.name, symbol: coin.symbol, image: coin.image, dev: coin.dev,
+      mint: coin.mint, sig: coin.sig, curve: coin.curve, name: coin.name, symbol: coin.symbol, image: coin.image, dev: coin.dev,
       createdAt: coin.createdAt, graduatedAt: coin.graduatedAt, mayhem: coin.mayhem, pair: coin.pair,
       source: coin.source, confirmed: coin.confirmedBy.size > 1, init: coin.init, m: this.metrics(coin),
     };

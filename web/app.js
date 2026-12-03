@@ -221,6 +221,7 @@ import { createEngine } from './engine.js';
   renderHead();
   const engine = createEngine();
   engine.start();
+  window.MI = { snapshot: () => engine.snapshot(), detail: (m) => engine.detail(m) }; // للتحقق الآلي فقط
   const tick = () => {
     const d = engine.snapshot();
     S.rows = d.rows; S.status = d.status;

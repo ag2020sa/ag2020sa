@@ -1,0 +1,42 @@
+name: live-verify
+# تحقق حي في السحابة: يشغّل صفحة العملات على بيانات حقيقية ويقارن أرقامها بالبلوكتشين وDexScreener.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'مدة التشغيل بالدقائق'
+        default: '9'
+  push:
+    branches: [main]
+    paths-ignore: ['verify/**', '**.md']
+permissions:
+  contents: write
+concurrency:
+  group: live-verify
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: node --test test/*.test.js
+      - name: Install playwright-core (uses the runner's Chrome)
+        run: npm install --no-save playwright-core@1.49.1
+      - name: Live verification on real data
+        env:
+          VERIFY_MINUTES: ${{ github.event.inputs.minutes || '9' }}
+          TARGET_URL: https://rawcdn.githack.com/${{ github.repository }}/${{ github.sha }}/index.html
+        run: node tools/live-verify.mjs
+      - name: Save report
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify || true
+          git commit -m "تقرير التحقق الحي [skip ci]" || echo "no changes"
+          git pull --rebase origin main && git push origin HEAD:main || echo "push failed"

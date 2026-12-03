@@ -1,0 +1,211 @@
+// تحقق حي في السحابة (GitHub Actions): يفتح صفحة العملات في كروم على بيانات حقيقية،
+// ثم يقارن أرقامها بمصادر مستقلة: حسابات منحنى الربط على البلوكتشين مباشرة، وDexScreener،
+// وقائمة الإطلاقات من البلوكتشين لقياس الاكتمال. النتيجة تُحفظ في مجلد verify/.
+
+import { chromium } from 'playwright-core';
+import { spawn } from 'node:child_process';
+import { writeFile, mkdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const MINUTES = Number(process.env.VERIFY_MINUTES || 9);
+const MINUTE_MS = Number(process.env.VERIFY_MINUTE_MS || 60_000); // للاختبار المحلي فقط
+const MOCK = !!process.env.MOCK; // تشغيل تجريبي بلا إنترنت: مصادر محاكاة داخل الصفحة
+const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
+const MINT_AUTH = 'TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM';
+const OUT = 'verify';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+async function rpc(method, params) {
+  let last;
+  for (const url of RPCS) {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+        if (r.status === 429) { await sleep(1500); continue; }
+        const j = await r.json();
+        if (j.error) throw new Error(j.error.message);
+        return j.result;
+      } catch (e) { last = e; await sleep(800); }
+    }
+  }
+  throw last;
+}
+
+const DISC = createHash('sha256').update('account:BondingCurve').digest().subarray(0, 8);
+/** يقرأ حسابات منحنى الربط مباشرة من البلوكتشين: الاحتياطي الحقيقي من SOL. */
+async function curveAccounts(curves) {
+  const out = new Map();
+  for (let i = 0; i < curves.length; i += 100) {
+    const batch = curves.slice(i, i + 100);
+    const res = await rpc('getMultipleAccounts', [batch, { encoding: 'base64', commitment: 'confirmed' }]);
+    res.value.forEach((acc, k) => {
+      if (!acc) return;
+      const b = Buffer.from(acc.data[0], 'base64');
+      if (b.length < 49 || !b.subarray(0, 8).equals(DISC)) return;
+      out.set(batch[k], {
+        vTok: Number(b.readBigUInt64LE(8)) / 1e6, vSol: Number(b.readBigUInt64LE(16)) / 1e9,
+        realTok: Number(b.readBigUInt64LE(24)) / 1e6, realSol: Number(b.readBigUInt64LE(32)) / 1e9, complete: b[48] === 1,
+      });
+    });
+  }
+  return out;
+}
+
+async function chainCreateSigs(sinceMs) {
+  const sigs = [];
+  let before;
+  for (let p = 0; p < 5; p++) {
+    const res = await rpc('getSignaturesForAddress', [MINT_AUTH, before ? { limit: 1000, before } : { limit: 1000 }]);
+    if (!res.length) break;
+    for (const s of res) if (!s.err && s.blockTime && s.blockTime * 1000 >= sinceMs) sigs.push({ sig: s.signature, t: s.blockTime * 1000 });
+    if (res[res.length - 1].blockTime * 1000 < sinceMs || res.length < 1000) break;
+    before = res[res.length - 1].signature;
+  }
+  return sigs;
+}
+
+const pct = (x) => (x * 100).toFixed(1) + '%';
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+async function main() {
+  await mkdir(OUT, { recursive: true });
+  const srv = spawn(process.execPath, ['tools/serve.js', '8787'], { stdio: 'inherit' });
+  await sleep(1500);
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  if (MOCK) {
+    const { readFile } = await import('node:fs/promises');
+    await ctx.addInitScript({ content: await readFile('test/browser-mock.js', 'utf8') });
+    await ctx.route('https://fonts.googleapis.com/**', (r) => r.fulfill({ status: 200, body: '', contentType: 'text/css' }));
+    globalThis.fetch = async (u, o) => {
+      const body = o?.body ? JSON.parse(o.body) : null;
+      const res = body?.method === 'getMultipleAccounts' ? { value: body.params[0].map(() => null) } : body?.method === 'getSignaturesForAddress' ? [] : null;
+      return new Response(JSON.stringify(body ? { jsonrpc: '2.0', id: 1, result: res } : []), { status: 200 });
+    };
+  }
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  // نختبر الرابط المنشور فعلاً إن وُجد، وإلا نسخة الكود المحلية من نفس الـ commit
+  let target = 'http://localhost:8787/';
+  if (process.env.TARGET_URL && !MOCK) {
+    try {
+      const r = await fetch(process.env.TARGET_URL);
+      const ct = r.headers.get('content-type') || '';
+      if (r.ok && ct.includes('text/html')) target = process.env.TARGET_URL; else errors.push(`hosted url ${r.status} ${ct}`);
+    } catch (e) { errors.push('hosted url: ' + e.message); }
+  }
+  const openedAt = Date.now();
+  await page.goto(target, { waitUntil: 'load' });
+  log('page opened');
+
+  const timeline = [];
+  const snap = () => page.evaluate(() => window.MI.snapshot());
+  let chainAtMinus5 = null, setMinus5 = null;
+  for (let m = 1; m <= MINUTES; m++) {
+    await sleep(MINUTE_MS);
+    const s = await snap();
+    const curveRows = s.rows.filter((r) => r.m.phase === 'curve');
+    timeline.push({ minute: m, coins: s.rows.length, curve: curveRows.length, amm: s.rows.length - curveRows.length,
+      withDex: s.rows.filter((r) => r.m.dexAt).length, status: s.status });
+    log(`min ${m}: coins=${s.rows.length} withDex=${timeline.at(-1).withDex} pp=${s.status.pumpportal} chain=${s.status.chainCreates}/${s.status.chainRecovered}`);
+    if (m === MINUTES - 5) {
+      // لقطة مرجعية مستقلة قبل 5 دقائق من النهاية: الاحتياطي الحقيقي على البلوكتشين لكل عملة على المنحنى
+      setMinus5 = curveRows.filter((r) => r.curve && !r.mayhem).map((r) => ({ mint: r.mint, curve: r.curve }));
+      try { chainAtMinus5 = await curveAccounts(setMinus5.map((x) => x.curve)); } catch (e) { errors.push('reference snapshot: ' + e.message); }
+      log('reference snapshot', chainAtMinus5.size);
+    }
+  }
+
+  // ===== النهاية: لقطة الصفحة + المصادر المستقلة في نفس اللحظة =====
+  const final = await snap();
+  const tEnd = Date.now();
+  const rows = final.rows;
+  const byMint = new Map(rows.map((r) => [r.mint, r]));
+  const curveRows = rows.filter((r) => r.m.phase === 'curve' && r.curve && !r.mayhem && r.m.realSol != null);
+  let chainNow = new Map();
+  try { chainNow = await curveAccounts(curveRows.map((r) => r.curve)); } catch (e) { errors.push('curve accounts: ' + e.message); }
+
+  // (1) السيولة الحقيقية: المشتقة من السعر في الصفحة مقابل الحساب على البلوكتشين
+  const liq = [];
+  for (const r of curveRows) {
+    const c = chainNow.get(r.curve);
+    if (!c || c.complete) continue;
+    const ageDex = tEnd - (r.m.dexAt || 0);
+    liq.push({ mint: r.mint, name: r.name, page: r.m.realSol, chain: c.realSol, diff: r.m.realSol - c.realSol, dexAgeSec: Math.round(ageDex / 1000),
+      vSolMinus30: c.vSol - 30 });
+  }
+  const liqErr = liq.filter((x) => x.chain > 0.5).map((x) => Math.abs(x.diff) / x.chain);
+
+  // (2) صافي الشراء 5د: تغيّر الاحتياطي الحقيقي على البلوكتشين خلال نفس الخمس دقائق مقابل رقم الصفحة
+  const net = [];
+  if (chainAtMinus5) {
+    for (const x of setMinus5) {
+      const r = byMint.get(x.mint), a = chainAtMinus5.get(x.curve), b = chainNow.get(x.curve);
+      if (!r || !a || !b || b.complete || r.m.netBuy5Sol == null) continue;
+      net.push({ mint: x.mint, name: r.name, page: r.m.netBuy5Sol, chain: b.realSol - a.realSol });
+    }
+  }
+  const netAbs = net.map((x) => Math.abs(x.page - x.chain));
+
+  // (3) DexScreener مباشرة: القيمة السوقية وفوليوم 5د وعدد الصفقات
+  const dexSample = rows.filter((r) => r.m.dexAt).slice(0, 90);
+  const dex = [];
+  for (let i = 0; i < dexSample.length; i += 30) {
+    const batch = dexSample.slice(i, i + 30);
+    try {
+      const arr = await (await fetch('https://api.dexscreener.com/tokens/v1/solana/' + batch.map((r) => r.mint).join(','))).json();
+      for (const r of batch) {
+        const p = arr.find((x) => x.baseToken?.address === r.mint && (x.dexId === 'pumpfun' || x.dexId === 'pumpswap'));
+        if (!p) continue;
+        dex.push({ mint: r.mint, mcPage: r.m.mc, mcDex: p.marketCap ?? p.fdv, vol5Page: r.m.vol5, vol5Dex: p.volume?.m5 ?? 0,
+          txPage: r.m.txs5, txDex: (p.txns?.m5?.buys || 0) + (p.txns?.m5?.sells || 0), dexAgeSec: Math.round((tEnd - r.m.dexAt) / 1000) });
+      }
+    } catch (e) { errors.push('dex verify: ' + e.message); }
+  }
+  const mcErr = dex.filter((d) => d.mcDex > 0).map((d) => Math.abs(d.mcPage - d.mcDex) / d.mcDex);
+
+  // (4) الاكتمال: كل إطلاق على البلوكتشين منذ فتح الصفحة (عدا آخر 45 ثانية) هل وصل للصفحة؟
+  let chainSigs = [];
+  try { chainSigs = (await chainCreateSigs(openedAt)).filter((s) => s.t <= tEnd - 45_000); } catch (e) { errors.push('chain sigs: ' + e.message); }
+  const pageSigs = new Set(rows.map((r) => r.sig).filter(Boolean));
+  const missing = chainSigs.filter((s) => !pageSigs.has(s.sig));
+  const bySource = rows.reduce((a, r) => ((a[r.source] = (a[r.source] || 0) + 1), a), {});
+
+  // لقطات الشاشة
+  await page.screenshot({ path: `${OUT}/desktop.png` });
+  const first = await page.$('#rows tr');
+  if (first) { await first.click(); await sleep(2500); await page.screenshot({ path: `${OUT}/detail.png` }); }
+  const mob = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await mob.goto(target); await sleep(MOCK ? 4000 : 20_000);
+  await mob.screenshot({ path: `${OUT}/mobile.png` });
+
+  const report = {
+    ranAt: new Date().toISOString(), minutes: MINUTES, target, errors,
+    coins: { total: rows.length, curve: rows.filter((r) => r.m.phase === 'curve').length, amm: rows.filter((r) => r.m.phase === 'amm').length, bySource,
+      withDexData: rows.filter((r) => r.m.dexAt).length, withUniqueBuyers: rows.filter((r) => r.m.uniqueBuyers5 != null).length },
+    completeness: { chainCreatesSinceOpen: chainSigs.length, receivedByPage: chainSigs.length - missing.length, missing: missing.slice(0, 20) },
+    realLiquidity: { compared: liq.length, medianRelErr: median(liqErr), within2pct: liqErr.filter((e) => e <= 0.02).length, within10pct: liqErr.filter((e) => e <= 0.10).length, sample: liq.slice(0, 15) },
+    netBuy5: { compared: net.length, medianAbsErrSol: median(netAbs), within0_25Sol: netAbs.filter((e) => e <= 0.25).length, sample: net.slice(0, 15) },
+    dexscreener: { compared: dex.length, mcMedianRelErr: median(mcErr), sample: dex.slice(0, 10) },
+    timeline,
+  };
+  await writeFile(`${OUT}/report.json`, JSON.stringify(report, null, 2));
+  const md = [
+    `# تقرير التحقق الحي — ${report.ranAt}`,
+    `الرابط المختبَر: ${target} · مدة التشغيل: ${MINUTES} دقائق على بيانات حقيقية · أخطاء: ${errors.length}${errors.length ? ' — ' + errors.slice(0, 5).join(' | ') : ''}`,
+    `## العملات`, `الإجمالي ${report.coins.total} (قبل التخرج ${report.coins.curve}، بعد التخرج ${report.coins.amm}) · حسب المصدر: ${JSON.stringify(bySource)} · ببيانات DexScreener: ${report.coins.withDexData} · بالمشترين الفريدين: ${report.coins.withUniqueBuyers}`,
+    `## الاكتمال`, `إطلاقات على البلوكتشين منذ الفتح: ${chainSigs.length} · وصلت للصفحة: ${chainSigs.length - missing.length} (${chainSigs.length ? pct((chainSigs.length - missing.length) / chainSigs.length) : '—'})`,
+    `## السيولة الحقيقية (الصفحة مقابل حساب المنحنى على البلوكتشين)`, `قورنت ${liq.length} عملة · الخطأ النسبي الوسيط ${report.realLiquidity.medianRelErr != null ? pct(report.realLiquidity.medianRelErr) : '—'} · ضمن 2%: ${report.realLiquidity.within2pct} · ضمن 10%: ${report.realLiquidity.within10pct}`,
+    `## صافي الشراء 5د (الصفحة مقابل تغيّر الاحتياطي على البلوكتشين)`, `قورنت ${net.length} عملة · الفرق الوسيط ${report.netBuy5.medianAbsErrSol != null ? report.netBuy5.medianAbsErrSol.toFixed(3) + ' SOL' : '—'} · ضمن 0.25 SOL: ${report.netBuy5.within0_25Sol}`,
+    `## القيمة السوقية مقابل DexScreener مباشرة`, `قورنت ${dex.length} · الخطأ النسبي الوسيط ${report.dexscreener.mcMedianRelErr != null ? pct(report.dexscreener.mcMedianRelErr) : '—'}`,
+  ].join('\n\n');
+  await writeFile(`${OUT}/report.md`, md + '\n');
+  log(md);
+  await browser.close();
+  srv.kill();
+}
+
+main().catch((e) => { console.error(e); process.exit(1); });
