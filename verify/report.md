@@ -1,22 +1,22 @@
-# تقرير التحقق الحي — 2026-12-03T16:31:01.650Z
+# تقرير التحقق الحي — 2026-12-03T16:43:49.257Z
 
-الرابط المختبَر: https://ag2020sa.github.io/ag2020sa/ · مدة التشغيل: 9 دقائق على بيانات حقيقية · أخطاء: 204 — console: Failed to load resource: the server responded with a status of 403 () | console: Failed to load resource: the server responded with a status of 403 () | console: Failed to load resource: the server responded with a status of 403 () | console: Failed to load resource: the server responded with a status of 403 () | console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=6' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+الرابط المختبَر: https://ag2020sa.github.io/ag2020sa/ · مدة التشغيل: 9 دقائق على بيانات حقيقية · أخطاء الصفحة: 43 (التفصيل في report.json)
 
 ## العملات
 
-الإجمالي 463 (قبل التخرج 455، بعد التخرج 8) · حسب المصدر: {"backfill":147,"chain":242,"pp":74} · ببيانات DexScreener: 432 · بالمشترين الفريدين: 420
+الإجمالي 487 (قبل التخرج 477، بعد التخرج 10) · حسب المصدر: {"backfill":77,"pp":145,"chain":265} · ببيانات DexScreener: 460 · بالمشترين الفريدين: 452
 
 ## الاكتمال
 
-إطلاقات على البلوكتشين منذ الفتح: 296 · وصلت للصفحة: 292 (98.6%)
+إطلاقات على البلوكتشين منذ الفتح: 402 · وصلت للصفحة: 383 (95.3%)
 
 ## السيولة الحقيقية (الصفحة مقابل حساب المنحنى على البلوكتشين)
 
-قورنت 178 عملة (منها 50 بسيولة أكبر من 0.5 SOL) · الخطأ النسبي الوسيط 16.5% · ضمن 2%: 18 · ضمن 10%: 23 · بلا ثوابت بعد: 164
+قورنت 310 عملة (منها 61 بسيولة أكبر من 0.5 SOL) · الخطأ النسبي الوسيط 0.5% · ضمن 2%: 40 · ضمن 10%: 42 · بلا ثوابت بعد: 11
 
 ## صافي الشراء 5د (الصفحة مقابل تغيّر الاحتياطي على البلوكتشين)
 
-قورنت 79 عملة · الفرق الوسيط 0.002 SOL · ضمن 0.25 SOL: 66
+قورنت 174 عملة · الفرق الوسيط 0.000 SOL · ضمن 0.25 SOL: 153
 
 ## القيمة السوقية مقابل DexScreener مباشرة
 

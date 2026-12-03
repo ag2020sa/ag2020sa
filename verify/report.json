@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-03T16:31:01.650Z",
+  "ranAt": "2026-12-03T16:43:49.257Z",
   "minutes": 9,
   "target": "https://ag2020sa.github.io/ag2020sa/",
   "hosting": {
@@ -13,13 +13,33 @@
     "console: Failed to load resource: the server responded with a status of 403 ()",
     "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=6' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
     "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=8' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=6' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=7' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=9' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/5nwUv9jamRLo719Mc3fbtz8TkzPASA1mucM8yEtXLzDv,7WM39B6kt6nAPpZavcFzYo6rVuoeF4oNPitievq2PKvX,CyMpLQ5hMDMgVycNQpc9nNNjahruSG53bQB6PHUDesZN,GATTdpt1jMEtaZRLA9QRtg3Ep5R2oAfGV1tqtcNb5Enm,HWTrzGNNK2us77ve1ULEVZ5gSWSrF2VYxXiNprbegjkG,TqtyCZBMoGYqPstQB8HDztgXUS8ShhKHK9GXBqq8kXF,E5ihUyXr8QCpaXU3p2DpVd77LHJ3uMjcmKPV1TXn1H4V,6tJjj4Bci8kQc7zzuVYAsrtAz28UhyddWtuMGZJLEooK,HYnQtjtAQ1zdibPsc9PDqCuGATXgYxiEumptsvYbaizf,74sGiVPBGEHW1bHyreHsboGWbUwVQ8TvHwy1Sjho74oN,4Ki8nhkzqgq5YxNZX25Ef5bwFCFB6Vc2ufs8V5dqQbj6,2kqKwVg2TEr2doeei5m6iAzEPpYZoRazstofHMbCiDnK,GkS1nqj5ysy6mQ7C9M14KcRBxWGQeQCEqAyQ29j1nXX7,GAK4VMuYavmBdtz1iTZ9wNt27kkX8eYfmhdGMRgyB45r,Ao13df96AGNdh7wox7P7uvymqgiFpp5tPnU8NhuQNDFU,96QWYAhWQEUmEuaAYHfuusywRiwHRDDQMSJghaNFrfsA,FfJPJEkEkVt83KtuVfbZ6XBs1WBg74RpmZCzatCfwihS,7cqYRBRy3XLJCfz68phqfMjVjeXirk9ZbGW7f1XNzJZQ,HNJD1r1QXoESWnXwPYo5uT44qdR8SmFDuaGhfawF9rNx,FjXyakaoNGzw9NpgKEpAGQyTxZEez1zDmm3o5eYtPfDq,AZduaa3f5uvmXqjBR8F6GWgoRqA4AqskoZdT5zef59os,Grz3kNLqxRsSfBrB8CXrjbp5wiLq2ttzNiSAeMzMkTnB,pnCPbGUWzqAHnyUGDek8ZgToZT998SafxDqLyXjsspb,7kGkBu63nNeJSsypxiG8qzHpdzLJ88tjaekRixnfKjFy,F9z79KU4YY1JF4WDwtYwtFQbvP9hNZmX3xQGzfnjpsLM,DUtHaYZsab2KHe5JvGzx3FhHkzmVHABtcTJnBRURW43U,6Eu2WFKX2dmNHawocwMhUgQgiCTCfCZYzEoHigqfodkt,AMEWLPTmpCzxWe6gDrAuUFL9v2rC53KGSiib4r6HaQ1T,BCAdMfxFuQnVeRuqh4k1k2fRaP7Zxo33GrUj4FENBvUg,8Pw44V9Rjg2tj3eHNiVCVx37qDoARNyBerFNujQExYRE' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/CyuyDzwGZEEomfaZ1fkszs3zxmFnUJJM9JHKUJGxUyJb,HUFm2fmbLiTFfQ2qXYsEsA7yFh3yVmi9wkuqJ12urWuP,FRdNvUQdjeJFp7HmDiwMravRYuaVH5cDhBEp46pCfkxX,7sNG84zw5JehwHq6NegBSBm5Mupa7LFP8UFer2uL2v9Y,ZJsDZEqHP2wTF4TKMYbpNHnrBr91ZqLJqaEQC3etVtU,F2v6DXRHH8Aqe1TnTTgccpfbng3oFmzmPbrCa6P74Mcg,FQXEBHeT7j4udGfG9wqa8PnEx6BdXxSCFvKqBnmj8XiD,5htQaYfDwjpA69q8CsSg7DPwrnPqVSP76sNUaSoAs3hG,CMhRW4Hro5tYAjNhg89nSHTDyQwoCBsi6rnifc5ERUqL,Gber2o2ewNNUgbZJouG3C8oSoJKCVsB8kbK6hMotX6NC,6xGiHHutgMw8bm5fZqBcu73znhLaLejAWg343dSt8FNo,6uc7BFAJ1Ne2VjXKwX3Lg5wAbFxT497WdDNpXEuH4aDg,2Eg5djB2gA9QT9wqxGvkbsUijMfYHZnfUzxyBCSavbK2,GAPXVDRBSk3XGKNHAck7Huocg14JmhnvUexefL2vjzXJ,eFcwZiyVwF1QiVCSYH3CfvHpUNhTnGxLtv4RexMS5dP,BMsGrSaopkjA1iWjyQGDYCwXuZ2pQL9boFsJMLQ8CwnA,FQq7xTALnRU1b1u5GBwCqeBXaif1AP6G1HnTCsW2wJj4' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/BQUELWaGEmgVBinDgtuEkgFmRzy4sf29sPS52vGrVV6C,AGfKDYdMjPKkfUBkwgkkozUKvHmfA9ehNRQhHg6pQQ2c,7VH5cnhJV23DH8J7DQ6X4f8qQY5a1uwcMEMgeRBQYU7w,B76hhxt42zxrVzfspr9QWGW6wQTfN2SeCSBeGjfeqhCD,G79vAKXBkbeTp7uyUfCpJpxL1jszSbzTGsrRMJ8qYVLe,7HqH2KhogWH9Urbs8inkjmNLbYutr7uUv8MrkEt8bfQx,HrAJFro4aH6bWaDHT7FYKE483DtRAod6MowEm41WPKRH,BsKTDAWm7SCHMNp4fFaaWoxD9SuFYtsuaw48DZNCZAUG,6PD8gxTHAtEGtJrLAG2kPcShEXnYcHUY9PZ3U1r8qFje,CjkZM4w5budWjx2dtoGzkP9DHpCjj654ztDPHLJzFT3C,4FYT2jSDjzdxGbWCs45zuAaxi337vjyCPo5mNFfdst6T,8MKEYzoJi66QihjsUdWjm9VP5EpU7Jvws2wXByPWUjQG,DXU5nkSKHCdCYWJD6qpmh5RrFnuu9rk9tNJLgGPW8XFG,4rMzmjhzBnYgbXvc5ykAXnt75Agw5R7t9C2RKWLSS2jk,4PrNt9Gb2sCx8hnUGA7jQnn1kqL7JnXcE6EiKmRRRQyC,FFrvctNGy22x3FvJ1bxdLz4P6DfkkrtTSVg4EuoHdvY7,3MPShiUrweKHwUvYgMyZh4jSnTRUnK5RrHkQp7yJUwtj,Gj8TDfePVRujAV6swoeKnS1vXAC3a4ucJmHPeujUv2X4,JDhM6aDxhVPaBAok2ConmMZw5rVYqt3ipvvAGmGNUsrk,AGZ7ftHCzeVxCqxcSgKJ9H3wRPaYZ8RkQvqMG6kd5UVj,8b8UHa5UVBtkTmutcZBiufvi1rUHjVgE23nzkFd5rJPS,DKVUQtGm6jjyS1cKpD9KbzLN3s6rPbaNuW61CA3C4QWj,AJuMgRLfoLEAJgdh1ffw9ZNMgsqgJDQGW1Gn6wv9JjyJ,Dt3fUq6sANR4kKQUgiQ4bGki9DLPVKNUvxtPPBnDJ7xP,Az46riKkQGpUMjJhe3ns6EP2Aa1KA5u6wqrpJrXLj7oW,4Hr6Gqewwi9R2Bfyn13HH7RrNV739NjRj6qQeMs3hEfg,DZ3e1dQaNkdxb1dXVjWqgCaXCuEJvJ2ddXg7sB64Kid6,DnP64SG6iJVqgBpHhhh1t15jgmWoCp7Jbxe8N2hD4uvt,6seEiVB8kc77MsZb9PzqKKPAfX18vfEAPdfCwtkGbvFF,2EWk6QZwLpzRhg3WtLyjg3GpwWTnzPCQsevtXqDtLkrA' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/4BdyuZ6tKNjEjxLTVEWdmBxwKXtHSVXFfdb58dv3Amxe,4xzuULNYWZrVkgS2yjVgoRdCfDazWjxARPLEvTrfyi78,7uftrv9DErEmTqgcHfZZN6AdSjvCUCzdJWrbc31bxHpd,wVUsCmAzneUTkT1GyosoQnqBeKMkLmGbK2zCFHC6EkS,55wKVMPsFVHnGzA7mBHe4DuDiJ2vFHYsztHxeCjMHs8N,6NkmDn4DwAhQqp9wN8MJoL1xcfYj92hcY5DCj2pyFH8q,A6dz2moZKf1SFyutbY1sAFDwXsmYuiw6aaedjuoNNeNh,G7oTyNejzhPBen58K3ZGzsZJ2UZYVdq8ToerXhNWLF9r,AEq28ecihceKR1mhtS6ReZmPMSwQNspg3W1Q923M8BM4,GhDyjh42pBMyerv5DngWsDWrXJPL6QVGNmwBYPK7Qp3W,ZJsDZEqHP2wTF4TKMYbpNHnrBr91ZqLJqaEQC3etVtU,FQXEBHeT7j4udGfG9wqa8PnEx6BdXxSCFvKqBnmj8XiD,547FmbEtZ5FjuLhahGsqnHmeG3Ncc1wwn5ULcw8BTVz5,392KWiPbna4CBofWrShJH46ZJS471hUXappSm9TeHUPW,H1Afpn3r5tkrFE7v74NWwHHVgqaCE48MTEzzZULT8N5p,5htQaYfDwjpA69q8CsSg7DPwrnPqVSP76sNUaSoAs3hG,3UVc9seKuMG94d4i3p6JxHMiY4wnm88UhPEmdRdRGcBV,CMhRW4Hro5tYAjNhg89nSHTDyQwoCBsi6rnifc5ERUqL,Gber2o2ewNNUgbZJouG3C8oSoJKCVsB8kbK6hMotX6NC,6xGiHHutgMw8bm5fZqBcu73znhLaLejAWg343dSt8FNo,6uc7BFAJ1Ne2VjXKwX3Lg5wAbFxT497WdDNpXEuH4aDg,2Eg5djB2gA9QT9wqxGvkbsUijMfYHZnfUzxyBCSavbK2,EbbLS4AgbNrbWwCc1t9vzz4w4osNr9nBGDt6FZuEtGro,5G6QiEPtGeKBQSBcgsdkRJaQAi21WkQ38DsCPN6KbbW8,AoqH6XbNmsuTBNgVJFGStoiKC8JyWuhWvbSifxhiWUWS,DqZkDXKWq5HtALkCm6SdCYXuRhkTCSFNoKaYTjbfNhoc,ZoB55dw9GPFgJoxWHGrCNCu8kub8iRQLAfogSACYa72,BLNrDRnRXgQfsFth4YkRGRgHpuvA5Z46mSzGnTJRD8oe,8PiQkFp8BFpEW5ao8VWBJVnEXi7q7ykDnhoXZHcJcfE4,3UNojmzgxed9U6HwtTWBRLhMooBKPHViWheeQmszymqM' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/3Wj24y6Hm4bJNX3asi4QcQJVHRbnsE2YpGtRz4Cz8ueJ,5zYaCEK1VE5rQYdr228eyt92XfKpbUHQoWRGuqwMzsVE,6UH9ctJWDBjienEu5zvWndR8ajsWvHXVQKQom7akssJN,E21UWzrqrMHCxnproVTzTmR9rDbyDhYNLaQr41E28yF7,GATTdpt1jMEtaZRLA9QRtg3Ep5R2oAfGV1tqtcNb5Enm,eFcwZiyVwF1QiVCSYH3CfvHpUNhTnGxLtv4RexMS5dP,BMsGrSaopkjA1iWjyQGDYCwXuZ2pQL9boFsJMLQ8CwnA,FQq7xTALnRU1b1u5GBwCqeBXaif1AP6G1HnTCsW2wJj4,HfvyiZofSMhG6Qam4dQVJCdFMFwzYhaokcXnpaCcNsbR,6UHFgpC1PETgmkwXSFXMaUSxJVj9cusQyrwTmxLCH4V3,47et7EK5Cx7hJ99Ny8UN4HQ7YxGxrGxkdD78sxVRp1zh,3AZwZ9zEipfrZXkUyX5vpQ3FHtWzthho2E4a2iEBWtfU,ATRu3j1ByHQN2ms9rY9NYZmnqSdfLf7uhCxEr44ipTNt,2U8ArkybhF1Y5p7kYbvF7mFKqxdAWkweRBTrPky2GQQF,DBteDmmQw7FpxymcPVZj4DJdYDwPia7fWdj9xgoPMfKH,4FZHffBrYDSjNWCyd9gJR1RTW4TGMwjRJKabhQozQfpN,FeUEng3ucCpgtmh35HPMyYCK7Bxke7mTqHCDJLgihNYA,dDipStAQFzxEYeG2Nv2THMAA8TFKP2m24n9mGDm9CV9,Zx8G6DitRv6ZdZ1tuZeKWm5b53YwG5RG9ThgRabcRSD,BNuoNoa5DzND3h6Fqxsz8S5vfSXLsZmo2Zd2m4faWr3j,FpgLHowexQtPuu2oTJyPuB32HBF58kZKbNj7xxzc8KBm,BZkdDDtKLasxA9DqnqZp2MQoKD4u63oFGFSn16XDZZ56,8wXyZZYRGg1VFS8Z8X8qduZkh7eSY5d4MoSEuFVZjKa5,3N4rq8EPUjfQ2U374gQWyCAfv8edCmcqbEW7N93GHzme,A1AnDUYFYZSPkaxy4NMZKNryGjXwqbE2VD5BdEoYEz6v,2S3CJVT74eGJJbw7ePkAEZoKMJwE5Si6YTPefXSVLw4Q,9hSEcLA44jrkX1D8dVvG3dfXC7ZRaT8Msckyawcj1bTU,GfkAkcPdjfGwxj3cxQpC7GXHTis2iMmtTDkiLSVH3p51,HWTrzGNNK2us77ve1ULEVZ5gSWSrF2VYxXiNprbegjkG,TqtyCZBMoGYqPstQB8HDztgXUS8ShhKHK9GXBqq8kXF' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/7AfPFfqQHkBHm5FdF6aFqSXx6GNpgg8oJzcAqFuXM52y,7HqH2KhogWH9Urbs8inkjmNLbYutr7uUv8MrkEt8bfQx,HrAJFro4aH6bWaDHT7FYKE483DtRAod6MowEm41WPKRH,BsKTDAWm7SCHMNp4fFaaWoxD9SuFYtsuaw48DZNCZAUG,6PD8gxTHAtEGtJrLAG2kPcShEXnYcHUY9PZ3U1r8qFje,CjkZM4w5budWjx2dtoGzkP9DHpCjj654ztDPHLJzFT3C,4FYT2jSDjzdxGbWCs45zuAaxi337vjyCPo5mNFfdst6T,8MKEYzoJi66QihjsUdWjm9VP5EpU7Jvws2wXByPWUjQG,DXU5nkSKHCdCYWJD6qpmh5RrFnuu9rk9tNJLgGPW8XFG,4rMzmjhzBnYgbXvc5ykAXnt75Agw5R7t9C2RKWLSS2jk,4PrNt9Gb2sCx8hnUGA7jQnn1kqL7JnXcE6EiKmRRRQyC,FFrvctNGy22x3FvJ1bxdLz4P6DfkkrtTSVg4EuoHdvY7,3MPShiUrweKHwUvYgMyZh4jSnTRUnK5RrHkQp7yJUwtj,61ZzC2WGabXXuNkvGVEAoB1QWwAAgXEysFtCYBLFLj2g,AGZ7ftHCzeVxCqxcSgKJ9H3wRPaYZ8RkQvqMG6kd5UVj,DKVUQtGm6jjyS1cKpD9KbzLN3s6rPbaNuW61CA3C4QWj,AJuMgRLfoLEAJgdh1ffw9ZNMgsqgJDQGW1Gn6wv9JjyJ,Dt3fUq6sANR4kKQUgiQ4bGki9DLPVKNUvxtPPBnDJ7xP,Az46riKkQGpUMjJhe3ns6EP2Aa1KA5u6wqrpJrXLj7oW,4Hr6Gqewwi9R2Bfyn13HH7RrNV739NjRj6qQeMs3hEfg,DZ3e1dQaNkdxb1dXVjWqgCaXCuEJvJ2ddXg7sB64Kid6,DnP64SG6iJVqgBpHhhh1t15jgmWoCp7Jbxe8N2hD4uvt,6seEiVB8kc77MsZb9PzqKKPAfX18vfEAPdfCwtkGbvFF,2EWk6QZwLpzRhg3WtLyjg3GpwWTnzPCQsevtXqDtLkrA,ER4nvRxak31Q2KW81arg6syc7TUVNByYudeGZALcTaX5,8SZGQjtpqPWDkTuNhFRN5PdPGHxvVPm6Wb66EUHefYU4,DL7Gvf8yApkw2DJ61M4toPzMirro7anDDEjAMYNTmjQf,HPWYQtMy9E25kkF5SwWoBsv3pPWJM7SCeLvqVt2Mmggj,5vM4t7MnGujVVCtMZuK5knwByVM5e8tko3hZX19X214Y,D5YxFVqPXgMnvsfCsKTrCq7y54BF3N8XqeoKtSSoejAV' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/9ZbN71HHdNA6pF43DLXWEJamUhcVP1rJZr5WADR2WiYs,Bie5WSdrPP8iaq5u73ZR8auKsdyaoSuMkkCAZDCvqxY5,392KWiPbna4CBofWrShJH46ZJS471hUXappSm9TeHUPW,H1Afpn3r5tkrFE7v74NWwHHVgqaCE48MTEzzZULT8N5p,5htQaYfDwjpA69q8CsSg7DPwrnPqVSP76sNUaSoAs3hG,3UVc9seKuMG94d4i3p6JxHMiY4wnm88UhPEmdRdRGcBV,CMhRW4Hro5tYAjNhg89nSHTDyQwoCBsi6rnifc5ERUqL,Gber2o2ewNNUgbZJouG3C8oSoJKCVsB8kbK6hMotX6NC,6xGiHHutgMw8bm5fZqBcu73znhLaLejAWg343dSt8FNo,6uc7BFAJ1Ne2VjXKwX3Lg5wAbFxT497WdDNpXEuH4aDg,2Eg5djB2gA9QT9wqxGvkbsUijMfYHZnfUzxyBCSavbK2,EbbLS4AgbNrbWwCc1t9vzz4w4osNr9nBGDt6FZuEtGro,5G6QiEPtGeKBQSBcgsdkRJaQAi21WkQ38DsCPN6KbbW8,AoqH6XbNmsuTBNgVJFGStoiKC8JyWuhWvbSifxhiWUWS,DqZkDXKWq5HtALkCm6SdCYXuRhkTCSFNoKaYTjbfNhoc,ZoB55dw9GPFgJoxWHGrCNCu8kub8iRQLAfogSACYa72,BLNrDRnRXgQfsFth4YkRGRgHpuvA5Z46mSzGnTJRD8oe,8PiQkFp8BFpEW5ao8VWBJVnEXi7q7ykDnhoXZHcJcfE4,3UNojmzgxed9U6HwtTWBRLhMooBKPHViWheeQmszymqM,ECxoLymRy7xycShvyae8sTvkJXBBkEPz3QdCHmrVcR6W,HVHB2iJXvqVYMDhuUTnY5yXQPj3F6uUe4kWdYYS3QDHV,7ZsE2dpq3agoBqHcP7TS4gvJnMkexoSFCM4ANpFrrjcr,E1eyAm2JtneGgwcGMscNctCNLUtgRDHPqvSB2WujWWVc,GAPXVDRBSk3XGKNHAck7Huocg14JmhnvUexefL2vjzXJ,4aYbDFz2PHp3CwfwgBLfnCRMUjuDbBoCt3xtnPfo7XbS,CyQd2GdGtN6UKreGvrAiLD6iQAdYQUrsAJuPksoCRpo7,BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s,3Wj24y6Hm4bJNX3asi4QcQJVHRbnsE2YpGtRz4Cz8ueJ,5zYaCEK1VE5rQYdr228eyt92XfKpbUHQoWRGuqwMzsVE,6UH9ctJWDBjienEu5zvWndR8ajsWvHXVQKQom7akssJN' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/dDipStAQFzxEYeG2Nv2THMAA8TFKP2m24n9mGDm9CV9,Zx8G6DitRv6ZdZ1tuZeKWm5b53YwG5RG9ThgRabcRSD,BNuoNoa5DzND3h6Fqxsz8S5vfSXLsZmo2Zd2m4faWr3j,FpgLHowexQtPuu2oTJyPuB32HBF58kZKbNj7xxzc8KBm,BZkdDDtKLasxA9DqnqZp2MQoKD4u63oFGFSn16XDZZ56,8wXyZZYRGg1VFS8Z8X8qduZkh7eSY5d4MoSEuFVZjKa5,3N4rq8EPUjfQ2U374gQWyCAfv8edCmcqbEW7N93GHzme,A1AnDUYFYZSPkaxy4NMZKNryGjXwqbE2VD5BdEoYEz6v,2S3CJVT74eGJJbw7ePkAEZoKMJwE5Si6YTPefXSVLw4Q,9hSEcLA44jrkX1D8dVvG3dfXC7ZRaT8Msckyawcj1bTU,GfkAkcPdjfGwxj3cxQpC7GXHTis2iMmtTDkiLSVH3p51,8VFM4USCoYsHjdszdtT7sSsWaYHddndvwtXXRxMrikpA,5RwtD2tC44tQzSFPeeQjX1uERUp1iky46tmUdAmfBY8a,74sGiVPBGEHW1bHyreHsboGWbUwVQ8TvHwy1Sjho74oN,FfJPJEkEkVt83KtuVfbZ6XBs1WBg74RpmZCzatCfwihS,HNJD1r1QXoESWnXwPYo5uT44qdR8SmFDuaGhfawF9rNx,pnCPbGUWzqAHnyUGDek8ZgToZT998SafxDqLyXjsspb,F9z79KU4YY1JF4WDwtYwtFQbvP9hNZmX3xQGzfnjpsLM,DUtHaYZsab2KHe5JvGzx3FhHkzmVHABtcTJnBRURW43U,AMEWLPTmpCzxWe6gDrAuUFL9v2rC53KGSiib4r6HaQ1T,4q7KyAkYGhwhxZhzNSUt6HYS9wD6HqZqj9XirWprY3hj,A6qMME4p9ig23dnuAAdqDYMoWFx3QiKEtmLSHhP2gEq8,9WNf43vLpejPBnzJg67g95M6yxcuyPRttA2jPxYCQjtQ,HsS4bRmaUJjrRecVRs5V2iiKAFvgzAZmjMuBKVHNqdLC,8aQnzYugBHVPJciMuXvG4LV2kZYWuHEyuYe3Kic7Ye1u,4Tg69SNkJ2mjK5U5svtAXbefbpgkidbXmBdWQ51w6UfB,4RzcfW8R2UH81wsqxq1wzYsWk7SSf2sXH3sQGmuvEuAV,AGfKDYdMjPKkfUBkwgkkozUKvHmfA9ehNRQhHg6pQQ2c,6MnquaJgfWCHntwvPMeEAALfhfSBxMMdofSLcRsAVdyY,52TVeSpGceseiufzFNzmbysQPLiy4Jjgfm4MFtgfd2tz' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s,5oqznCzP1Zn58Vk4BxeCyHF5nm16zMwq2YBfB11TUvvp,BgCAThQnZUYMat5aYLv3ReEDgwQ7XS1ZfNtCJFLnLnDv,HK4SRL1XZ7x8YmRymgXpKMVBV18CfRJLhTaCcYXxy2D,9H5SGb1GDR7kodTagQ8vREnVMm18RNYMCmBTosQqwMsU,78B8dmFLYcrzx72J6Jgzgee6ZmoVYL5TaAQnPiNv6ZpZ,AUgwtm5gjz1uB3h22XsSKDrrHSRw4ka2FFF3VeDd72gZ,JCJ81n8YrenmHsHvQ87PR4CvvSxySv9js1V2REXPkUq2,AHcwVudiGUgQHsAUgRAbXKAcRRDjrQVyYBtE3N5W82SY,4eumnxLzFXWsXfpsxF5t438deXQPXQ99bhWj8coHFeQm,H8xaaGAGWs9YkpMe1xbgefeJ1VmBqM6LQP87Z4phTHZu,B9WysKJtRk9hvFYLFNcyJHPW4RU2YUExd35Hieae7GmX,EW5LMYFfXhXfLieB5rRMLcQrZek56GkjbdDsnWjmiy5x,FqnMAAcbjzjCVUEbmjVsL5jZqQudMBcjjNm6gYawaMNZ,7HqH2KhogWH9Urbs8inkjmNLbYutr7uUv8MrkEt8bfQx,HrAJFro4aH6bWaDHT7FYKE483DtRAod6MowEm41WPKRH,6PD8gxTHAtEGtJrLAG2kPcShEXnYcHUY9PZ3U1r8qFje,4FYT2jSDjzdxGbWCs45zuAaxi337vjyCPo5mNFfdst6T,7AfPFfqQHkBHm5FdF6aFqSXx6GNpgg8oJzcAqFuXM52y,HMTpXXJbbLubaa1pLTETQNuLmwMTVep83Z2TPNbhCEnZ,35aKMaCWcYotQah4GsnVq7AZzx5n1gartnRkars7dy2k,BJvLXaH3QvfD6esCeNz9K3g23DQkdZ1pYpa3kzJk63cR,HEdpqL7FvMMT4QANZSj6LeMtbN6jgyBtaEpBZQWUeAUW,FcVYd7YAxVGUsuJWXaMUamhfZ2rGzP4RFE9LqqhjgAMV,8weuFhFEzvjWksoZw7aEZTcRqmsnY6NpbNPmV2y7kwAV,48eXeUY6qaaCTMEh6EigpzdxEJY7VJoYBz4UySxKnN4o,EUjQroMBPWvrEq29dPqv7F3XTW6gbPiZz1jsA9YBdFza,DxdiJRcut5MNC2cSEYXr5XJri67px4LAVPNA6pbnfZ8H,CY42zMaX4fyXtADw8oqw9g96mEQjqkTPgVsbGFpvwNVA,7dJLv82grFeCQkqu65SA4F5yAzC7b1i5NDR2gHkUVUWm' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/8gN61tRRMbncoi57JP1h8AmRGfT97XgDRAdyqdDUnpAe,7Jg2wDaUMYnP9GaGeEGjey4hCYLVS1ppHvE67PL8JSUX,CyMpLQ5hMDMgVycNQpc9nNNjahruSG53bQB6PHUDesZN,ZJsDZEqHP2wTF4TKMYbpNHnrBr91ZqLJqaEQC3etVtU,FQXEBHeT7j4udGfG9wqa8PnEx6BdXxSCFvKqBnmj8XiD,547FmbEtZ5FjuLhahGsqnHmeG3Ncc1wwn5ULcw8BTVz5,AQbsFdqewsPNrotqK5pz4eh7mf4wf3yojnsfuEAoZ449,3HJzMPMxPVCpKRqM4gUQYXyBobf42wXPD8VS2ZufFPwm,Drp4DfxixKTKoofLoq7JNeS5aWXM3ujYCYdsW9Fjkv9s,sFBWThbANaxXpghUQw5e9dhRTU2JD8PyUt4Kj5ooY1D,4BdyuZ6tKNjEjxLTVEWdmBxwKXtHSVXFfdb58dv3Amxe,4xzuULNYWZrVkgS2yjVgoRdCfDazWjxARPLEvTrfyi78,7uftrv9DErEmTqgcHfZZN6AdSjvCUCzdJWrbc31bxHpd,wVUsCmAzneUTkT1GyosoQnqBeKMkLmGbK2zCFHC6EkS,3mju427JKuv3YAXqNoa94BvwMEUHH1waSSBtDcfVKDBE,FNcvY5Qtb6SCVpveBUnUkEjgrX9ZuvhyrEWEcTknrLg,B8tGWDUTMTTQ386ujBCHFYjiMf6GRo44GADsrU7AiVB4,8gtqofeLS8HaXRhrm3tfWGhFYQR1CjbzVen7rXoPdabY,55wKVMPsFVHnGzA7mBHe4DuDiJ2vFHYsztHxeCjMHs8N,6NkmDn4DwAhQqp9wN8MJoL1xcfYj92hcY5DCj2pyFH8q,A6dz2moZKf1SFyutbY1sAFDwXsmYuiw6aaedjuoNNeNh,G7oTyNejzhPBen58K3ZGzsZJ2UZYVdq8ToerXhNWLF9r,AEq28ecihceKR1mhtS6ReZmPMSwQNspg3W1Q923M8BM4,GhDyjh42pBMyerv5DngWsDWrXJPL6QVGNmwBYPK7Qp3W,6vB26jtJcWcezmETjrFbaXG2qVESFj1fcijguxDY94Uj,B21ymeoKti9TH7j1YrMAMyJujveE5AqMZoR8GFvbQtu2,FT7fSt3WJ7cntEpjtfJTTzk5Nj6sM9gmcukSMkzfB29Q,9mdVuB6YyUtLDuxRLrapzgi47tcqxJjQgtJvWWZ8S7xF,GZKatLTJ7EdA5fkffLYXuv8WjWYXBnLWsxPKM1AA1aVr,4bhykd9BQWFWoqh22A3cybpBghmkT3NBwTGfZY7xKpRo' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/2GK5QMWfaEmzAioZqXbZXUhe7jJydUfDi6S31YLWyFui,HZSgPj3agLkTNt2uH2Z8hPFq7FVkX9STVnYZWH4SucUT,D9AuRriLGeS58dNhPWnW3PMGMb673cFXJzKVoZafDNUY,8j4qM16hTVpUBNYSJ1XDcx3BFe6speEsMjFoq49LBB5A,7pSCjewnCG727awXNTJHERGUZcVKna5rhECAYfVzzNZt,DpHvXrB5urusU17bRtFbKFWnfQyjYpXHqN5PjhXeyeRJ,3DTYNW3jQpXfaPFtdEha1EeBPxpLV6bReLEpPJ4sX4wf,G695JJti5uCibYaBtrS5R1VpNZ8oa2x9SuggZbdH6NdH,2amBnCFjBeJqf9vGuEwPCENs2YdUAoZz2nCreUx5k9XD,4ieWxYD55ib92zCa3v3fhgABjEpfTzhA5E2dE512scHW,D7sz982Uix9UCAj3b9vFz5HJSMRDxA9eTjBY8UwDrmUL,AAf11CaLcTPP4JFfwMhRUiBQuoqEAzCPA23xWGKPfjcL,Q37mB1Fvj2ggmC4WKCBvf1zT6BzdD9TNh2GSH4oGexf,94QHrXQq7s6CmBP1CWg23v3SDqAEAVDQyCBRWR1xeqRZ,4JmyDPoqJ9Fakcg36yq7uCUNdUTivRjw45gvAtpCNXbq,fgLviYLcD4G4XuFeiuvJQJBzfv4oTSG7vcVdc6YYwyF,Fbn4BTobH4a4QW1Gkjc5MAbTiNJhdW8R6MTtWVPpJkHn,BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s,7W7aJkrWpP5hninBwPoVtZ9G94QV1mmWXUWZeGCBVhJS,EbSJFKB5b6CjMcQnXXHNg18qKZNAEi9vx3Y541SHdvYR,4Sciqr7X3FEqm9KRQbXhfrahwV8b4dgUyFk7z8dWxJnB,8pEVnYgPkRF2WsPse24HytuypCrFD5PZafanV1X4pFKE,23LVvRVuGnuT9S1zFugAYdoin2iGu95QNyWTQ3sx2UJo,6EyJPJitHSmL9T6fcax9ccES3PAzcsGsPUizqAXjEcqp,ExmEHz4ZaKby9dxJyU3CfnVwAwLDAKJBnyuje5PTwGrh,Byxu4CWd8kxq2buMAP8mYg3jQ1Zh5AL9DDdYzAukNsyH,H4UxesqQm83S78NCkJ9LeTRKQTE8R5kdjxbUW2HcEp23,FGjLrgjzcz56JdH4dE71vDLiz1rDGRp1cXkBBbfLAHE9,63f9GKSwiTpy6XfU2jcfHTrvo7fV23puk2iHFsiAS5c1,CMuQb5NngFB1mX5Ydz7hiGZdX1hsF1KndYcxFUSKD5Ek' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
     "console: Failed to load resource: net::ERR_FAILED",
     "console: Failed to load resource: the server responded with a status of 403 ()",
     "console: Failed to load resource: the server responded with a status of 403 ()",
@@ -28,463 +48,844 @@
     "console: Failed to load resource: the server responded with a status of 403 ()",
     "console: Failed to load resource: the server responded with a status of 403 ()",
     "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=10' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/Bf6RBms23XQiFMEfEeL5CsyWNML3fwNZpERfZS2gdmDx,5aqytAKZumjPogSxsGzvVSPCFGmznnqbrjJxypUQgDQM,8VGqCBkB6eSFLQTvow2CFKzuJqwYqjp8biCq1dyFqHZU,2Yrj6EyBfyrZPZurss5YiVvb5BzfpNoA5WnPdKFTdUEi,CPAxzwJd6XYKts9T1mkyMxCRKMsMzSRWWKrHDLfX7mGG,73gWWzxRHbGF8neSVpzSnocm1PmLNiPpGfW28LQKUc28,83tJorm4gapmh3rjBJwprxokSJk6R68kUhAPaD4fAbmX,83thGaiML9mFx3a2HHpCPFYqyQBubhRsa8ee3uk6agoB,82aGEnUiKf6HinHRn2kRokYAxiCUuMicTtqE5LqoLfqi,8fNE1V39x1cWdfY67qpy1VUyHgBxPvvPVRjbuRSGaDuQ,ByKQfzrZhiq5zNRe6au3g6BQEM6eT5YFtzyZggXqonPb,CfJYD2oiNN4fyB36VqXgZvcqye5uGNsHfnAR4bq8Hn3A,JDUHEJhaGABN7T6K8S8UktMkDsNjCuCsfu86Xp5X1Qm,6Mreb1SALVwYdXBmuZWCzM1T8ASzEuWRzVg197HRrFc3,HspcEdcRZTeqvUFSZWXMSTh7EZGZzmFm6fSXLaWRC4XZ,3EKctqLS4kz6oQiinWCUhEVRbG3tV3YrS335V8rQtQjd,3NzVM4R9UmmEzEvfYgkamsj93aS9X7xiX5xPLgspZtUD,GKja1Us7q6MgtcpfWWpGcKnWVovL7FoKmouXC4rRCdGi,7BHjf1ajJRPqLSen67Qe1Na1gieC2vgGzUYwLge2LRXy,FQf1EGBBfeaQ7fp1eHaTCR2sZZC5y2xssi1jAuXX8L9G,39g7na5zSC2NnPF462wkW9Ruh69JdbaaaE83j3SrZDVr,3XywGoMytkawxsbvgZbtqxS2qsZVnASkkPifzRHueigJ,FdbJqqfJNbeFLhcVwVFAW4aX37mQFmpqMcSQ7omQzLQE,78aWzgdgYoV9NQiST1Kqw6ADwL6ysZfmd8A3K2NbNTgC,EpgUZsSpM16TncgXMjoe34361S98qcPcuXzkLkZugisR,CDkWSPu66QLz7EJKPZ7pN2kAcDvS7TytLvbYC5gc8MJH,EaTYRuFJBVVjMmkJkDjKvsaGE9PzWVoYSAawwdDYvhUQ,Bs72XDSRh3y8BVGrrDUsnM91gwrUjGvfXsC3xnuSSXgc,EHdk824rYMgQP9KS97NiCbCQacfhKxUtbWcPRNJ5Lqcj,3Vj823HLNKnQTmG9WMEvHUWXUthr64upwzLYhuABwQad' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/GRK52B9apj5mUPPknHKRTEKEELFKaM2Qt1nRV2SigaTW,7V1KVn8Vf5Mzku9DREkW9fsA6nv87GLdVvVm1Wqo3s8s,HF3CMzCUq5MhjuLqNf8HAqUaxMjbV7WPRTAKZxeS9MdH,EMhUX41GY3nWwPHrJ7oQLjpmJRYyZbnEQuKq2BsWufeX,CrVpfXkJcSAGbBZroLsbS5yEwm44Me5Ay1yecTcBwW9E,GetZWV2jtUrunMPbyATEfvPo8hhvj1UCck4Wh4vKvBzm,B5xh8eKxNjfyZ8y7XzBmSGjxVAFxPudtG1c1Eyvd47DB,6uRRdzCJx2PNLBZRpna4UojBe88R6jfQ2e3pLLFLRbz1,Dfwz95YG91RaRuUwkPz8Q8QkLyrUXbBsjT3xYS9NowHy,vwPaA8GibDpsdKY4CzhJywqjf27DWdvDW6Zck7ajxMb,3uvXfE52HbJ3UDzWZq1wUZStuakJaVkcywcAYeLAyJSW,5ufSAf8PXWhnLBgE145y1qJttVWwVnudCsSwFgCmXGYW,EUbC2Rp9WHThZsNdRc2PFnuFkB8t8xonY4D1kc93d9tM,F4okWmDuZ1yNbtydzUzpm9fF45qTLGCsZrQGEJXqZ3rP,VLfKDJUgAJNemiPb8CPDhSexqFKePPzqeC3SbX3gSJ6,Brs7RZB4rGNQpTiPyGfJYZJrbPCSs4KimT6SvevUKxgx,8g3MyHw61RyBmcYRd9kwtZXo16ppxmStdBYqYCZmFPRU,6EgG5dUH2FfG7RpKEzdUQbEoVQF97HfK7TTaveqLY8h1,C9EBJG2qpVkJyXUGAQu8JeLz2gqsRrEnvThG2kbaQT1X,DTRUdxy6ef9wfKrTCVQS4pgD8GuaYYagmNUU7KQkWox8,2ESCp6k6EgFtkQZYPTvTyMBUb9BBxd2VHxU6qAFg1HUx,GCoujU7VrErDKAdSBLyRNjHLB8SBXcwhH1i9Dhnj7gHC,DKCqYfWVv5PNkkd1QtNoB3RzLTomLxyQR36sMfPHsZa4,CvE7JKRFCnpdNxdWNkEJ2aUsdeKYaiyns2kYYt5eEmi7,2gcu9htreW3JsvAowc2zQt9rEbSNR7wQz5qVHMyBTZ17,HiMj1WkPZsNroMCA9qRaTp6GgQdR5rgdXjjKJLWyj3zE,7B657vUrMt9mLCQbCrRwdbeMCSTLV9Snoekk8Ti6HFqP,A9W4wFc8Z5omRc5BtmcZ8oZkxNjYrHQrrRqjK7zEZgEg,JWZWxPQGixXyDkhBUfcK1pFZaQurZXnUVdMKg6grPhP,CXyX6dnu5Gmf3ybWHfj7xqUSfmtynSw5sUkWiHi3Xh6d' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/FodaPQC3cxserVQ5gxPVV156dsynvFdM8zy1tTgYWM6J,HLY4gB9rHqSSb2trH5KcZdoaZ6nyD68T5Jxmg5mfBbjq,E1Xnha9o8jhSwNPAaQSvccKZ6Rpz9cLuTPxZXgraxfrd,DsPCv4xCeaQ8Vk9rL6fgjvhWnhWS2BoJCbHa35qi87dV,2o4wZhU2SSzc6cPZtGVQHm26kTyrdDkfpp3ZJMAojL2G,39QKneiaUcwunXj75BdvUp1Qa4QQuyWd9GM5ZgVQy5iJ,uj3TVDHc4LuPk2b5HXpnNMnRAW4CAFEpnhGtom4Cuey,7h7wZSJV6RcrTCVeCLEkyHEYKwRvHnEazUtPC1YfwERv,65h8KpDyHcVQwNrJtJfu3PyHj72s7gszSsKbbSkzDBYz,2kPMiFSDLSXjzu6ARfpRyjJZKEJWEcDxDCZ8Dx5Z4rZt,Dt8k1j3h8dg9nFEhwsEZrrr7BBmcLVvFMifbqjjo5aSs,ByLYFqvEyi5Bgm6tnTcqQfufcT8tKRJeHYZMaWzE9Q78,2LccFrGhhcNcRBoep9P1ocL5YhmmKdnthZaKgGJ6k6no,BEt5Kd5tnXmohWnAd6BJC3NFGPSwQGtrDZFcNjKsmon8,GPvZKtGCqXodqrxiqcSQHijyfFuYc6zh2VA1aP6tAg6Z,5SVRLd4gx7BwR1gUvL8HnjxJQu994enSbPkziDMXTyoJ,7TnYE1b6gqGwtrWB31GNHJaomF6kWKp5Gqa6C6qzfZMK,mfjZWMYcjhP5mdCw42RndAz7fYPNrWEnXNn7VFgeAF4,H6Nh5YdGb9ZCvbbScBAMVuzLznK8qJK7J2EjKpRSccMr,4SCwdYa4VQF59Qx9sDVEjwwJukq6fETNk5KUHpFyV7Xk,9V7WRmVxwYdnGkGSXYhVZbaZ9Ayc2792iCZ2ifKjGsZq,8fdm5jgbHuYtzqpGmvSe52osaZKhCy5HUKMg2Vnn4otU,3Cfoxo8UqGypw3qn4NzxX3e8eszhbuqm6GtDcQTfSeGp,7kL71SxZ4FFcCdJfR9NLJRmLkVKMutzxAmvdmdinx2tA,CQDL8Dqe2L47iGQbfWxhs5cgJCnipC1HsaTSynjAwXuY,GJ9Lc77dmbgGx4Mz63zzpdv9PGqJtjotPZLXMhSvQUsb,HLLM8jsay9znGcWcHTAALorxsCg9pF27gwFs5CZwnJBi,44R9bhENvyb9nMJPGVTCAN2P7VtwHPq3sdgkTPbP6TKX,F3UfJ3D3ZjSjAG5gr9dTux86JaWFvoXhK9W38d5FSgmQ,Gm8F6Tt6VK85GS3bZVNhTxP6jKK9EngQr2KhvXrn8NDN' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/5Fe6VvSEdPXAbxzacXpJUxVwF3BrbAa5trswVtP2V9fs,m27Hwpgwv5uv1RbrDdSfj43vDumaZ5t9wQfhwSMTGZD,FvbkMTVWkFTsiY63ydHRQqqb9UhEU5JqiCNggGGn4QYz,8AHRWPabMw3Aiqtyg7Axq8jUAbu48jo1MkdLMGK8ghAx,2Cd7iDjtbkAzsvqUy97hTysNDRqJ3aq5gxQU7BK9v8xs,3gogJNq2GpUTKNrYMim57tM7R9c8YDB4Fengc7akxBep,EMhUX41GY3nWwPHrJ7oQLjpmJRYyZbnEQuKq2BsWufeX,CrVpfXkJcSAGbBZroLsbS5yEwm44Me5Ay1yecTcBwW9E,GetZWV2jtUrunMPbyATEfvPo8hhvj1UCck4Wh4vKvBzm,6uRRdzCJx2PNLBZRpna4UojBe88R6jfQ2e3pLLFLRbz1,Dfwz95YG91RaRuUwkPz8Q8QkLyrUXbBsjT3xYS9NowHy,vwPaA8GibDpsdKY4CzhJywqjf27DWdvDW6Zck7ajxMb,3uvXfE52HbJ3UDzWZq1wUZStuakJaVkcywcAYeLAyJSW,5ufSAf8PXWhnLBgE145y1qJttVWwVnudCsSwFgCmXGYW,EUbC2Rp9WHThZsNdRc2PFnuFkB8t8xonY4D1kc93d9tM,F4okWmDuZ1yNbtydzUzpm9fF45qTLGCsZrQGEJXqZ3rP,VLfKDJUgAJNemiPb8CPDhSexqFKePPzqeC3SbX3gSJ6,Brs7RZB4rGNQpTiPyGfJYZJrbPCSs4KimT6SvevUKxgx,8g3MyHw61RyBmcYRd9kwtZXo16ppxmStdBYqYCZmFPRU,6EgG5dUH2FfG7RpKEzdUQbEoVQF97HfK7TTaveqLY8h1,GCoujU7VrErDKAdSBLyRNjHLB8SBXcwhH1i9Dhnj7gHC,CvE7JKRFCnpdNxdWNkEJ2aUsdeKYaiyns2kYYt5eEmi7,HiMj1WkPZsNroMCA9qRaTp6GgQdR5rgdXjjKJLWyj3zE,7B657vUrMt9mLCQbCrRwdbeMCSTLV9Snoekk8Ti6HFqP,A9W4wFc8Z5omRc5BtmcZ8oZkxNjYrHQrrRqjK7zEZgEg,JWZWxPQGixXyDkhBUfcK1pFZaQurZXnUVdMKg6grPhP,ACLKphDz8EnUofqJmGY5296AmiPagg8AW4ErsSBrq9iU,BwvzyWZj77sadZx5FZK7t6epiYqtZ2NZ4V1Rfcgny7vY,AsHSW6VC87VG44c9YQuvDkwhVg3cn4XH3mYU3ziUocHi,JBXaMNPBw1rNg4AsfK5jm1itfhfG4wVxAo29pAitFeK8' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/73gWWzxRHbGF8neSVpzSnocm1PmLNiPpGfW28LQKUc28,83tJorm4gapmh3rjBJwprxokSJk6R68kUhAPaD4fAbmX,83thGaiML9mFx3a2HHpCPFYqyQBubhRsa8ee3uk6agoB,8fNE1V39x1cWdfY67qpy1VUyHgBxPvvPVRjbuRSGaDuQ,ByKQfzrZhiq5zNRe6au3g6BQEM6eT5YFtzyZggXqonPb,CfJYD2oiNN4fyB36VqXgZvcqye5uGNsHfnAR4bq8Hn3A,JDUHEJhaGABN7T6K8S8UktMkDsNjCuCsfu86Xp5X1Qm,HspcEdcRZTeqvUFSZWXMSTh7EZGZzmFm6fSXLaWRC4XZ,3EKctqLS4kz6oQiinWCUhEVRbG3tV3YrS335V8rQtQjd,3NzVM4R9UmmEzEvfYgkamsj93aS9X7xiX5xPLgspZtUD,GKja1Us7q6MgtcpfWWpGcKnWVovL7FoKmouXC4rRCdGi,7BHjf1ajJRPqLSen67Qe1Na1gieC2vgGzUYwLge2LRXy,FQf1EGBBfeaQ7fp1eHaTCR2sZZC5y2xssi1jAuXX8L9G,39g7na5zSC2NnPF462wkW9Ruh69JdbaaaE83j3SrZDVr,4bdmhQu35i8LaRH5LjiZNHKWZw1nzBjbjiq9MJtht4Wr,BK3oAKwcgfqLxX4T6vRvFXF9DFcYTNgQfgLpxYFNwa8U,2RGsrdLLcaTHVA7yyB6hqqHz73gRVpJvaV9Fytm1JLP1,6Lp6ryjhKLxUEP6cpyPgkYXeTNzgFM9QXt9zUJZfnHjz,FLvLtAYvtPFvC1iePZCivUanYQBRa6NM5SDUAk1dJBF8,4KwpqsS3SkxYKn75EMA2n5pP9pAQrtzTppY7xBT9bNrs,7sMovXCPRGkYCokPEPWZMgLvVvA9TVum2vwjBr2dZXpW,B5Z8JHot78HmzUspfQ9hbogmoLDDvrtJDShxBEHPJxkE,465QQ8Gy4vX9p6nu3Mh3gYicoRozuSWYBESAniCRokH9,BWwWW7dMjU2yVQ99aikxxBnv8r1AUSSciPCJanaHr4HN,4wcVn1WAr47Ka3A77L8cZx2QTHLcyduyDixqvzGY1ABp,3XywGoMytkawxsbvgZbtqxS2qsZVnASkkPifzRHueigJ,FdbJqqfJNbeFLhcVwVFAW4aX37mQFmpqMcSQ7omQzLQE,78aWzgdgYoV9NQiST1Kqw6ADwL6ysZfmd8A3K2NbNTgC,EpgUZsSpM16TncgXMjoe34361S98qcPcuXzkLkZugisR,CDkWSPu66QLz7EJKPZ7pN2kAcDvS7TytLvbYC5gc8MJH' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/CkeKYQzKZheLn3cWnSXyac1kxYUQyUTpW3pCru92Nior,767Vs2GktXC3s59WKSgg1CkMWZV9VAkeK9Btk7rT9gJd,H6ZbvpsFvz341EjZgfin8wyQgpuZ8wEKz9i3xAccowKc,FodaPQC3cxserVQ5gxPVV156dsynvFdM8zy1tTgYWM6J,HLY4gB9rHqSSb2trH5KcZdoaZ6nyD68T5Jxmg5mfBbjq,F8oZ21QayqVmdPuPqnu6DkZHVfQFELdd7w6fguTKdrR2,CFB3NPTuVDUsJ5yFfkWi1ZGWqvJBKDeG54ByYDxE3NCq,DBBfikkcLN59xioKNRvKZSvnSKLDcWtFo496rMdd4VFL,743ngkxDk38Mo425QwMgvjj3DocVMvvthEDcPHnEyJ4a,Ech69gdUvKJVACsHT4FFAoyY55J4G2uR4BYLM7PxPftF,7LLv4e2jSYKTLTPXGxwSPePmZsBsuLqwkjzAjnX8Hy5N,Bt3W4TsiXcQZdN2eRyaeh2uDayMowUx2Wyc4P332vXvy,5vgDbNXh6NaECSjmrvdcMs2r9ypnjcgPc2sXvhoWWxvv,CATnAXpFvKQyShUvdnY1ofpumYwdWdkzVuMgKyqsawhj,3Y4865i71BmEey9nVFqeALR9NouHb6Pnnx2zFnLr55gs,2oGadZih1kjbyuRZd634Yn491moQ6e7sYbpqKyFvYtp3,ErJK59xxq5j52woC1Wy41PVtdYwVxJNLiZkTzNVt2x9t,7tZeNQ4nKYbpmrvj3bvgT6PtBKtwvgYuPTSgAnGhGgRC,3qaQYAmYQAjnr3SxDkwDKN9tMngVmZWbdavXHrsdCeMp,49cvj4SzcCLvb6FbxvbHdRxQvLLRgrg1D7uzuuYgWAn1,CKPfsZvTgfJGiH4nFdT5trmHBFcLivPVUYpfX9R98Xwf,AEKShYyfsgWJwLBpNgesp3rdwhHdLTzNLirVKQDnnFA6,8L5kNCYoHmnjDg4zJVUCBHbsotzsKdV85Vhz6XNMjvup,BtJ6B4LoVo5JQiRSkDKC3XkwEbnKJjyBMz3jaL71rQfy,6ibXa8CDF8c3krZLiBwSTM9xucAteN2tEscKc2SXwJQ5,HZbXYu3qdwVkbF6FKnnwuErvKN6Bmbx6py6pVuMYoakF,Dt8k1j3h8dg9nFEhwsEZrrr7BBmcLVvFMifbqjjo5aSs,ByLYFqvEyi5Bgm6tnTcqQfufcT8tKRJeHYZMaWzE9Q78,mfjZWMYcjhP5mdCw42RndAz7fYPNrWEnXNn7VFgeAF4,9V7WRmVxwYdnGkGSXYhVZbaZ9Ayc2792iCZ2ifKjGsZq' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/9xC5U4NDv2AbsTYHbroD5W8FPh83zL6Jt1SdVfHoRf8u,6454JVwXf57VnTTm24iJWALCjc3Vv7gEtf79fXaX5CTG,8qRyiHkZrCrBe9S9UkpJXUkWdQewjtZ9QVV4uuxedGvE,3SocD4QDPjT5ZZepHAVyfqmo4yAq5uhEXfxwZKLv7Njn,C6nLbCTzzT2FRGoqBBFr9xBHjd7LcW6Gos6HjDLUUzYK,5dStrC4RF7tkshuNn39E7pM1K8uaqFWyR61YtEkiumeL,HewZstXDqKLJyG7Qf8SLpsoaKFwXyF8rC9PGyFuHgp5k,82DoRTvkUrxPNFyR3ZC8x1sd5Vio5bsCuAZNXayTDrxp,FBN5oPB2ePmg5VUHUJ9mMd2tqB3tjBdBdiFFub75t25w,3pALKDXj1eDRY4xvNK1rTwhyJBaVFuWPF33XJHo1WCEy,Emmbzc2nKdWk5KYgaopy3FgoS3BLNLyzNVnMUW3PoWw1,3MkFpqEaTFTQM3LQZDN33gC8wzGEbkTmFYWBus6nhrS8,HvWoj53fSiVbpUayjesmwJv6cwXex74vPLjSDr4Ff1ob,FvbkMTVWkFTsiY63ydHRQqqb9UhEU5JqiCNggGGn4QYz,8AHRWPabMw3Aiqtyg7Axq8jUAbu48jo1MkdLMGK8ghAx,3gogJNq2GpUTKNrYMim57tM7R9c8YDB4Fengc7akxBep,EMhUX41GY3nWwPHrJ7oQLjpmJRYyZbnEQuKq2BsWufeX,CrVpfXkJcSAGbBZroLsbS5yEwm44Me5Ay1yecTcBwW9E,GetZWV2jtUrunMPbyATEfvPo8hhvj1UCck4Wh4vKvBzm,6uRRdzCJx2PNLBZRpna4UojBe88R6jfQ2e3pLLFLRbz1,vwPaA8GibDpsdKY4CzhJywqjf27DWdvDW6Zck7ajxMb,3uvXfE52HbJ3UDzWZq1wUZStuakJaVkcywcAYeLAyJSW,5ufSAf8PXWhnLBgE145y1qJttVWwVnudCsSwFgCmXGYW,EUbC2Rp9WHThZsNdRc2PFnuFkB8t8xonY4D1kc93d9tM,F4okWmDuZ1yNbtydzUzpm9fF45qTLGCsZrQGEJXqZ3rP,VLfKDJUgAJNemiPb8CPDhSexqFKePPzqeC3SbX3gSJ6,Brs7RZB4rGNQpTiPyGfJYZJrbPCSs4KimT6SvevUKxgx,8g3MyHw61RyBmcYRd9kwtZXo16ppxmStdBYqYCZmFPRU,6EgG5dUH2FfG7RpKEzdUQbEoVQF97HfK7TTaveqLY8h1,GCoujU7VrErDKAdSBLyRNjHLB8SBXcwhH1i9Dhnj7gHC' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/EG2AnnvFrXKDdG87VWNuyd44x2Y4RteMdg5PGEs6vyhz,3ETAfkuRESwSieYV58UFcxm3sKWhrj7sN41djYkTqUkp,4h1NZsSCwF1iGMZ4LvFxCBGdVxs2stvzdsKbQixcEhZc,yQvTfBC3eTyNhmLQkErEMMvrA9GPfHFuoYFoWWS6jW1,CQDHHuTTUpPbZJ8UXnETQvjEUcJcMCns6z17kbpuse5s,3XeNwK4ULFKdP1Dk4h99UJczdxqwHkKTSumFdcAvhVQd,A1wd1SiS2UQCdxGws6A1Te6ZPWjWFuxhypV1MRVxVhLD,88MtKhqAG3oYAuagkUYSBMpAzdisVVu3nBXnqY2LBG3X,E1Xnha9o8jhSwNPAaQSvccKZ6Rpz9cLuTPxZXgraxfrd,2o4wZhU2SSzc6cPZtGVQHm26kTyrdDkfpp3ZJMAojL2G,39QKneiaUcwunXj75BdvUp1Qa4QQuyWd9GM5ZgVQy5iJ,uj3TVDHc4LuPk2b5HXpnNMnRAW4CAFEpnhGtom4Cuey,FLETRgjm4uE1PPpsgkdi4xY4Yczce2EVQAbk16mgTRUA,5hGETxKywfeLURqULoc5GAqJBQHkQSHCgeRGD31uYQuR,mRYv8GaMbH8pi56YLeFuRvqUqDdXyFvZQQKddxAcRqB,5DGx3c8XYrgWJPAM21PeLgtYYffaimhEM2XA3W1pjLvy,4PsdtK1Zu8mjk28KJ3MX15V1srNDqDsHY9oaVW4oR8tG,FrNavzh7F9NsShD17esShCb7RsWXH3quMU2xzsgSbFEr,AfovtGTCEuf4gmmguFH5jtkuDfZnKYLfhDt7mkqas7z8,Bz8i1CKGLwMQx34avcXf6bkoCJRsZZWf4mtnAC7kZDGB,H6ZbvpsFvz341EjZgfin8wyQgpuZ8wEKz9i3xAccowKc,FodaPQC3cxserVQ5gxPVV156dsynvFdM8zy1tTgYWM6J,HLY4gB9rHqSSb2trH5KcZdoaZ6nyD68T5Jxmg5mfBbjq,F8oZ21QayqVmdPuPqnu6DkZHVfQFELdd7w6fguTKdrR2,CFB3NPTuVDUsJ5yFfkWi1ZGWqvJBKDeG54ByYDxE3NCq,DBBfikkcLN59xioKNRvKZSvnSKLDcWtFo496rMdd4VFL,743ngkxDk38Mo425QwMgvjj3DocVMvvthEDcPHnEyJ4a,Ech69gdUvKJVACsHT4FFAoyY55J4G2uR4BYLM7PxPftF,7LLv4e2jSYKTLTPXGxwSPePmZsBsuLqwkjzAjnX8Hy5N,CkeKYQzKZheLn3cWnSXyac1kxYUQyUTpW3pCru92Nior' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/8iZxg5uPtJBGbjKYKAWrSFZkPf11CnPbYfhtBxPXtyWF,DTDYqQMFLrYfwg7EpqYEpa4CmDmTWr2pmqU3NQfLt5p1,HcV5sGvXnh83X7eHhdPXonzTY61aj8MzaH8ybaAKAuxm,CqE3s3Ww4uJT88DtLMQBwBj2UpYautHs8otVuq8YMuBt,8LesLw87p7qM7aukL9VuctLzt731ebG3c8g8R27j9ayM,7XHH6B1J2ALCfkJoefqLf4tkkQAk3hpt5gchTFEk7LYH,G5ioGVAwq4jEkocfUe1vkhWSGg2o2uiLMQSMKfjEVr6M,5eEPNm1YYx2g5SJ2LswjRZSqvftQjEWcHaDT4392VsYT,JBeJSkNWjAESiPgzDeSFVwFuNBLzuurcvuXzi376kHG8,4vFiT9YoLeL2Px7KYYKaWLxrsLaxCMc2QXRAcJC4fRiT,64CP2pukWZBN8RCsZ3uZv3d7DV1mFDEnwENzQQkairLU,6rhHPB6AmNiZdFUFWrP5XiGosjB2gkeMYMXKbyTii6Cw,GgBx8HGrN4VPz6694j7P2qSiQ373Ph3TrvwMiwLakuLa,E3vVTiFwzktcPFz8hH8SBEnJPtqhDWt2XmsegCYUt7YF,Dqo4PhaGu3PNpGaJFQJiVHkNTSCTPWdwjJierwK5z9Db,5d6EsWFQBsV2kxUYDuzrbMP4pwr7i89BJmS45tati4im,67UMubLy5zjEHDZ7XXeNJqV7Rxt5Knmd3aNFngYC1KKx,DUdpFsVPHwAXWdDakqRYjNj9tddmEnn8YiVvfgriXEim,DTyorK5vdBE6tzYLspiXE5fmUSpSTHhT7NyRQHATvy4i,J8WnsUAJavL1vH5odFhG1ZQv9NW43FMEkmfTKbwt2gEA,8g5HLqbE6mEBnYmGFaVesXKfw17bgdtYBuxXNoMi9ma2,6wuDfY8LBcjhFAsSNwbAeTcDAnz3Ek8LkYGKXtsi9ckR,7SunqZkGeRn3w4pbYJDtTqwSiezhnFe2o9dGZNkw2Guz,5Zxxg8Tg4mJZeiAGLbLdKynfWeZ1inDMnGPZrA6shUjJ,3FaSPK6EJMkmfdMVKVzG1Cds6h6Mf6p6pUQBy7Z4rPva,C4YSMAd2awJpj68iqurfM3e5qmwp47umniyoHz3XC47i,BvDt4VMVZzYcRxxAA7mqXAQHdVFG1R3AfoWnUWpda9HL,GEPqQiqkbooHJ5i7rd9kwrcyR2aaYvJjiV8L3qpfPFNy,Haahved6s3JKbfuCF49EEmmoCo6fMUGG8r7ncqH6gmom,5Fe6VvSEdPXAbxzacXpJUxVwF3BrbAa5trswVtP2V9fs' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/Cb3d75JjNt17Y4JZmF9cHna5QRogMx3BGwukbNPuMDyW,8qRyiHkZrCrBe9S9UkpJXUkWdQewjtZ9QVV4uuxedGvE,3SocD4QDPjT5ZZepHAVyfqmo4yAq5uhEXfxwZKLv7Njn,7D1fmxVeWbawvnviuY38PdGJQ9Pf4sLp844BpsNdQVwb,9UBcNo4SdsW3QmmVWeprBSrnbwsbbceR5HGdyAftHeWk,FvFTof7EzCJxa2rMFp1kkso8a9zNf4R9YH2m5C8PcxEZ,7mbqmGpDT7NZqV39QWRJRVnznmoUtUKakJAdjV5Gx1Kc,74Rx98YDzJn7bEebnyGF3j6enUNM6i4b1W46aDnxmMMJ,8uiYfaGmVkcn1GKDYARiTtha7oTZstHFCPfxPNshbCa1,CVpSXYasah3bD4QvGQBbS3GcrxXawmWQgXrA6J8W5Mg4,8kzqiJi9mDCtYmwdX2A5hFL2dPWzEngudA24WNieGXku,8s56YEa69AZv3XZT9hwNXiTp34VGzDVg9vkLKJgnGmnW,85u2YRxb55r5vo3g2eFKRTkVtDDKFmqrYQKk8L32nbcu,BgKhXhQd3m9LEPSB2F27MKayMRQrFRY7WYWy1EGwcBRd,EYVgB4L8dEZNrpU2YaHsjsx5yEkxae8zvCNqG3N7WXyT,Bf6RBms23XQiFMEfEeL5CsyWNML3fwNZpERfZS2gdmDx,8VGqCBkB6eSFLQTvow2CFKzuJqwYqjp8biCq1dyFqHZU,6uRRdzCJx2PNLBZRpna4UojBe88R6jfQ2e3pLLFLRbz1,5ufSAf8PXWhnLBgE145y1qJttVWwVnudCsSwFgCmXGYW,EUbC2Rp9WHThZsNdRc2PFnuFkB8t8xonY4D1kc93d9tM,VLfKDJUgAJNemiPb8CPDhSexqFKePPzqeC3SbX3gSJ6,Brs7RZB4rGNQpTiPyGfJYZJrbPCSs4KimT6SvevUKxgx,8g3MyHw61RyBmcYRd9kwtZXo16ppxmStdBYqYCZmFPRU,GCoujU7VrErDKAdSBLyRNjHLB8SBXcwhH1i9Dhnj7gHC,7B657vUrMt9mLCQbCrRwdbeMCSTLV9Snoekk8Ti6HFqP,JWZWxPQGixXyDkhBUfcK1pFZaQurZXnUVdMKg6grPhP,ACLKphDz8EnUofqJmGY5296AmiPagg8AW4ErsSBrq9iU,BwvzyWZj77sadZx5FZK7t6epiYqtZ2NZ4V1Rfcgny7vY,AsHSW6VC87VG44c9YQuvDkwhVg3cn4XH3mYU3ziUocHi,FW4vU48TgBPj7FoGuooa4dmMqQyvZxSChhGqVB7ySr2b' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/HUFm2fmbLiTFfQ2qXYsEsA7yFh3yVmi9wkuqJ12urWuP,AhNht8BYjgKctYMShUBCUpHzcqPeGbTLEYDZjUPZrev1,ZJsDZEqHP2wTF4TKMYbpNHnrBr91ZqLJqaEQC3etVtU,F2v6DXRHH8Aqe1TnTTgccpfbng3oFmzmPbrCa6P74Mcg,CWwuPq5Z2wPmMzYwCD3SpHRuGS8SV5ye7hNLAtXNi4CU,dKv2x7R3Wfd96fJiXYbkwKqQSP544VunojHLzeCnTVY,4q7KyAkYGhwhxZhzNSUt6HYS9wD6HqZqj9XirWprY3hj,Fn9nmLYLgZk3apkXFd76n6iqELeeg3qsUr6J3sqNSHFN,AjFAEHBTUvZMLLJVa6sfe2G5zQz1t7uop8LMCRDbyJUj,H4UxesqQm83S78NCkJ9LeTRKQTE8R5kdjxbUW2HcEp23,A6qMME4p9ig23dnuAAdqDYMoWFx3QiKEtmLSHhP2gEq8,FFeC13KuRdRNSt5AbYx59LPMZx8VU3q6Dbeb9D1ePfMF,Bz8i1CKGLwMQx34avcXf6bkoCJRsZZWf4mtnAC7kZDGB,6AQ1xgL9a8UaaLNkGDWGNTdh4o3XUrK6VvpQGJqxngHJ,2Tw3suRp8WgCXCtxJqdpmXJkJVK7YtAEjdZdG5Fseqvm,29anwqXJCd9CVmpTdzVtM3EoqC6G5AkShqjQ4scDKUKe,5VSSAMmARvZAupRKP4Gi2852DMRRqgn1hSdbGEX7tNA6,Dy74W7mZjtYFb3qgm9y7EN6Yh9JezddvVGUrHj1dSNAF,4ZysfV5UPaSTy6FUwNMdkDmJ6sxQF1ZxdCrHiNdsT2ss,22dfKBS1z4kcdn6EyGugiaPcvudcBTD4xSi68Gi236Zh,Dt8k1j3h8dg9nFEhwsEZrrr7BBmcLVvFMifbqjjo5aSs,Ech69gdUvKJVACsHT4FFAoyY55J4G2uR4BYLM7PxPftF,7LLv4e2jSYKTLTPXGxwSPePmZsBsuLqwkjzAjnX8Hy5N,CkeKYQzKZheLn3cWnSXyac1kxYUQyUTpW3pCru92Nior,767Vs2GktXC3s59WKSgg1CkMWZV9VAkeK9Btk7rT9gJd,64nH45mNRozcJcWvSRzoJP9i6GKCXegDDVB87n14pBhT,AcJJSbdG7uLLttGL5TSMD82H45FbhCnxXQ23au6hwS8L,GKwpVg65tnVQ5pVsaHatMa4vdx5Vik3ZAUv6JL4sy3Qn,9EnMZXvu682YtNtrPKRLzEEa7dqffoAZQU8zhB54upFm,Cmb54UhQRUoB5Jh7dMzVo6DpD4yzLLJ2PezrZqPAXQ3P' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/AMEWLPTmpCzxWe6gDrAuUFL9v2rC53KGSiib4r6HaQ1T,6Eu2WFKX2dmNHawocwMhUgQgiCTCfCZYzEoHigqfodkt,8Pw44V9Rjg2tj3eHNiVCVx37qDoARNyBerFNujQExYRE,GkS1nqj5ysy6mQ7C9M14KcRBxWGQeQCEqAyQ29j1nXX7,Ao13df96AGNdh7wox7P7uvymqgiFpp5tPnU8NhuQNDFU,96QWYAhWQEUmEuaAYHfuusywRiwHRDDQMSJghaNFrfsA,FfJPJEkEkVt83KtuVfbZ6XBs1WBg74RpmZCzatCfwihS,58x1E46i1G3zgiYL1DydVPZKT1tAXGSVG7MpNPXzak5H,9rdPoGUWbXLsCdZqGt3fwVAnEpCfXwPU9sY9TmhCEmu8,2SKNnWffEfBjt1Yy6T3xbzWHC5iFjA68j9DwFyVPiSpU,5vYSo3o3tRYA7Jz9FsqkUaCyGJKt11rm8Zzgj7yYnEga,2WQmJoiF9Lp65U19hv9hDoKC7DfhgoYn4fTLcZkCDsHc,2NeeJiReCApWKkb8cxy7eiUG1Mm2bXDEmBjKyMz7K5Bh,HHyRZ5YJ5o65uA1wvP2dPdXhW9RAUC5Mg7iPafKmZyEZ,5fqs31n29dyJg3F5h1f4bkec5WDBArgHQZjUHjc9dos3,FhHd1Pnh9veJQogtd5ASQVFjDpyFNxoqtNYWtY9FWjoE,DmgyESvZ5M9kBhjyrARAjCwBhEVkyWLQ3SnAhj67DUhw,GCaPnMn8M52cvuVXn1cFzZ2PrqQJWFoXHNXdTLyepFjW,Cey7fQGZtHJyZfHYAWEatkF3T9TdPTteP7Hvc2bSGR5N,8YPzLzMfc9KE2VG5uKPpKnVdQDxMbtc1RHq9ePqmxfLd,8bEYWSiPGsrNh894Bwc3mgegheUBHUSXoyiQ1DGoQToc,4qTCn89v5mqmKVxFSWXQbBEpD6JHF8gfKaDMxXTQc6Ut,EEkyDjLbbJyY9dunCLBcTds5K7kC2dEQXxCJeunQhN7P,BLKBKG2nmJxQaAZEpaH4ucDoQaDRF57HHEtEPXQXD9Vy,7VH5cnhJV23DH8J7DQ6X4f8qQY5a1uwcMEMgeRBQYU7w,CGwoJWRnkV9t46Zy8CcCN34wkDYqqMdyXoq56gzfjtsK,677dvMAJApejzjwBDRDKjASLK5FGxN5Spq5yxpyCrU7h,G79vAKXBkbeTp7uyUfCpJpxL1jszSbzTGsrRMJ8qYVLe,B76hhxt42zxrVzfspr9QWGW6wQTfN2SeCSBeGjfeqhCD,4Nu9yZRXtGH3nZ8U6hemyq9JdyKofk3KHcsDLGZNmu2F' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-    "console: Failed to load resource: net::ERR_FAILED",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()",
-    "console: Failed to load resource: the server responded with a status of 403 ()"
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/5sdFBcPde4AqKRuJjy4r2CxqWN1RpKiLohtGcDNdQPfZ,HimMqbBywmzSNUT5ifkU4obsEKKGwnFweBt3UajGsMVC,3ZM8f1RF9jYYJFyHEEyX5Q7FzzJ9L4cy9FXYuVMuUwuU,2Sbxbq99XUZc8BFedu46f5RoNe5t1VewJybJUFUKndbx,4C1TDcFvXx8Yds69K4ztTnFkDRkQc8iVXRpd6Gh94Z8Q,5YxxkKNeRM8u8h9uDvoasmCsKposQY278HfmWKbNiQkB,9ZFBaEjDs6psiypJMe17QDev3F3kzFG5ChhLDofRiG1E,APXoAZdz7Ws6hAtFTMh7EDnfKyyHgx3cMipma7hgqHNw,7fUeF946yRe24G2ki1pk4daDNanvmmjCa7sW2eys4swx,G6cJ1YfrNHoUdXShEX5Fb3di7AgktTKuWgAXYLJtPBum,12pjz3xFmhy7BKU8wahmz2JqtTScR1GxZUsvP8PG8znp,Djy8AStagwh6E9CtMX24bR8id6FRfbP1qXFZKPcU7U3E,AH3GwKz2u19R1T5P4ASyRTNQQ6hZJuCakg1hpR9UASbh,7H4i1rGyFohUVxUdYa6CxJCEQ3wrpqRxKsVKP915ik9d,ni63kzEJ9Tk5sJXiuyhzbmp86HneMfUjmY3AynRSNfc,78B8dmFLYcrzx72J6Jgzgee6ZmoVYL5TaAQnPiNv6ZpZ,CJTh58QdU4p2XUbbipzmHa6X4q6VV6tYacfAEncGHq46,5UfvxnZdZVCi7uFi99o1qFzvTmWd36iaEgNzqrv8XwGv,BVeUGmvhHwnBgEBQF17chd1DDLCyySJjjABzTHAQppYe,HrAJFro4aH6bWaDHT7FYKE483DtRAod6MowEm41WPKRH,6PD8gxTHAtEGtJrLAG2kPcShEXnYcHUY9PZ3U1r8qFje,4FYT2jSDjzdxGbWCs45zuAaxi337vjyCPo5mNFfdst6T,7AfPFfqQHkBHm5FdF6aFqSXx6GNpgg8oJzcAqFuXM52y,HMTpXXJbbLubaa1pLTETQNuLmwMTVep83Z2TPNbhCEnZ,35aKMaCWcYotQah4GsnVq7AZzx5n1gartnRkars7dy2k,BJvLXaH3QvfD6esCeNz9K3g23DQkdZ1pYpa3kzJk63cR,JCJ81n8YrenmHsHvQ87PR4CvvSxySv9js1V2REXPkUq2,AHcwVudiGUgQHsAUgRAbXKAcRRDjrQVyYBtE3N5W82SY,4eumnxLzFXWsXfpsxF5t438deXQPXQ99bhWj8coHFeQm,H8xaaGAGWs9YkpMe1xbgefeJ1VmBqM6LQP87Z4phTHZu' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED"
   ],
   "coins": {
-    "total": 463,
-    "curve": 455,
-    "amm": 8,
+    "total": 487,
+    "curve": 477,
+    "amm": 10,
     "bySource": {
-      "backfill": 147,
-      "chain": 242,
-      "pp": 74
+      "backfill": 77,
+      "pp": 145,
+      "chain": 265
     },
-    "withDexData": 432,
-    "withUniqueBuyers": 420
+    "withDexData": 460,
+    "withUniqueBuyers": 452
   },
   "completeness": {
-    "chainCreatesSinceOpen": 296,
-    "receivedByPage": 292,
+    "chainCreatesSinceOpen": 402,
+    "receivedByPage": 383,
     "missing": [
       {
-        "sig": "1GZ6snKsTqwQ2k39Ze2FHPNkANNAYbBabKQdNgxMUQAWyChVnVvMPik7CN8pREt5pXRxTAV1osdU4Da9HmsCsjb",
-        "t": 1796315328000
+        "sig": "5YQUV8ARp86fDQ6J3YYBQjeQKhxSABbBkpL3WKXf2vVnyUui4BFnuHgRrhRoC9DBb79vSa3DwW1Ghf4u6cAKKGU1",
+        "t": 1796316007000
       },
       {
-        "sig": "2QNEMeE9TLnNroB7fcSoRj1KnBndJ5icXPFmJqSSUYPdeAmi6dAnsdbBu18ZJZHwYhqkFHkd7an6dZ9acDR5deii",
-        "t": 1796315221000
+        "sig": "2cy5ePEWeYvWatprXXgX41tLCJFECcqHJ6yDVN6ZEoFnvofWEgkzb6PTq4avMZgyhS8xHhnLit5pv9z6xd9Vc7Bt",
+        "t": 1796315994000
       },
       {
-        "sig": "5Ra8kGf7epbG1h2g2soptvq7uqzLPuxfSeAd2i7iXgtmb7iAMcZvZQyqsmJUSGBhdUbDPN3LEDpAjc1EvAMqrDeN",
-        "t": 1796314996000
+        "sig": "5s2eJfgrDkfpCtiHVF4DwuNiggLpKEtTHTJQenznLcFeeE1jrtyxrpPZhV4ZSshBFxeA7LhguZqRuUdGPhbAZz6Q",
+        "t": 1796315988000
       },
       {
-        "sig": "53ehbeNrgZByX3YoCCCrEjgXwVXctMd75nV4WM2jG9xLU47wQy7Koq1JU75HNsoG6DVCbifToGU5bMFTvHgQjiBY",
-        "t": 1796314929000
+        "sig": "65iLuHeLxA2vS8PpNxL8VczvTjrcMPGspsmHpSzLCEcxT5UdYdMrPohVoTXQqqa5qAEkhUbQNzM3TLbEhSZ7d46u",
+        "t": 1796315987000
+      },
+      {
+        "sig": "5ET7CPrySgkSvbypHVpau8xbQRPxD1zEsBQuFHsaxR2TAddfcqRCsgszhXm9TPMsa3ERjDf4NxGmkVVLUy2dyk99",
+        "t": 1796315986000
+      },
+      {
+        "sig": "4wqGaPmN3wqzSdqEjGEKBvWZtRuDw1nVd5nAWJ96DkFiq1Gxy39KgwhyqJt3ChJKicmDdYNJjn6jXeznM5AcRvcW",
+        "t": 1796315986000
+      },
+      {
+        "sig": "4ctDr735bZapjTHtGHxYdUd5SdxhF9qonwKRceYddxuT8wi5NABzK32HFHEB87ywWUGT2LrJQPBvkwafJoA4BY2C",
+        "t": 1796315938000
+      },
+      {
+        "sig": "5EpremHWLPAnwd1wgGdcUAj2UGS6PoUvD37QRov3P48BMmpfhNVBqLMRJ6u4W9khFfzPsexXjtnjbtrmbUFQ35FL",
+        "t": 1796315937000
+      },
+      {
+        "sig": "3PAgefhh8ccFmEvGRGfzSMv8nR9AcHUFUuwtUynjjeuD7KjcGXV5GyJgc3zPfrZWUFhYqkicC9NMFCxFTtTgpBNN",
+        "t": 1796315936000
+      },
+      {
+        "sig": "5EAhRZDzCHa3UQ53H3mxrDZiqDvNi5zr5YFvq6BUTV7VYCdj3spJ5haAGtw5EdqL6U3Yh2t6ma1oY7xf8534Cki4",
+        "t": 1796315878000
+      },
+      {
+        "sig": "HWGWkEWMnaVGJkyBWmvaXa11R8WFvAKjox15U6vKeiwpjSq6wwVoufio4LNis6JdqsEpwE9woMQ9xbVs4tDCAtU",
+        "t": 1796315878000
+      },
+      {
+        "sig": "4U3kyJFeCSJrDo76wfzmbUtyTHmLpHgxsZ65SDaqZCheZk4GMpU8vk5pXXPTagYeXtQju6MdDvvqoJxS38FsecSE",
+        "t": 1796315877000
+      },
+      {
+        "sig": "5Xj2daWs9rENBZgrizqETW5cUqkHzisxYmZaePsqAQTaBYmkWi4enPyn1u8T6UC2QsMSDv1NumDjA1477GGppFtK",
+        "t": 1796315877000
+      },
+      {
+        "sig": "4vhdWnefMKszUp7s4q4LkJfLEkGtRQFQ4tb6rdb2sb1ZEsKRKhzphMxXX6jFXe4msJaMRc9xJp34e2PH66UhnYRH",
+        "t": 1796315789000
+      },
+      {
+        "sig": "DGADhP9V5AXTXWMjooC6RUC5fKd3jaAKL14f26M4PZbVHsPkGGfHu7WXduKKU2ys2VRYLZzfo6ofZNm585z6L8g",
+        "t": 1796315770000
+      },
+      {
+        "sig": "2ijk3Ki3Nyxb5KfmdYMtz65gj6avsvMJCZ1PK8yzU1rEbDzjSfaZU2bvoxmuRw7CaLvC2pVASSq5zjoWYAS31XB7",
+        "t": 1796315770000
+      },
+      {
+        "sig": "5cBuLu1CxGTxsTBHccBDFbAxcrHjxxdgknKeRa48ncvC31N8RCFhbCA26vAEKC36LCd5HowW7TeMwNBDr9ysgP6G",
+        "t": 1796315767000
+      },
+      {
+        "sig": "4bE6j6Sig3qfiXvu866q4MHunhHo8AsxZ3oCb6prKhntgH1dfNLm2dcuPJF3DV1Yh717sFBUpY4RepbyHYVBE25R",
+        "t": 1796315747000
+      },
+      {
+        "sig": "nFMPFC8mmFegwkK6Ada9rEHS2yE7NV2Vt2JTfDcziT1vELVZdgmCqkWdeRDjPvWV6LN1omdBSBNcfS6ak7XgFvK",
+        "t": 1796315700000
       }
     ]
   },
+  "realLiquidityWorst": [
+    {
+      "mint": "4CMeok96vkhfeWysanFuHUzQkkLAGMsVsu49a946pump",
+      "name": "Qubitcoin",
+      "source": "pp",
+      "ccFrom": "account",
+      "page": 31.422048169645272,
+      "chain": 1.728039289,
+      "diff": 29.69400888064527,
+      "relErr": 17.18364221789709,
+      "dexAgeSec": 29,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 61.42204816964527,
+      "chainVSol": 31.728039289,
+      "priceSol": 1.172e-7,
+      "chainPrice": 3.127270797037857e-8,
+      "init": {
+        "sol": 2.4691358,
+        "tok": 81596958.099513,
+        "vSol": 32.4691358,
+        "vTok": 991403041.900487
+      }
+    },
+    {
+      "mint": "CKBA41GuEYuKhVHGnW2ccQSiKcmeH8hApf8qobTApump",
+      "name": "Qubitcoin",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 3.0000000080192564,
+      "chain": 0.742223787,
+      "diff": 2.2577762210192565,
+      "relErr": 3.041907657183798,
+      "dexAgeSec": 1796316160,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 33.000000008019256,
+      "chainVSol": 30.742223787,
+      "priceSol": 3.383038210624416e-8,
+      "chainPrice": 2.935956268749406e-8,
+      "init": {
+        "sol": 3,
+        "tok": 97545454.545454,
+        "vSol": 33,
+        "vTok": 975454545.454546
+      }
+    },
+    {
+      "mint": "EEPSX97YzS3UZ5Eb9d8J2RNa2bNQPd414pz1jDHvpump",
+      "name": "The Aura Manager",
+      "source": "pp",
+      "ccFrom": "account",
+      "page": 6.4571680252480945,
+      "chain": 2.049327548,
+      "diff": 4.407840477248095,
+      "relErr": 2.150871626914808,
+      "dexAgeSec": 3,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 36.457168025248095,
+      "chainVSol": 32.049327548,
+      "priceSol": 4.129e-8,
+      "chainPrice": 3.1909269795988864e-8,
+      "init": {
+        "sol": 4.444444442,
+        "tok": 138451612.836903,
+        "vSol": 34.444444442,
+        "vTok": 934548387.163097
+      }
+    },
+    {
+      "mint": "D9hy1nK82DsJKUYFeNU2WZJbBysMy4SDyFS2gUUGpump",
+      "name": "SUPER QUANTUM INU",
+      "source": "pp",
+      "ccFrom": "account",
+      "page": 9.430660671584523,
+      "chain": 4.320829491,
+      "diff": 5.109831180584523,
+      "relErr": 1.1826042178308498,
+      "dexAgeSec": 27,
+      "pageV0": 30.000000000000004,
+      "chainV0": 30,
+      "pageVSol": 39.430660671584526,
+      "chainVSol": 34.320829491,
+      "priceSol": 4.83e-8,
+      "chainPrice": 3.6592709898980795e-8,
+      "init": {
+        "sol": 4.839506171,
+        "tok": 149048901.439522,
+        "vSol": 34.839506171,
+        "vTok": 923951098.560478
+      }
+    },
+    {
+      "mint": "8iQmLvaKsz7uY6bcJoghKarTdzmcXM2N8W2y7ekpump",
+      "name": "Quantum Solana",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 4.685716703534126e-9,
+      "chain": 2110.674490095,
+      "diff": -2110.674490090314,
+      "relErr": 0.99999999999778,
+      "dexAgeSec": 27,
+      "pageV0": 57277.116058358,
+      "chainV0": 57277.116058358,
+      "pageVSol": 57277.116058362684,
+      "chainVSol": 59387.790548453,
+      "priceSol": 0.000053380350473772596,
+      "chainPrice": 0.00005738699334932701,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 57277.116058358,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "9J3XM7BpfvDFucKKGQ6Ja6oWB5muLDBCYNWRrWkKPFh6",
+      "name": "Quantum Memes",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 1.4788383850827813e-9,
+      "chain": 475.556652422,
+      "diff": -475.5566524205212,
+      "relErr": 0.9999999999968903,
+      "dexAgeSec": 25,
+      "pageV0": 10855.750062727,
+      "chainV0": 10855.750062727,
+      "pageVSol": 10855.750062728479,
+      "chainVSol": 11331.306715149,
+      "priceSol": 0.000010117194839447344,
+      "chainPrice": 0.00001102301586736377,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 10855.750062727,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "3SgLscqF6ND75Vu9CVA1u2YwJKzVaidubDzjbK5RzMjB",
+      "name": "Quantum Coin",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 2.448359737172723e-9,
+      "chain": 713.403452856,
+      "diff": -713.4034528535516,
+      "relErr": 0.9999999999965681,
+      "dexAgeSec": 16,
+      "pageV0": 10389.103265926,
+      "chainV0": 10389.103265926,
+      "pageVSol": 10389.103265928448,
+      "chainVSol": 11102.506718782,
+      "priceSol": 0.00000968229568119851,
+      "chainPrice": 0.00001105768729693578,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 10389.103265926,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "AqVuVSSQoUYCuFCitpajbc2LKJKDsb1R5qhtxiB2pump",
+      "name": "Yea",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 8.620418157079257e-9,
+      "chain": 181.067256407,
+      "diff": -181.06725639837958,
+      "relErr": 0.9999999999523911,
+      "dexAgeSec": 23,
+      "pageV0": 1225.200097503,
+      "chainV0": 1225.200097503,
+      "pageVSol": 1225.2000975116205,
+      "chainVSol": 1406.26735391,
+      "priceSol": 0.0000011418453844389563,
+      "chainPrice": 0.0000015042812594431893,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 1225.200097503,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "BNviwHjvD7gyvyunXSLtnr8LMkRyjLpbbphWb34GYvNL",
+      "name": "Quantum Accelerationism",
+      "source": "pp",
+      "ccFrom": "account",
+      "page": 3.5573890500018024e-9,
+      "chain": 1.544504559,
+      "diff": -1.544504555442611,
+      "relErr": 0.9999999976967442,
+      "dexAgeSec": 1796316160,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 30.00000000355739,
+      "chainVSol": 31.544504559,
+      "priceSol": 2.7958993476234855e-8,
+      "chainPrice": 3.0911953013135556e-8,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 30,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "DJEvFm2mWAdmkSfAr73PyAwuTZTynmS4soddM4tvpump",
+      "name": "SQLANA INU",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 2.9998136363374037,
+      "chain": 1.607501676,
+      "diff": 1.3923119603374037,
+      "relErr": 0.8661340645080632,
+      "dexAgeSec": 29,
+      "pageV0": 29.999999999999996,
+      "chainV0": 30,
+      "pageVSol": 32.9998136363374,
+      "chainVSol": 31.607501676,
+      "priceSol": 3.383e-8,
+      "chainPrice": 3.103554402323356e-8,
+      "init": {
+        "sol": 3,
+        "tok": 97545454.545454,
+        "vSol": 33,
+        "vTok": 975454545.454546
+      }
+    },
+    {
+      "mint": "7dsxysgQvyexCJULb8bhw7YUaahHhu8DjFyRTHCkpump",
+      "name": "Trench School",
+      "source": "pp",
+      "ccFrom": "account",
+      "page": 3.7775445974029296,
+      "chain": 15.959518997,
+      "diff": -12.18197439959707,
+      "relErr": 0.7633046084839389,
+      "dexAgeSec": 1796316160,
+      "pageV0": 30,
+      "chainV0": 30.000000000000004,
+      "pageVSol": 33.77754459740293,
+      "chainVSol": 45.959518997,
+      "priceSol": 3.544338362642955e-8,
+      "chainPrice": 6.561905510784416e-8,
+      "init": {
+        "sol": 3.777544596,
+        "tok": 119999999.999644,
+        "vSol": 33.77754459599998,
+        "vTok": 953000000.000356
+      }
+    },
+    {
+      "mint": "Er99Kh9Hx5WeS44WVSsVehatbDCGuFB5ucsyh4fkpump",
+      "name": "Quantum Inu",
+      "source": "chain",
+      "ccFrom": "account",
+      "page": 3.0000000123818573,
+      "chain": 9.623633494,
+      "diff": -6.623633481618143,
+      "relErr": 0.6882674289027889,
+      "dexAgeSec": 1796316160,
+      "pageV0": 30.000000000000004,
+      "chainV0": 30.000000000000004,
+      "pageVSol": 33.00000001238186,
+      "chainVSol": 39.623633494,
+      "priceSol": 3.383038210624416e-8,
+      "chainPrice": 4.877391504030166e-8,
+      "init": {
+        "sol": 3,
+        "tok": 97545454.545454,
+        "vSol": 33,
+        "vTok": 975454545.454546
+      }
+    }
+  ],
+  "realLiquidityByCc": [
+    {
+      "ccFrom": "account",
+      "n": 60,
+      "median": 0.004961596498943219,
+      "within2": 40
+    },
+    {
+      "ccFrom": "create",
+      "n": 1,
+      "median": 0.1132311183021467,
+      "within2": 0
+    }
+  ],
   "realLiquidity": {
-    "pageUnknown": 164,
-    "compared": 178,
-    "comparedOver0_5Sol": 50,
-    "medianRelErr": 0.16511030659137013,
-    "within2pct": 18,
-    "within10pct": 23,
+    "pageUnknown": 11,
+    "compared": 310,
+    "comparedOver0_5Sol": 61,
+    "medianRelErr": 0.004961596498943219,
+    "within2pct": 40,
+    "within10pct": 42,
     "sample": [
       {
-        "mint": "3hBJPg4UUkb3Vvct9SxdSrkSinT7bY4gcHPPHrfYpump",
-        "name": "CreateEvent",
-        "page": 0.011267883913212984,
-        "chain": 0.01410526,
-        "diff": -0.002837376086787016,
-        "dexAgeSec": 2,
-        "vSolMinus30": 0.014105260000000897
+        "mint": "FK7MnaoaPt6oycqF9nsXJzmAs8wmpkT55jAxQtpipump",
+        "name": "MYCEL",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0,
+        "chain": 3.2e-8,
+        "diff": -3.2e-8,
+        "relErr": 1,
+        "dexAgeSec": 27,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 29.99517462792445,
+        "chainVSol": 30.000000032,
+        "priceSol": 2.795e-8,
+        "chainPrice": 2.795899350605804e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       },
       {
-        "mint": "85XDeKdskJfMUgQSG1YprQuezcW3kw76jBokeQRFpump",
-        "name": "CreateEvent",
+        "mint": "3Lxn23Q8hByqsegwAHJ6c3gXaFkJfGz6bCehueBrpump",
+        "name": "QPC",
+        "source": "backfill",
+        "ccFrom": "account",
         "page": 0,
         "chain": 2e-9,
         "diff": -2e-9,
-        "dexAgeSec": 22,
-        "vSolMinus30": 2.000000165480742e-9
+        "relErr": 1,
+        "dexAgeSec": 27,
+        "pageV0": 10.505036684,
+        "chainV0": 10.505036684,
+        "pageVSol": 10.502867139692384,
+        "chainVSol": 10.505036686,
+        "priceSol": 1.042e-8,
+        "chainPrice": 1.0424305301994494e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       },
       {
-        "mint": "42Fx2cpptpskb2dx5JrgCujkA4LSaxLkhb9NaarXpump",
-        "name": "CreateEvent",
+        "mint": "6RaiLdKNamej17xQLJ5z966EZ9hUX4ooDDo9Q5Rapump",
+        "name": "QC",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.021991942984957547,
+        "chain": 0.025342638,
+        "diff": -0.003350695015042454,
+        "relErr": 0.13221571546902317,
+        "dexAgeSec": 25,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.021991942984958,
+        "chainVSol": 30.025342638,
+        "priceSol": 2.8e-8,
+        "chainPrice": 2.800625039655927e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "AWzj17ak3Uo5hgUecuvYncWwwcsbsBq17RXoFqzwpump",
+        "name": "XDRK",
+        "source": "backfill",
+        "ccFrom": "account",
         "page": 0,
         "chain": 1e-9,
         "diff": -1e-9,
-        "dexAgeSec": 18,
-        "vSolMinus30": 1.000000082740371e-9
+        "relErr": 1,
+        "dexAgeSec": 21,
+        "pageV0": 3.536124977,
+        "chainV0": 3.536124977,
+        "pageVSol": 3.536007601939517,
+        "chainVSol": 3.536124978,
+        "priceSol": 3.284e-9,
+        "chainPrice": 3.2842180251988396e-9,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       },
       {
-        "mint": "AVqhjT6K9M6izBmG2SmYyUYSEF4DQfnrZV2b4JesRmLw",
-        "name": "CreateEvent",
-        "page": 0.4584274052354864,
-        "chain": 0.458451479,
-        "diff": -0.0000240737645135769,
-        "dexAgeSec": 33,
-        "vSolMinus30": 0.4584514790000007
+        "mint": "9cDN3Rk9WffyVzG8ssECQZdkKaPg8oA7bCHKQQtiGXqW",
+        "name": "PSYOP",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.6480701050978084,
+        "chain": 0.648621525,
+        "diff": -0.0005514199021916522,
+        "relErr": 0.0008501412317324068,
+        "dexAgeSec": 7,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.64807010509781,
+        "chainVSol": 30.648621525,
+        "priceSol": 2.918e-8,
+        "chainPrice": 2.9181050020224058e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       },
       {
-        "mint": "99kRQazUrJwZYLCg7R4uxQe2KJkervh7jgvUjw6Hpump",
-        "name": "CreateEvent",
+        "mint": "AV5o9PSxqxrpzvi4gQZir7gsTj2R71MgYz25fsMP6PaQ",
+        "name": "TI",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.5639297431388854,
+        "chain": 0.564154079,
+        "diff": -0.00022433586111458848,
+        "relErr": 0.00039764998511087333,
+        "dexAgeSec": 3,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.563929743138885,
+        "chainVSol": 30.564154079,
+        "priceSol": 2.902e-8,
+        "chainPrice": 2.9020426004396876e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "4JXzMRzJZEzhR9x2dqqZwQidxq3tMX9C44VDQMgGpump",
+        "name": "$unch",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.020877921685888978,
+        "chain": 0.021101652,
+        "diff": -0.0002237303141110203,
+        "relErr": 0.010602502311715703,
+        "dexAgeSec": 3,
+        "pageV0": 3.045326666,
+        "chainV0": 3.045326666,
+        "pageVSol": 3.0662045876858888,
+        "chainVSol": 3.066428318,
+        "priceSol": 3.033e-9,
+        "chainPrice": 3.0334426311290657e-9,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "4FW4RdicSAzTKd8TKdGTN4vmDdPbStTkyBaE5ZVvpump",
+        "name": "HEHE",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.011267900455035118,
+        "chain": 0.01403651,
+        "diff": -0.0027686095449648822,
+        "relErr": 0.19724344192145213,
+        "dexAgeSec": 3,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.011267900455035,
+        "chainVSol": 30.01403651,
+        "priceSol": 2.798e-8,
+        "chainPrice": 2.7985162678047364e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "8LYHz8X5Zsst8YzowJzM2fkntygeCSipGeaWvYHvpump",
+        "name": "SOLANA",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 1.1171206923221852,
+        "chain": 1.121275556,
+        "diff": -0.004154863677814813,
+        "relErr": 0.003705479581341032,
+        "dexAgeSec": 3,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 31.117120692322185,
+        "chainVSol": 31.121275556,
+        "priceSol": 3.008e-8,
+        "chainPrice": 3.008803330019136e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "JBFg6DoLSmVpmVPucCz1ZKxcGPjybHQVMTM7ZDG6zxAK",
+        "name": "QSOL",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.07020287374271916,
+        "chain": 0.074757751,
+        "diff": -0.004554877257280834,
+        "relErr": 0.06092849499018282,
+        "dexAgeSec": 3,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.07020287374272,
+        "chainVSol": 30.074757751,
+        "priceSol": 2.809e-8,
+        "chainPrice": 2.8098510492550895e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "BVNDq7oYAfathxaYZjvS1sjPdttvmBNkmW6qp2kppump",
+        "name": "TI",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0,
+        "chain": 3e-9,
+        "diff": -3e-9,
+        "relErr": 1,
+        "dexAgeSec": 0,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 29.995174613426926,
+        "chainVSol": 30.000000003,
+        "priceSol": 2.795e-8,
+        "chainPrice": 2.7958993479030755e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "ExjVsbZq9AG4GPpEMQraHsJK5K28JjtjbkDSYhMbpump",
+        "name": "CST",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0,
+        "chain": 3e-9,
+        "diff": -3e-9,
+        "relErr": 1,
+        "dexAgeSec": 0,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 29.99517461325687,
+        "chainVSol": 30.000000003,
+        "priceSol": 2.795e-8,
+        "chainPrice": 2.7958993479030755e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "8W1xydtMF4bVGZJhuaQMtbqKYCjcD5Cbq9KZABPnpump",
+        "name": "QSOL",
+        "source": "backfill",
+        "ccFrom": "account",
+        "page": 0.15572088226955927,
+        "chain": 0.15810965,
+        "diff": -0.0023887677304407218,
+        "relErr": 0.015108298136392825,
+        "dexAgeSec": 34,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.15572088226956,
+        "chainVSol": 30.15810965,
+        "priceSol": 2.825e-8,
+        "chainPrice": 2.825447579034935e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "9azUShaQB4MW8Tn4y1yX6ABKR6pHMS2J5yscMFcgpump",
+        "name": "qSOL",
+        "source": "backfill",
+        "ccFrom": "account",
         "page": 0,
         "chain": 1e-9,
         "diff": -1e-9,
-        "dexAgeSec": 31,
-        "vSolMinus30": 1.000000082740371e-9
+        "relErr": 1,
+        "dexAgeSec": 34,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 29.995174612427085,
+        "chainVSol": 30.000000001,
+        "priceSol": 2.795e-8,
+        "chainPrice": 2.7958993477166823e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       },
       {
-        "mint": "26fhjcYE9ntfM89pahu3HvuJTAArQ6FUcp46c4s73kzg",
-        "name": "CreateEvent",
-        "page": 5.445390391417618,
-        "chain": 5.446851753,
-        "diff": -0.0014613615823817483,
-        "dexAgeSec": 24,
-        "vSolMinus30": 5.446851752999997
-      },
-      {
-        "mint": "BxJBoXEB464MS6istujzEp3fw3RFAh3Nw42Z3iZqpump",
-        "name": "CreateEvent",
+        "mint": "6PR2Rve7q6ZWLGTSui3cTuW8Z6Ychssnmve9kU4pump",
+        "name": "MOOMER",
+        "source": "backfill",
+        "ccFrom": "account",
         "page": 0,
-        "chain": 1e-9,
-        "diff": -1e-9,
-        "dexAgeSec": 24,
-        "vSolMinus30": 1.000000082740371e-9
-      },
-      {
-        "mint": "HiCLfq2CrpcraCSGhKTvznnavBcGesrSRuKHMYU5HJT3",
-        "name": "CreateEvent",
-        "page": 0,
-        "chain": 1e-9,
-        "diff": -1e-9,
-        "dexAgeSec": 22,
-        "vSolMinus30": 1.000000082740371e-9
-      },
-      {
-        "mint": "5vY7MbFm3wDDGNQMWDaUw81ZBaj9WXhtZY497tQgaS9n",
-        "name": "CreateEvent",
-        "page": 0,
-        "chain": 1e-9,
-        "diff": -1e-9,
-        "dexAgeSec": 16,
-        "vSolMinus30": 1.000000082740371e-9
-      },
-      {
-        "mint": "HBZBExZRnvKPp3u5ncDKXz2Ac73itar6c8V6RQeJpump",
-        "name": "CreateEvent",
-        "page": 0.19838902988038498,
-        "chain": 0.202642048,
-        "diff": -0.00425301811961501,
-        "dexAgeSec": 16,
-        "vSolMinus30": 0.2026420480000013
-      },
-      {
-        "mint": "2W1C5Shvy2nGJdaBMkbGtSENbr9wgLS2JBApV11Jpump",
-        "name": "CreateEvent",
-        "page": 0.03271216534084331,
-        "chain": 0.033127706,
-        "diff": -0.00041554065915668653,
-        "dexAgeSec": 13,
-        "vSolMinus30": 0.03312770599999837
-      },
-      {
-        "mint": "2eBmEL9Jru7ZsL2KajXa5yDuzJYZFnJebhgzWYGApump",
-        "name": "CreateEvent",
-        "page": 0.04342856648518989,
-        "chain": 0.048395763,
-        "diff": -0.004967196514810111,
-        "dexAgeSec": 24,
-        "vSolMinus30": 0.04839576299999848
-      },
-      {
-        "mint": "Am6tK6huCYvQpmpQXWNiJ5f8aEDqnCaCWQGoEBmMpump",
-        "name": "qcat",
-        "page": 1.4668778241502842,
-        "chain": 1.469042658,
-        "diff": -0.002164833849715775,
-        "dexAgeSec": 13,
-        "vSolMinus30": 1.4690426579999993
-      },
-      {
-        "mint": "5mXL9SKg6mCtwcTp6V4xvPnFMyzht79pjDAtB5a6pump",
-        "name": "CreateEvent",
-        "page": 0.5533958837739235,
-        "chain": 0.553722932,
-        "diff": -0.0003270482260765428,
-        "dexAgeSec": 13,
-        "vSolMinus30": 0.5537229319999994
-      },
-      {
-        "mint": "5zF3sHuuHCJcjUkdPZAgvNdB62xaEFVF5swqfVGovB5h",
-        "name": "Secure Cat",
-        "page": 0,
-        "chain": 6.6e-8,
-        "diff": -6.6e-8,
-        "dexAgeSec": 9,
-        "vSolMinus30": 6.599999835543713e-8
+        "chain": 9e-9,
+        "diff": -9e-9,
+        "relErr": 1,
+        "dexAgeSec": 34,
+        "pageV0": 91.85511338799999,
+        "chainV0": 91.85511338799999,
+        "pageVSol": 91.85366752277169,
+        "chainVSol": 91.855113397,
+        "priceSol": 9.924e-8,
+        "chainPrice": 9.924312431047377e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
       }
     ]
   },
   "netBuy5": {
-    "compared": 79,
-    "medianAbsErrSol": 0.0015616930473792978,
-    "within0_25Sol": 66,
+    "compared": 174,
+    "medianAbsErrSol": 0,
+    "within0_25Sol": 153,
     "sample": [
       {
-        "mint": "3hBJPg4UUkb3Vvct9SxdSrkSinT7bY4gcHPPHrfYpump",
-        "name": "CreateEvent",
-        "page": -0.005362506588660665,
-        "chain": -0.0031065360000000018
-      },
-      {
-        "mint": "85XDeKdskJfMUgQSG1YprQuezcW3kw76jBokeQRFpump",
-        "name": "CreateEvent",
-        "page": 0,
-        "chain": 1e-9
-      },
-      {
-        "mint": "42Fx2cpptpskb2dx5JrgCujkA4LSaxLkhb9NaarXpump",
-        "name": "CreateEvent",
+        "mint": "FK7MnaoaPt6oycqF9nsXJzmAs8wmpkT55jAxQtpipump",
+        "name": "MYCEL",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "AVqhjT6K9M6izBmG2SmYyUYSEF4DQfnrZV2b4JesRmLw",
-        "name": "CreateEvent",
+        "mint": "3Lxn23Q8hByqsegwAHJ6c3gXaFkJfGz6bCehueBrpump",
+        "name": "QPC",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "99kRQazUrJwZYLCg7R4uxQe2KJkervh7jgvUjw6Hpump",
-        "name": "CreateEvent",
+        "mint": "6RaiLdKNamej17xQLJ5z966EZ9hUX4ooDDo9Q5Rapump",
+        "name": "QC",
+        "page": -0.021436626753462917,
+        "chain": -0.022518168999999998
+      },
+      {
+        "mint": "AWzj17ak3Uo5hgUecuvYncWwwcsbsBq17RXoFqzwpump",
+        "name": "XDRK",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "26fhjcYE9ntfM89pahu3HvuJTAArQ6FUcp46c4s73kzg",
-        "name": "CreateEvent",
+        "mint": "9cDN3Rk9WffyVzG8ssECQZdkKaPg8oA7bCHKQQtiGXqW",
+        "name": "PSYOP",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "BxJBoXEB464MS6istujzEp3fw3RFAh3Nw42Z3iZqpump",
-        "name": "CreateEvent",
+        "mint": "AV5o9PSxqxrpzvi4gQZir7gsTj2R71MgYz25fsMP6PaQ",
+        "name": "TI",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "HiCLfq2CrpcraCSGhKTvznnavBcGesrSRuKHMYU5HJT3",
-        "name": "CreateEvent",
+        "mint": "4JXzMRzJZEzhR9x2dqqZwQidxq3tMX9C44VDQMgGpump",
+        "name": "$unch",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "5vY7MbFm3wDDGNQMWDaUw81ZBaj9WXhtZY497tQgaS9n",
-        "name": "CreateEvent",
+        "mint": "4FW4RdicSAzTKd8TKdGTN4vmDdPbStTkyBaE5ZVvpump",
+        "name": "HEHE",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "HBZBExZRnvKPp3u5ncDKXz2Ac73itar6c8V6RQeJpump",
-        "name": "CreateEvent",
-        "page": -3.3528300239781537,
-        "chain": -3.35232624
+        "mint": "8LYHz8X5Zsst8YzowJzM2fkntygeCSipGeaWvYHvpump",
+        "name": "SOLANA",
+        "page": -1.1378138168965641,
+        "chain": -1.1342254509999998
       },
       {
-        "mint": "2W1C5Shvy2nGJdaBMkbGtSENbr9wgLS2JBApV11Jpump",
-        "name": "CreateEvent",
-        "page": -0.10699254466347341,
-        "chain": -0.10867144200000001
-      },
-      {
-        "mint": "2eBmEL9Jru7ZsL2KajXa5yDuzJYZFnJebhgzWYGApump",
-        "name": "CreateEvent",
+        "mint": "JBFg6DoLSmVpmVPucCz1ZKxcGPjybHQVMTM7ZDG6zxAK",
+        "name": "QSOL",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "Am6tK6huCYvQpmpQXWNiJ5f8aEDqnCaCWQGoEBmMpump",
-        "name": "qcat",
+        "mint": "BVNDq7oYAfathxaYZjvS1sjPdttvmBNkmW6qp2kppump",
+        "name": "TI",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "5mXL9SKg6mCtwcTp6V4xvPnFMyzht79pjDAtB5a6pump",
-        "name": "CreateEvent",
-        "page": 0.5533958837739235,
-        "chain": 0.553722913
+        "mint": "ExjVsbZq9AG4GPpEMQraHsJK5K28JjtjbkDSYhMbpump",
+        "name": "CST",
+        "page": 0,
+        "chain": 0
       },
       {
-        "mint": "5zF3sHuuHCJcjUkdPZAgvNdB62xaEFVF5swqfVGovB5h",
-        "name": "Secure Cat",
-        "page": -1.9289414168400079,
-        "chain": -1.9299539190000001
+        "mint": "8W1xydtMF4bVGZJhuaQMtbqKYCjcD5Cbq9KZABPnpump",
+        "name": "QSOL",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "9azUShaQB4MW8Tn4y1yX6ABKR6pHMS2J5yscMFcgpump",
+        "name": "qSOL",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "6PR2Rve7q6ZWLGTSui3cTuW8Z6Ychssnmve9kU4pump",
+        "name": "MOOMER",
+        "page": 0,
+        "chain": 0
       }
     ]
   },
@@ -493,119 +894,196 @@
     "mcMedianRelErr": 0,
     "sample": [
       {
-        "mint": "6hVT4L2pU1wR38qC1jGZsVT123en5gmo2gpYJtcDpump",
-        "mcPage": 2056.92,
-        "mcDex": 2056.92,
-        "vol5Page": 19.63,
-        "vol5Dex": 19.63,
+        "mint": "FK7MnaoaPt6oycqF9nsXJzmAs8wmpkT55jAxQtpipump",
+        "mcPage": 1921.06,
+        "mcDex": 1921.06,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 27
+      },
+      {
+        "mint": "3Lxn23Q8hByqsegwAHJ6c3gXaFkJfGz6bCehueBrpump",
+        "mcPage": 716.25,
+        "mcDex": 716.25,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 27
+      },
+      {
+        "mint": "6RaiLdKNamej17xQLJ5z966EZ9hUX4ooDDo9Q5Rapump",
+        "mcPage": 1921.79,
+        "mcDex": 1921.79,
+        "vol5Page": 1.54,
+        "vol5Dex": 1.54,
         "txPage": 1,
         "txDex": 1,
-        "dexAgeSec": 13
+        "dexAgeSec": 25
       },
       {
-        "mint": "EAH1ykes3P2q2KBwd6hqxJhDy7DN99mZsKFhPY67obN3",
-        "mcPage": 1921.62,
-        "mcDex": 1921.62,
+        "mint": "AWzj17ak3Uo5hgUecuvYncWwwcsbsBq17RXoFqzwpump",
+        "mcPage": 226.61,
+        "mcDex": 226.61,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 13
+        "dexAgeSec": 21
       },
       {
-        "mint": "57r9FkL79ndaH2tNBPFkLfRmmxs4euvoMTK1D1mdpump",
-        "mcPage": 1979.36,
-        "mcDex": 1979.36,
-        "vol5Page": 8.41,
-        "vol5Dex": 0,
-        "txPage": 1,
-        "txDex": 0,
-        "dexAgeSec": 13
-      },
-      {
-        "mint": "2Wv8bJEfdnGfwNSorA21cN5h7ECJ4Ck1hAQPpTXxpump",
-        "mcPage": 1839.62,
-        "mcDex": 1839.62,
+        "mint": "9cDN3Rk9WffyVzG8ssECQZdkKaPg8oA7bCHKQQtiGXqW",
+        "mcPage": 2013.49,
+        "mcDex": 2013.49,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 11
+        "dexAgeSec": 7
       },
       {
-        "mint": "2Ng9jsVWeW1zejpyE36ncKEUNaQApSpLDSgRqabMTGHc",
-        "mcPage": 1924.32,
-        "mcDex": 1924.32,
+        "mint": "AV5o9PSxqxrpzvi4gQZir7gsTj2R71MgYz25fsMP6PaQ",
+        "mcPage": 2002.41,
+        "mcDex": 2002.41,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 11
+        "dexAgeSec": 3
       },
       {
-        "mint": "nwBHyY9V3gNZA5X5fW1qZ7FLHffvAoqRcBEEwjupump",
-        "mcPage": 1921.62,
-        "mcDex": 1921.62,
+        "mint": "4JXzMRzJZEzhR9x2dqqZwQidxq3tMX9C44VDQMgGpump",
+        "mcPage": 208.43,
+        "mcDex": 208.43,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 6
+        "dexAgeSec": 3
       },
       {
-        "mint": "9PMqCxtGGTmPu9PZivicrYrnshkjKt9c59Et9XGg2jTL",
-        "mcPage": 1924.29,
-        "mcDex": 1924.29,
-        "vol5Page": 129.04,
-        "vol5Dex": 129.04,
-        "txPage": 1,
+        "mint": "4FW4RdicSAzTKd8TKdGTN4vmDdPbStTkyBaE5ZVvpump",
+        "mcPage": 1930.98,
+        "mcDex": 1930.98,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 3
+      },
+      {
+        "mint": "HTGwVWH84Zr4NktvePHNQbFa9auaj1iVRNzinqSYnffX",
+        "mcPage": 2918.94,
+        "mcDex": 2918.94,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 3
+      },
+      {
+        "mint": "8LYHz8X5Zsst8YzowJzM2fkntygeCSipGeaWvYHvpump",
+        "mcPage": 2064.64,
+        "mcDex": 2064.64,
+        "vol5Page": 77.83,
+        "vol5Dex": 9.85,
+        "txPage": 3,
         "txDex": 1,
-        "dexAgeSec": 2
-      },
-      {
-        "mint": "9Nf7YRTpW1419WvA9XfzifGoiQgJwwgj58wHRTJCpump",
-        "mcPage": 70.07,
-        "mcDex": 70.07,
-        "vol5Page": 0,
-        "vol5Dex": 0,
-        "txPage": 0,
-        "txDex": 0,
-        "dexAgeSec": 2
-      },
-      {
-        "mint": "8ncyM4zPUu7KwPBDXtGL9ob8C69trpJxqyZNSrd1kgG8",
-        "mcPage": null,
-        "vol5Page": 0,
-        "vol5Dex": 0,
-        "txPage": 0,
-        "txDex": 0,
-        "dexAgeSec": 2
-      },
-      {
-        "mint": "HGj7VZ4LEmq7qc3D3eJfejNfCtwRNquUe9TrRqWypump",
-        "mcPage": 3124.89,
-        "mcDex": 3124.16,
-        "vol5Page": 513.51,
-        "vol5Dex": 515.16,
-        "txPage": 7,
-        "txDex": 9,
-        "dexAgeSec": 0
+        "dexAgeSec": 3
       }
     ]
   },
   "diagnostics": {
+    "rpcProbe": [
+      {
+        "u": "solana-rpc.publicnode.",
+        "m": "getMultipleAccounts",
+        "n": 100,
+        "status": 403,
+        "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32602,\"message\":\"A maximum of 10 accounts is allowed. No limit on a dedicated node: ht"
+      },
+      {
+        "u": "solana-rpc.publicnode.",
+        "m": "getMultipleAccounts",
+        "n": 20,
+        "status": 403,
+        "body": "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32602,\"message\":\"A maximum of 10 accounts is allowed. No limit on a dedicated node: ht"
+      },
+      {
+        "u": "solana-rpc.publicnode.",
+        "m": "getMultipleAccounts",
+        "n": 5,
+        "status": 200,
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477042170},\"value\":[{\"data\":[\"F7f4N2DYrGD2D9hH488DACCs"
+      },
+      {
+        "u": "solana-rpc.publicnode.",
+        "m": "getAccountInfo",
+        "n": 1,
+        "status": 200,
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.4.2\",\"slot\":477042171},\"value\":{\"data\":[\"F7f4N2DYrGD2D9hH488DACCsI"
+      },
+      {
+        "u": "solana-rpc.publicnode.",
+        "m": "getSignaturesForAddress",
+        "n": 1,
+        "status": 200,
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796315975,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\""
+      },
+      {
+        "u": "api.mainnet-beta.solan",
+        "m": "getMultipleAccounts",
+        "n": 100,
+        "status": 403,
+        "body": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Access forbidden\"}, \"id\": 1 } \r\n"
+      },
+      {
+        "u": "api.mainnet-beta.solan",
+        "m": "getMultipleAccounts",
+        "n": 20,
+        "status": 403,
+        "body": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Access forbidden\"}, \"id\": 1 } \r\n"
+      },
+      {
+        "u": "api.mainnet-beta.solan",
+        "m": "getMultipleAccounts",
+        "n": 5,
+        "status": 403,
+        "body": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Access forbidden\"}, \"id\": 1 } \r\n"
+      },
+      {
+        "u": "api.mainnet-beta.solan",
+        "m": "getAccountInfo",
+        "n": 1,
+        "status": 403,
+        "body": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Access forbidden\"}, \"id\": 1 } \r\n"
+      },
+      {
+        "u": "api.mainnet-beta.solan",
+        "m": "getSignaturesForAddress",
+        "n": 1,
+        "status": 403,
+        "body": " {\"jsonrpc\":\"2.0\",\"error\":{\"code\": 403,\"message\":\"Access forbidden\"}, \"id\": 1 } \r\n"
+      }
+    ],
+    "errorKinds": {
+      "console: Failed to load resource: the server responded with a status of 403 ()": 11,
+      "console: Access to fetch at 'URL' from origin 'URL' has been blocked by CORS policy: No 'A": 16,
+      "console: Failed to load resource: net::ERR_FAILED": 16
+    },
     "ppPools": {
-      "pump": 74,
-      "bonk": 11
+      "pump": 145,
+      "bonk": 2
     },
     "ppOtherSample": [
-      "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-      "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-      "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+      "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+      "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
     ],
     "missingDecoded": [
       {
-        "sig": "1GZ6snKsTqwQ2k39",
+        "sig": "5YQUV8ARp86fDQ6J",
         "ix": [
           "CreateV2",
           "InitializeMint2",
@@ -619,9 +1097,9 @@
           "TradeEvent"
         ],
         "create": {
-          "mint": "FQXAFhSqZpusceCzLN7u1LKEhRui2VgndXTn1oZFgkXA",
-          "name": "CreateEvent",
-          "symbol": "AI",
+          "mint": "2Uws9SEwB5KAGPugqXohhzTtJU3oX8tFPijzFcimwXwV",
+          "name": "Quantum Finance",
+          "symbol": "QUFI",
           "mayhem": false,
           "vSol": 30,
           "vTok": 1073000000,
@@ -635,7 +1113,29 @@
         ]
       },
       {
-        "sig": "2QNEMeE9TLnNroB7",
+        "sig": "2cy5ePEWeYvWatpr",
+        "ix": [
+          "CreatePool",
+          "InitializeMint2",
+          "GetAccountDataSize",
+          "InitializeImmutableOwner",
+          "InitializeAccount3",
+          "GetAccountDataSize"
+        ],
+        "events": [
+          "CreatePoolEvent"
+        ],
+        "create": null,
+        "programs": [
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "11111111111111111111111111111111",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "ComputeBudget111111111111111111111111111111",
+          "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+        ]
+      },
+      {
+        "sig": "5s2eJfgrDkfpCtiH",
         "ix": [
           "CreateV2",
           "InitializeMint2",
@@ -649,9 +1149,9 @@
           "TradeEvent"
         ],
         "create": {
-          "mint": "5GXQqr8r8FGmMeKnzmxwK6emy6qJUJb1xc18scJeyopK",
-          "name": "CreateEvent",
-          "symbol": "TI",
+          "mint": "BuhgzfQ8CdLBn59QjgE3C5GBFWxZYDDu5dao1GjRDQim",
+          "name": "Quantum Fart",
+          "symbol": "QFART",
           "mayhem": false,
           "vSol": 30,
           "vTok": 1073000000,
@@ -665,7 +1165,7 @@
         ]
       },
       {
-        "sig": "5Ra8kGf7epbG1h2g",
+        "sig": "65iLuHeLxA2vS8Pp",
         "ix": [
           "CreateV2",
           "InitializeMint2",
@@ -679,10 +1179,10 @@
           "TradeEvent"
         ],
         "create": {
-          "mint": "5wkXRbpyxvYpUzvD2Uvv83fUgjFA8B5hyXMmd71BvYag",
-          "name": "CreateEvent",
-          "symbol": "QCOIN",
-          "mayhem": false,
+          "mint": "FxT9XnDjWGePDT4vdjYYrvR3Xa9H3s99BLr9gG3kpump",
+          "name": "The Spy Who Loved Me.",
+          "symbol": "SPYLOVE",
+          "mayhem": true,
           "vSol": 30,
           "vTok": 1073000000,
           "supply": 1000000000,
@@ -691,11 +1191,11 @@
         "programs": [
           "11111111111111111111111111111111",
           "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
-          "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
         ]
       },
       {
-        "sig": "53ehbeNrgZByX3Yo",
+        "sig": "5ET7CPrySgkSvbyp",
         "ix": [
           "CreateV2",
           "InitializeMint2",
@@ -709,9 +1209,9 @@
           "TradeEvent"
         ],
         "create": {
-          "mint": "3idKdst5YeqR53jbTPvtuGhNgxpCTFDRro4EapQ5pump",
-          "name": "CreateEvent",
-          "symbol": "QC",
+          "mint": "BJs3hse7Dk9WgXPRE1sZWDUDb2AqnQbHKtLzCX8otVEr",
+          "name": "SQLANA",
+          "symbol": "SQL",
           "mayhem": false,
           "vSol": 30,
           "vTok": 1073000000,
@@ -723,472 +1223,552 @@
           "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
           "11111111111111111111111111111111"
         ]
+      },
+      {
+        "sig": "4wqGaPmN3wqzSdqE",
+        "ix": [
+          "CreateV2",
+          "InitializeMint2",
+          "GetAccountDataSize",
+          "InitializeImmutableOwner",
+          "InitializeAccount3",
+          "Program log: TokenMetadataInstruction: Initialize"
+        ],
+        "events": [
+          "CreateEvent",
+          "TradeEvent"
+        ],
+        "create": {
+          "mint": "ARLCa63rCZrteEjDrrk3CXBGNDF9UZ19eCxPcMunpump",
+          "name": "Little Inked Nipple Kink",
+          "symbol": "LINK",
+          "mayhem": true,
+          "vSol": 30,
+          "vTok": 1073000000,
+          "supply": 1000000000,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        "programs": [
+          "11111111111111111111111111111111",
+          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        ]
+      },
+      {
+        "sig": "4ctDr735bZapjTHt",
+        "ix": [
+          "CreateV2",
+          "InitializeMint2",
+          "GetAccountDataSize",
+          "InitializeImmutableOwner",
+          "InitializeAccount3",
+          "Program log: TokenMetadataInstruction: Initialize"
+        ],
+        "events": [
+          "CreateEvent",
+          "TradeEvent"
+        ],
+        "create": {
+          "mint": "GpZpucVzeHitv6vcqjEqvvBbM8bowWKQwvYdkbPnpump",
+          "name": "Doggie",
+          "symbol": "DOG",
+          "mayhem": true,
+          "vSol": 30,
+          "vTok": 1073000000,
+          "supply": 1000000000,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        "programs": [
+          "11111111111111111111111111111111",
+          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        ]
+      },
+      {
+        "sig": "5EpremHWLPAnwd1w",
+        "ix": [
+          "CreateCoinAndBuyBondingCurveV3",
+          "CreateV2",
+          "InitializeMint2",
+          "GetAccountDataSize",
+          "InitializeImmutableOwner",
+          "InitializeAccount3"
+        ],
+        "events": [
+          "CreateEvent",
+          "TradeEvent"
+        ],
+        "create": {
+          "mint": "DmdXL3PvPW1dFeTdZuy5YRbT5EB7Ptf27rJiynHvpump",
+          "name": "STENKS",
+          "symbol": "STENKS",
+          "mayhem": true,
+          "vSol": 30,
+          "vTok": 1073000000,
+          "supply": 1000000000,
+          "tokenProgram": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+        },
+        "programs": [
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "6Vo3245eszAb5wuqEMw8mGdbfRUdKbHhDHP5LcaGuTAB"
+        ]
       }
     ],
     "curveOdd": [
       {
-        "mint": "AGWC4XA51qWEjCNrVLjsSvV6xt1Qyw6KaCvu5PrakoW2",
-        "name": "Dogecember",
+        "mint": "3Lxn23Q8hByqsegwAHJ6c3gXaFkJfGz6bCehueBrpump",
+        "name": "QPC",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 30,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073000000,
-          "vSol": 2.198691869,
-          "realTok": 793100000,
-          "realSol": 0,
+          "vTok": 1007744533.728311,
+          "vSol": 10.505036686,
+          "realTok": 727844533.728311,
+          "realSol": 2e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600010d847e3cf03001d600d83000000000078c5fb51d1020000000000000000000080c6a47e8d03000042dab136c49202e578e1fad23d3b25f485e843c86550ede09ef5127067b3ad4f000007e8a50e140fda5791f4566a957fd3ae3f873e6a3466ffc13d79119dfa9ab50a6400000000000000000000000000000000000000000000000000001d600d830000000000000000000000000000",
+          "hex": "17b7f83760d8ac60370cf5ce899403008e232672020000003774e282f895020002000000000000000080c6a47e8d0300001fe5934a3101bbe42306d18205fbaf5126d2b9f669300fb1115c15bdbaf232fc0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "8AuEXGsjLZD9WEc1oHmcgp6CGWd36RdLNrowNCX47BqR",
-        "name": "CreateEvent",
+        "mint": "AWzj17ak3Uo5hgUecuvYncWwwcsbsBq17RXoFqzwpump",
+        "name": "XDRK",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 4.292,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073000000,
-          "vSol": 4.292000001,
-          "realTok": 793100000,
+          "vTok": 1076702262.416305,
+          "vSol": 3.536124978,
+          "realTok": 796802262.416305,
           "realSol": 1e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600010d847e3cf030001b9d2ff000000000078c5fb51d1020001000000000000000080c6a47e8d030000a18f2e5324a82158d5df7a9fe5f00c9b5890ec9f28eadfd71a7a84d2a27c8c510000c6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d6100000000000000000001000000000000000000000000000000000000b9d2ff0000000000000000000000000000",
+          "hex": "17b7f83760d8ac60b153e14741d3030032fcc4d200000000b1bbcefbafd4020001000000000000000080c6a47e8d0300007cb208df751f3569363c8211ae5872717de77ad8499c39607e562787411b0ae5010000000000000000000000000000000000000000000000000000000000000000000000000000000000000079770c000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "EfXYxCXZD8bEJbTyJDEAQNhKfRGQRAc55UyTHawnZujC",
-        "name": "CreateEvent",
+        "mint": "4JXzMRzJZEzhR9x2dqqZwQidxq3tMX9C44VDQMgGpump",
+        "name": "$unch",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 5871.691050612,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073000000,
-          "vSol": 5871.691050618,
-          "realTok": 793100000,
-          "realSol": 6e-9,
+          "vTok": 1010874010.450185,
+          "vSol": 3.066428318,
+          "realTok": 730974010.450185,
+          "realSol": 0.021101652,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600010d847e3cf03007a2e0f1c570500000078c5fb51d1020006000000000000000080c6a47e8d0300000c6985c20098f35ae18b8b2137c3b6091f66e2ab45c3007a6066ea421e7082640000be262f0b81bd53d1ef25632bae99bae6f436619e534350bec6708092f5104f641e0000000000000000014d1dec5b01000000b683e0260200000000742e0f1c5705000000000000000000000000",
+          "hex": "17b7f83760d8ac6009394e72629703009efbc5b60000000009a13b26d198020054fc4101000000000080c6a47e8d0300003fcbd23d578c995262a8c8f1325de40a26e991b6cf2ab1458f6bb250fb1b8ebc0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "GfYzXz76NVaMoXoQYnP422wNWc1oB9yyNYCbnvbZpump",
-        "name": "CreateEvent",
+        "mint": "6PR2Rve7q6ZWLGTSui3cTuW8Z6Ychssnmve9kU4pump",
+        "name": "MOOMER",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 5871.691050612,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073000000,
-          "vSol": 5871.691050633,
-          "realTok": 793100000,
-          "realSol": 2.1e-8,
+          "vTok": 925556445.700349,
+          "vSol": 91.855113397,
+          "realTok": 645656445.700349,
+          "realSol": 9e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600010d847e3cf0300892e0f1c570500000078c5fb51d1020015000000000000000080c6a47e8d030000b43932ca955ca362f4159b7a72e0b4333422d29f88a9f70c70f17aa939fdaef70000be262f0b81bd53d1ef25632bae99bae6f436619e534350bec6708092f5104f641e0000000000000000010a444c3100000000ff7b02c00300000000742e0f1c5705000000000000000000000000",
+          "hex": "17b7f83760d8ac60fd602ae7c9490300b5ccfd6215000000fdc8179b384b020009000000000000000080c6a47e8d030000c4f688610afdb939781dea2a104563661ac541352efe577430f32d5d1fd6cfbd0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "HUgCbUTSpvYeKBoxbErF7XqxxAHgnopzG16z34bpE2dp",
-        "name": "CreateEvent",
+        "mint": "28RCxPhD7F8Tb3Y3qn8sjGsBbnqsn84sqvDmBDiZpump",
+        "name": "ZCAP",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 2.198691869,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073000000,
-          "vSol": 2.198691877,
-          "realTok": 793100000,
-          "realSol": 8e-9,
+          "vTok": 1070871197.162831,
+          "vSol": 11.785910313,
+          "realTok": 790971197.162831,
+          "realSol": 4e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600010d847e3cf030025600d83000000000078c5fb51d1020008000000000000000080c6a47e8d030000c16c620848e7b9226bbf2f254119698ef7e3c5e436ca272fae8f02b4bcf7ce5f000007e8a50e140fda5791f4566a957fd3ae3f873e6a3466ffc13d79119dfa9ab50a1e0000000000000000012d46170000000000c5d9240000000000001d600d830000000000000000000000000000",
+          "hex": "17b7f83760d8ac604f9d4ea1f3cd030029b87ebe020000004f053c5562cf020004000000000000000080c6a47e8d030000bcf1954feaee24088bdf3a8df4ab6ae2ae8b581dbcd1c2e78127597798ef60c10100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "H5icyNJuUP1J4rHtjmVfKH5oGsRRcVdQb3RCdq8hpump",
-        "name": "CreateEvent",
+        "mint": "Bf1DtWgHb5poJrwFdQVwQzs23QSmAN1a3hHNHaLzpump",
+        "name": "JUSTBORN",
         "init": {
           "sol": 0,
           "tok": 0,
-          "vSol": 0.023584965,
-          "vTok": 1073000000
+          "vSol": null,
+          "vTok": null
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1043222946.738322,
-          "vSol": 0.024258176,
-          "realTok": 763322946.738322,
-          "realSol": 0.000673211,
+          "vTok": 1058594655.805665,
+          "vSol": 0.079453233,
+          "realTok": 778694655.805665,
+          "realSol": 0.010052757,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac6092702945ceb40300802672010000000092d816f93cb60200bb450a00000000000080c6a47e8d030000cf5831ed43f7d36bc76c24cda1d4327aef49ebb54fb22d0e536d4f93a2f3f307000006809edcbf7425ab33585dc91cbeece17a16fe14b0aa3db5e2e1795421ef85801e0000000000000000014141000000000000476700000000000000c5e067010000000000000000000000000000",
+          "hex": "17b7f83760d8ac60e1a06b46c9c20300315cbc0400000000e10859fa37c4020095649900000000000080c6a47e8d0300001f72bf6b8c15aafe06d73e4067a1693407c4ba17d5487d69a18ac7d5988d774e0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       }
     ],
     "finalStatus": {
       "pumpportal": "live",
-      "ppLastMsgAt": 1796315405016,
+      "ppLastMsgAt": 1796316150994,
       "ppPools": {
-        "pump": 74,
-        "bonk": 11
+        "pump": 145,
+        "bonk": 2
       },
       "ppOtherSample": [
-        "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-        "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-        "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+        "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+        "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
       ],
       "chain": "live",
-      "chainCreates": 319,
-      "chainRecovered": 246,
-      "curves": "error: HTTP 403",
-      "curvesKnown": 0,
+      "chainCreates": 423,
+      "chainRecovered": 267,
+      "curves": "live",
+      "curvesKnown": 466,
       "backfill": "done",
-      "backfilled": 147,
+      "backfilled": 77,
       "dex": "live",
-      "dexAt": 1796315412780,
-      "gt": "error: Failed to fetch",
-      "gtAt": 1796315393557,
-      "solUsd": 68.755,
-      "coins": 463,
-      "startedAt": 1796314836478,
+      "dexAt": 1796316159217,
+      "gt": "live",
+      "gtAt": 1796316158413,
+      "solUsd": 68.76,
+      "coins": 487,
+      "startedAt": 1796315594801,
       "retainMin": 120
     }
   },
   "timeline": [
     {
       "minute": 1,
-      "coins": 144,
-      "curve": 144,
+      "coins": 95,
+      "curve": 95,
       "amm": 0,
-      "withDex": 126,
+      "withDex": 77,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796314893074,
+        "ppLastMsgAt": 1796315655160,
         "ppPools": {
-          "pump": 4
+          "pump": 7,
+          "bonk": 1
         },
-        "ppOtherSample": [],
+        "ppOtherSample": [
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}"
+        ],
         "chain": "live",
-        "chainCreates": 26,
-        "chainRecovered": 23,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 22,
+        "chainRecovered": 19,
+        "curves": "live",
+        "curvesKnown": 56,
         "backfill": "running",
-        "backfilled": 117,
+        "backfilled": 69,
         "dex": "live",
-        "dexAt": 1796314896296,
+        "dexAt": 1796315653936,
         "gt": "idle",
         "gtAt": null,
-        "solUsd": 68.655,
-        "coins": 144,
-        "startedAt": 1796314836478,
+        "solUsd": 68.85,
+        "coins": 95,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 2,
-      "coins": 205,
-      "curve": 205,
+      "coins": 137,
+      "curve": 137,
       "amm": 0,
-      "withDex": 182,
+      "withDex": 124,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796314951744,
+        "ppLastMsgAt": 1796315708972,
         "ppPools": {
-          "pump": 13,
-          "bonk": 2
+          "pump": 14,
+          "bonk": 1
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}"
         ],
         "chain": "live",
         "chainCreates": 57,
         "chainRecovered": 46,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "curves": "live",
+        "curvesKnown": 136,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796314956554,
-        "gt": "live",
-        "gtAt": 1796314952775,
-        "solUsd": 68.62,
-        "coins": 205,
-        "startedAt": 1796314836478,
+        "dexAt": 1796315712912,
+        "gt": "error: Failed to fetch",
+        "gtAt": null,
+        "solUsd": 68.77,
+        "coins": 137,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 3,
-      "coins": 240,
-      "curve": 237,
-      "amm": 3,
-      "withDex": 221,
+      "coins": 193,
+      "curve": 187,
+      "amm": 6,
+      "withDex": 172,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315015557,
+        "ppLastMsgAt": 1796315774987,
         "ppPools": {
-          "pump": 22,
-          "bonk": 4
+          "pump": 27,
+          "bonk": 1
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 96,
-        "chainRecovered": 73,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 124,
+        "chainRecovered": 90,
+        "curves": "live",
+        "curvesKnown": 185,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315013795,
-        "gt": "live",
-        "gtAt": 1796315015903,
-        "solUsd": 68.775,
-        "coins": 240,
-        "startedAt": 1796314836478,
+        "dexAt": 1796315772721,
+        "gt": "error: Failed to fetch",
+        "gtAt": 1796315739155,
+        "solUsd": 68.575,
+        "coins": 193,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 4,
-      "coins": 283,
-      "curve": 280,
-      "amm": 3,
-      "withDex": 253,
+      "coins": 240,
+      "curve": 234,
+      "amm": 6,
+      "withDex": 215,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315076444,
+        "ppLastMsgAt": 1796315820791,
         "ppPools": {
-          "pump": 35,
-          "bonk": 5
+          "pump": 34,
+          "bonk": 1
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 132,
-        "chainRecovered": 103,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 167,
+        "chainRecovered": 131,
+        "curves": "live",
+        "curvesKnown": 234,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315075714,
+        "dexAt": 1796315835213,
         "gt": "error: Failed to fetch",
-        "gtAt": 1796315065786,
+        "gtAt": 1796315830365,
         "solUsd": 68.645,
-        "coins": 283,
-        "startedAt": 1796314836478,
+        "coins": 240,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 5,
-      "coins": 335,
-      "curve": 332,
-      "amm": 3,
-      "withDex": 307,
+      "coins": 313,
+      "curve": 306,
+      "amm": 7,
+      "withDex": 273,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315157763,
+        "ppLastMsgAt": 1796315915676,
         "ppPools": {
-          "pump": 45,
-          "bonk": 5
+          "pump": 60,
+          "bonk": 1
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 190,
-        "chainRecovered": 145,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 243,
+        "chainRecovered": 178,
+        "curves": "live",
+        "curvesKnown": 301,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315170307,
-        "gt": "error: Failed to fetch",
-        "gtAt": 1796315152207,
-        "solUsd": 68.625,
-        "coins": 335,
-        "startedAt": 1796314836478,
+        "dexAt": 1796315917994,
+        "gt": "live",
+        "gtAt": 1796315916910,
+        "solUsd": 68.64,
+        "coins": 313,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 6,
-      "coins": 356,
-      "curve": 353,
-      "amm": 3,
-      "withDex": 337,
+      "coins": 338,
+      "curve": 330,
+      "amm": 8,
+      "withDex": 323,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315231055,
+        "ppLastMsgAt": 1796315969528,
         "ppPools": {
-          "pump": 50,
-          "bonk": 6
+          "pump": 70,
+          "bonk": 2
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+          "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 213,
-        "chainRecovered": 161,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 279,
+        "chainRecovered": 193,
+        "curves": "live",
+        "curvesKnown": 331,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315231518,
+        "dexAt": 1796315977488,
         "gt": "error: Failed to fetch",
-        "gtAt": 1796315202186,
-        "solUsd": 68.62,
-        "coins": 356,
-        "startedAt": 1796314836478,
+        "gtAt": 1796315971314,
+        "solUsd": 68.635,
+        "coins": 338,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 7,
-      "coins": 398,
-      "curve": 394,
-      "amm": 4,
-      "withDex": 358,
+      "coins": 409,
+      "curve": 401,
+      "amm": 8,
+      "withDex": 348,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315291696,
+        "ppLastMsgAt": 1796316038938,
         "ppPools": {
-          "pump": 60,
-          "bonk": 9
+          "pump": 115,
+          "bonk": 2
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+          "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 248,
-        "chainRecovered": 194,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 347,
+        "chainRecovered": 219,
+        "curves": "live",
+        "curvesKnown": 381,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315290620,
-        "gt": "live",
-        "gtAt": 1796315288656,
-        "solUsd": 68.675,
-        "coins": 398,
-        "startedAt": 1796314836478,
+        "dexAt": 1796316037628,
+        "gt": "error: Failed to fetch",
+        "gtAt": 1796316016996,
+        "solUsd": 68.685,
+        "coins": 409,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 8,
-      "coins": 431,
-      "curve": 425,
-      "amm": 6,
-      "withDex": 398,
+      "coins": 449,
+      "curve": 439,
+      "amm": 10,
+      "withDex": 421,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315349253,
+        "ppLastMsgAt": 1796316094811,
         "ppPools": {
-          "pump": 69,
-          "bonk": 10
+          "pump": 130,
+          "bonk": 2
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+          "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 283,
-        "chainRecovered": 219,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 387,
+        "chainRecovered": 244,
+        "curves": "live",
+        "curvesKnown": 431,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315350643,
-        "gt": "error: Failed to fetch",
-        "gtAt": 1796315343554,
-        "solUsd": 68.695,
-        "coins": 431,
-        "startedAt": 1796314836478,
+        "dexAt": 1796316099390,
+        "gt": "live",
+        "gtAt": 1796316098974,
+        "solUsd": 68.615,
+        "coins": 449,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     },
     {
       "minute": 9,
-      "coins": 463,
-      "curve": 455,
-      "amm": 8,
-      "withDex": 432,
+      "coins": 487,
+      "curve": 477,
+      "amm": 10,
+      "withDex": 460,
       "status": {
         "pumpportal": "live",
-        "ppLastMsgAt": 1796315405016,
+        "ppLastMsgAt": 1796316150994,
         "ppPools": {
-          "pump": 74,
-          "bonk": 11
+          "pump": 145,
+          "bonk": 2
         },
         "ppOtherSample": [
-          "{\"signature\":\"5AA2DGiabSvmdHQMQEYFo2TBPHotPrNdG2m59JffKfdoaHV7yt6NLeFhDpthSUchmfCy32Gmz7Fa9ZLzvaz9MK3F\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw\",\"tokensInPool\":0.000072614,\"initialBuy\":999999999.9999274,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.297587597377,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5goH6kJeRpHxp2aQyDVaZvCcsbjkE7rEqF3wLPq8B3CRa8438JBgx8rZpCtc6ZJLEPr4Y65rPvzRaL23fCUTKKBo\",\"traderPublicKey\":\"7XMPMcgbh8bNrHYaHzPvgkcprHVf5dfR4bnWe4wAwUWo\",\"txType\":\"create\",\"mint\":\"69qMEvD7mhRwhvm1XvT7ZLggCcpVy5Sebzyqc8jppJrV\",\"tokensInPool\":0.610224051,\"initialBuy\":999999999.389776,\"solAmount\":0,\"newTokenBalance\":16735381.102438,\"marketCapSol\":6036.297486727125,\"pool\":\"bonk\"}",
-          "{\"signature\":\"5FkEj9do3DoSZcvK5tqcsgayPV1c8A6JX95uWGdKUKjUNiaaWojrjivDEay2JusedqngSZM3MXQfaauodvGrNy6B\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8\",\"tokensInPool\":983176093.168086,\"initialBuy\":16823906.831913948,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":28.855410258149167,\"pool\":\"bonk\"}"
+          "{\"signature\":\"3PB4izifbKKUAHuLvZxeBo48n9LLEwoorqEC1Wvv3eJ3vmcm9FmScHEpgQanRrFHR3DRfj4uLvUG2eJTGMGD6eGE\",\"traderPublicKey\":\"GkMwCzyRkeGK78jUVrR5cmNEJuGaVoNPy95kAuTZ8afm\",\"txType\":\"create\",\"mint\":\"T86rPrfMZNGgv9NXiNGbz95Txd75vkFb9ZMLrvFKtEt\",\"solInPool\":1.622447,\"tokensInPool\":945079201.94394,\"initialBuy\":54920798.05605996,\"solAmount\":1.622447,\"newTokenBalance\":54920798.05606,\"marketCapSol\":31.05531939977231,\"name\":\"flintquill\",\"symbol\":\"FLIN\",\"uri\":\"https://gateway.pinata.cloud/ipfs/bafkreigr5bhwykjhuhabqizity5bffyknq6dtfwzmqb6sqc4mrj7msryrm\",\"pool\":\"bonk\"}",
+          "{\"signature\":\"32LvjLybhis7HNGpMbg7N17M4MRfnSFnp6ETiYznao4FgTD2TvTXxw5mqeLBgZikt6EtgjGS6oBcGrk6VT6szrit\",\"traderPublicKey\":\"9sHpTfmVpCfP2zexRNK6j38NBchMv1RWpdXPK5NEcZan\",\"txType\":\"create\",\"mint\":\"QUBTAD8C9bMU9LvmMNgKPhrmBGbHvxpu6vfWQtThxxw\",\"tokensInPool\":28.438994,\"initialBuy\":999999971.561006,\"solAmount\":0,\"newTokenBalance\":0,\"marketCapSol\":6036.292886076837,\"pool\":\"bonk\"}"
         ],
         "chain": "live",
-        "chainCreates": 319,
-        "chainRecovered": 246,
-        "curves": "error: HTTP 403",
-        "curvesKnown": 0,
+        "chainCreates": 423,
+        "chainRecovered": 267,
+        "curves": "live",
+        "curvesKnown": 466,
         "backfill": "done",
-        "backfilled": 147,
+        "backfilled": 77,
         "dex": "live",
-        "dexAt": 1796315412780,
-        "gt": "error: Failed to fetch",
-        "gtAt": 1796315393557,
-        "solUsd": 68.755,
-        "coins": 463,
-        "startedAt": 1796314836478,
+        "dexAt": 1796316159217,
+        "gt": "live",
+        "gtAt": 1796316158413,
+        "solUsd": 68.76,
+        "coins": 487,
+        "startedAt": 1796315594801,
         "retainMin": 120
       }
     }
