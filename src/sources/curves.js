@@ -1,9 +1,8 @@
-// ثوابت منحنى الربط لكل عملة من حسابها على البلوكتشين مباشرة.
-// اكتشف التحقق الحي أن pump.fun لم يعد يبدأ كل العملات بنفس الاحتياطي الافتراضي (30 SOL):
-// كل عملة لها احتياطي افتراضي ابتدائي خاص. لذلك نقرأ حساب المنحنى مرة لكل عملة:
-//   V0 = vSol − realSol  (الجزء الافتراضي، ثابت طوال عمر المنحنى)
-//   K  = vSol × vTok     (حاصل الضرب الثابت)
-// ثم السيولة الحقيقية في أي لحظة = √(السعر × K) − V0.
+// السيولة الحقيقية من حساب منحنى الربط على البلوكتشين مباشرة (المستند: "التحقق من الاحتياطيات الفعلية").
+// أثبت التحقق الحي أمرين:
+//  1) pump.fun لم يعد يبدأ كل العملات بنفس الاحتياطي الافتراضي (30 SOL)؛ لكل عملة ثوابتها.
+//  2) سعر DexScreener لا يطابق احتياطي المنحنى دائماً (خصوصاً المنحنيات غير القياسية).
+// لذلك نقرأ حساب المنحنى نفسه دورياً لكل عملة على المنحنى. المزود العام يقبل حتى 10 حسابات في الطلب.
 
 import { fromBase64 } from '../util/bytes.js';
 
@@ -18,12 +17,10 @@ export function parseCurveAccount(b64) {
   return { vTok: u(8) / 1e6, vSol: u(16) / 1e9, realTok: u(24) / 1e6, realSol: u(32) / 1e9, supply: u(40) / 1e6, complete: b[48] === 1 };
 }
 
-export class CurveConstants {
-  constructor({ tracker, rpcUrls, fetchImpl = (...a) => globalThis.fetch(...a), everyMs = 4000 }) {
-    Object.assign(this, { tracker, rpcUrls, fetch: fetchImpl, everyMs });
-    this.status = 'idle'; this.done = 0; this.timer = null;
-    // بعض مزودي RPC العامة يرفضون الطلبات الكبيرة من المتصفح؛ نبدأ بدفعة 100 وننزل تلقائياً
-    this.modes = [100, 20, 1]; this.mode = 0; this.pauseUntil = 0;
+export class CurveWatcher {
+  constructor({ tracker, rpcUrls, fetchImpl = (...a) => globalThis.fetch(...a), batch = 10, gapMs = 900 }) {
+    Object.assign(this, { tracker, rpcUrls, fetch: fetchImpl, batch, gapMs });
+    this.status = 'idle'; this.reads = 0; this.errors = 0; this.timer = null; this.pauseUntil = 0;
   }
 
   async rpc(method, params) {
@@ -40,38 +37,40 @@ export class CurveConstants {
     throw last;
   }
 
+  /** فترة التحديث حسب نشاط العملة: النشطة كل ~15ث، الهادئة كل دقيقة، الخامدة كل 3 دقائق. */
+  interval(c, now) {
+    const age = now - c.createdAt;
+    if (age < 10 * 60_000 || (c.dex && c.dex.vol5 > 0)) return 15_000;
+    if (age < 60 * 60_000) return 60_000;
+    return 180_000;
+  }
+
   start() { this.tick(); }
   stop() { clearTimeout(this.timer); }
 
-  apply(c, acc) {
-    c._ccTry = (c._ccTry || 0) + 1;
-    const a = acc && parseCurveAccount(acc.data[0]);
-    if (!a || a.complete || !(a.vSol - a.realSol > 0)) return;
-    this.tracker.setCurveConst(c.mint, { V0: a.vSol - a.realSol, K: a.vSol * a.vTok, Vt0: (a.vSol * a.vTok) / (a.vSol - a.realSol), offTok: a.vTok - a.realTok, supply: a.supply, from: 'account' });
-    this.done++;
-  }
-
   async tick() {
-    if (Date.now() >= this.pauseUntil) {
-      const size = this.modes[this.mode];
-      const due = [...this.tracker.coins.values()].filter((c) => c.phase === 'curve' && c.curve && !(c.curveConst && c.curveConst.from === 'account') && (c._ccTry || 0) < 3)
-        .sort((a, b) => b.createdAt - a.createdAt).slice(0, size === 1 ? 8 : size);
+    const now = Date.now();
+    if (now >= this.pauseUntil) {
+      const due = [...this.tracker.coins.values()]
+        .filter((c) => c.phase === 'curve' && c.curve && now - Math.max(c.chain?.at || 0, c._chainTry || 0) >= this.interval(c, now))
+        .sort((a, b) => (a.chain?.at || 0) - (b.chain?.at || 0))
+        .slice(0, this.batch);
       if (due.length) {
+        for (const c of due) c._chainTry = now;
         try {
-          if (size === 1) {
-            for (const c of due) this.apply(c, await this.rpc('getAccountInfo', [c.curve, { encoding: 'base64', commitment: 'confirmed' }]).then((r) => r.value));
-          } else {
-            const res = await this.rpc('getMultipleAccounts', [due.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
-            res.value.forEach((acc, i) => this.apply(due[i], acc));
-          }
+          const res = await this.rpc('getMultipleAccounts', [due.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
+          res.value.forEach((acc, i) => {
+            const a = acc && parseCurveAccount(acc.data[0]);
+            if (a) { this.tracker.applyChain(due[i].mint, a); this.reads++; }
+          });
           this.status = 'live';
         } catch (e) {
-          this.status = `error (${size}): ${e.message}`;
-          if (this.mode < this.modes.length - 1) this.mode++;      // جرّب دفعة أصغر
-          else { this.mode = 0; this.pauseUntil = Date.now() + 60_000; } // كل الطرق رُفضت: هدنة دقيقة ثم من جديد
+          this.errors++;
+          this.status = 'error: ' + e.message;
+          this.pauseUntil = Date.now() + 10_000; // تهدئة عند الرفض أو حد الطلبات
         }
       }
     }
-    this.timer = setTimeout(() => this.tick(), this.everyMs);
+    this.timer = setTimeout(() => this.tick(), this.gapMs);
   }
 }

@@ -5,7 +5,7 @@ import { PumpPortalFeed } from '../src/sources/pumpportal.js';
 import { ChainCreates } from '../src/sources/chain.js';
 import { Markets } from '../src/sources/markets.js';
 import { Backfill } from '../src/sources/backfill.js';
-import { CurveConstants } from '../src/sources/curves.js';
+import { CurveWatcher } from '../src/sources/curves.js';
 
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 
@@ -24,7 +24,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS } = {}) {
   });
   const markets = new Markets({ tracker });
   const backfill = new Backfill({ tracker });
-  const curves = new CurveConstants({ tracker, rpcUrls });
+  const curves = new CurveWatcher({ tracker, rpcUrls });
 
   function start() {
     pp.start();
@@ -38,7 +38,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS } = {}) {
 
   const status = () => ({
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
-    chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curvesKnown: curves.done,
+    chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
     backfill: backfill.status, backfilled: backfill.added,
     dex: markets.status.dex, dexAt: markets.lastOk.dex, gt: markets.status.gt, gtAt: markets.lastOk.gt,
     solUsd: tracker.solUsd, coins: tracker.coins.size, startedAt: tracker.stats.startedAt, retainMin,

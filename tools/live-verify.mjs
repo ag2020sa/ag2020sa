@@ -159,7 +159,9 @@ async function main() {
     const c = chainNow.get(r.curve);
     if (!c || c.complete) continue;
     const ageDex = tEnd - (r.m.dexAt || 0);
-    liq.push({ mint: r.mint, name: r.name, source: r.source, ccFrom: r.m.ccFrom, page: r.m.realSol, chain: c.realSol, diff: r.m.realSol - c.realSol, relErr: c.realSol > 0 ? Math.abs(r.m.realSol - c.realSol) / c.realSol : null,
+    const chainMc = final.status.solUsd ? (c.vSol / c.vTok) * (c.supply || 1e9) * final.status.solUsd : null;
+    liq.push({ mint: r.mint, name: r.name, source: r.source, liqSrc: r.m.liqSrc, chainAgeSec: r.m.chainAt ? Math.round((tEnd - r.m.chainAt) / 1000) : null,
+      mcPage: r.m.mc, mcChain: chainMc, mcDex: r.m.mcDex, page: r.m.realSol, chain: c.realSol, diff: r.m.realSol - c.realSol, relErr: c.realSol > 0 ? Math.abs(r.m.realSol - c.realSol) / c.realSol : null,
       dexAgeSec: Math.round(ageDex / 1000), pageV0: r.m.V0, chainV0: c.vSol - c.realSol, pageVSol: r.m.vSol, chainVSol: c.vSol, priceSol: r.m.priceSol, chainPrice: c.vSol / c.vTok, init: r.init });
   }
   const liqErr = liq.filter((x) => x.chain > 0.5).map((x) => Math.abs(x.diff) / x.chain);
@@ -251,7 +253,9 @@ async function main() {
       withDexData: rows.filter((r) => r.m.dexAt).length, withUniqueBuyers: rows.filter((r) => r.m.uniqueBuyers5 != null).length },
     completeness: { chainCreatesSinceOpen: chainSigs.length, receivedByPage: chainSigs.length - missing.length, missing: missing.slice(0, 20) },
     realLiquidityWorst: liq.filter((x) => x.chain > 0.5).sort((a, b) => (b.relErr || 0) - (a.relErr || 0)).slice(0, 12),
-    realLiquidityByCc: ['account', 'create'].map((k) => { const e = liq.filter((x) => x.ccFrom === k && x.chain > 0.5).map((x) => x.relErr); return { ccFrom: k, n: e.length, median: median(e), within2: e.filter((v) => v <= 0.02).length }; }),
+    realLiquidityBySrc: ['chain', 'derived'].map((k) => { const e = liq.filter((x) => x.liqSrc === k && x.chain > 0.5).map((x) => x.relErr); return { liqSrc: k, n: e.length, median: median(e), within2: e.filter((v) => v <= 0.02).length }; }),
+    mcVsChain: (() => { const e = liq.filter((x) => x.mcChain > 0 && x.mcPage > 0).map((x) => Math.abs(x.mcPage - x.mcChain) / x.mcChain); return { n: e.length, median: median(e), within2: e.filter((v) => v <= 0.02).length }; })(),
+    dexVsChainMc: (() => { const e = liq.filter((x) => x.mcChain > 0 && x.mcDex > 0).map((x) => Math.abs(x.mcDex - x.mcChain) / x.mcChain); return { n: e.length, median: median(e), within2: e.filter((v) => v <= 0.02).length, over20pct: e.filter((v) => v > 0.2).length }; })(),
     realLiquidity: { pageUnknown: rows.filter((r) => r.m.phase === 'curve' && !r.mayhem && r.m.realSol == null).length, compared: liq.length, comparedOver0_5Sol: liqErr.length, medianRelErr: median(liqErr), within2pct: liqErr.filter((e) => e <= 0.02).length, within10pct: liqErr.filter((e) => e <= 0.10).length, sample: liq.slice(0, 15) },
     netBuy5: { compared: net.length, medianAbsErrSol: median(netAbs), within0_25Sol: netAbs.filter((e) => e <= 0.25).length, sample: net.slice(0, 15) },
     dexscreener: { compared: dex.length, mcMedianRelErr: median(mcErr), sample: dex.slice(0, 10) },
@@ -266,7 +270,9 @@ async function main() {
     `## الاكتمال`, `إطلاقات على البلوكتشين منذ الفتح: ${chainSigs.length} · وصلت للصفحة: ${chainSigs.length - missing.length} (${chainSigs.length ? pct((chainSigs.length - missing.length) / chainSigs.length) : '—'})`,
     `## السيولة الحقيقية (الصفحة مقابل حساب المنحنى على البلوكتشين)`, `قورنت ${liq.length} عملة (منها ${liqErr.length} بسيولة أكبر من 0.5 SOL) · الخطأ النسبي الوسيط ${report.realLiquidity.medianRelErr != null ? pct(report.realLiquidity.medianRelErr) : '—'} · ضمن 2%: ${report.realLiquidity.within2pct} · ضمن 10%: ${report.realLiquidity.within10pct} · بلا ثوابت بعد: ${report.realLiquidity.pageUnknown}`,
     `## صافي الشراء 5د (الصفحة مقابل تغيّر الاحتياطي على البلوكتشين)`, `قورنت ${net.length} عملة · الفرق الوسيط ${report.netBuy5.medianAbsErrSol != null ? report.netBuy5.medianAbsErrSol.toFixed(3) + ' SOL' : '—'} · ضمن 0.25 SOL: ${report.netBuy5.within0_25Sol}`,
-    `## القيمة السوقية مقابل DexScreener مباشرة`, `قورنت ${dex.length} · الخطأ النسبي الوسيط ${report.dexscreener.mcMedianRelErr != null ? pct(report.dexscreener.mcMedianRelErr) : '—'}`,
+    `## القيمة السوقية مقابل البلوكتشين`, `قورنت ${report.mcVsChain.n} · الخطأ النسبي الوسيط ${report.mcVsChain.median != null ? pct(report.mcVsChain.median) : '—'} · ضمن 2%: ${report.mcVsChain.within2}`,
+    `للمقارنة: قيمة DexScreener مقابل البلوكتشين — الخطأ الوسيط ${report.dexVsChainMc.median != null ? pct(report.dexVsChainMc.median) : '—'} · أكثر من 20%: ${report.dexVsChainMc.over20pct} من ${report.dexVsChainMc.n}`,
+    `## مصادر السيولة في الصفحة`, JSON.stringify(report.realLiquidityBySrc),
   ].join('\n\n');
   await writeFile(`${OUT}/report.md`, md + '\n');
   log(md);

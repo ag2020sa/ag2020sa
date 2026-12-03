@@ -9,6 +9,7 @@ export class ChainCreates {
   constructor({ rpcUrls, onCreate, isKnownSig, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), intervalMs = 6_000, graceMs = 3_000, startAt = Date.now() }) {
     Object.assign(this, { rpcUrls, onCreate, isKnownSig, log, fetch: fetchImpl, intervalMs, graceMs, startAt });
     this.seen = new Set(); this.status = 'idle'; this.lastOkAt = null; this.recovered = 0; this.total = 0; this.timer = null;
+    this.retry = new Map(); // توقيعات فشل استردادها مؤقتاً (حد طلبات مثلاً) — تُعاد حتى 4 مرات
   }
 
   async rpc(method, params) {
@@ -42,8 +43,8 @@ export class ChainCreates {
       }
       // ننتظر قليلاً قبل الاسترداد لنعطي البث فرصة الوصول أولاً
       await new Promise((r) => setTimeout(r, this.graceMs));
-      for (const s of fresh) {
-        if (this.isKnownSig(s.signature)) continue;
+      for (const s of [...this.retry.values(), ...fresh]) {
+        if (this.isKnownSig(s.signature)) { this.retry.delete(s.signature); continue; }
         await this.recover(s);
       }
       if (this.seen.size > 20000) this.seen = new Set([...this.seen].slice(-5000));
@@ -57,9 +58,11 @@ export class ChainCreates {
   async recover(s) {
     try {
       const tx = await this.rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
+      if (!tx) throw new Error('tx not available yet');
       const evs = decodeLogs(tx?.meta?.logMessages);
       const c = evs.find((e) => e.type === 'CreateEvent');
-      if (!c) return;
+      this.retry.delete(s.signature);
+      if (!c) return; // معاملة غير إنشاء (مثل إنشاء مجمع) تذكر نفس العنوان
       const t = evs.find((e) => e.type === 'TradeEvent' && e.mint === c.mint && e.isBuy);
       this.onCreate({
         mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig: s.signature,
@@ -69,6 +72,8 @@ export class ChainCreates {
       this.recovered++;
       await new Promise((r) => setTimeout(r, 150));
     } catch (e) {
+      const n = (s._tries || 0) + 1;
+      if (n < 4) this.retry.set(s.signature, { ...s, _tries: n }); else this.retry.delete(s.signature);
       this.log('تعذر استرداد إطلاق ' + s.signature.slice(0, 8) + ': ' + e.message);
     }
   }

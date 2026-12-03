@@ -117,6 +117,13 @@ import { createEngine } from './engine.js';
     ].join('');
   }
 
+  function liqSrcText(m) {
+    if (m.liqSrc === 'chain') return `مقروء من حساب منحنى الربط على البلوكتشين قبل ${age(Date.now() - m.chainAt)}`;
+    if (m.liqSrc === 'pool') return 'رصيد SOL في مجمع PumpSwap (DexScreener)';
+    if (m.liqSrc === 'derived') return 'مشتق من السعر بثوابت منحنى هذه العملة (بانتظار قراءة البلوكتشين)';
+    return 'غير متاح بعد';
+  }
+
   // ===== لوحة تفاصيل العملة: المستند كاملاً على هذه العملة =====
   async function openDetail(mint) {
     S.open = mint;
@@ -142,12 +149,12 @@ import { createEngine } from './engine.js';
         <a href="https://solscan.io/token/${esc(r.mint)}" target="_blank" rel="noopener">Solscan</a>
         ${r.dev ? `<a href="https://solscan.io/account/${esc(r.dev)}" target="_blank" rel="noopener">محفظة المطور</a>` : ''}
       </div>
-      <p class="note">العمر ${age(Date.now() - r.createdAt)} · ${m.phase === 'amm' ? 'تخرّجت إلى PumpSwap' : 'على منحنى pump.fun'}${r.mayhem ? ' · وضع Mayhem (وكيل آلي يتداول أول 24 ساعة؛ معادلة السيولة لا تنطبق)' : ''}</p>
+      <p class="note">العمر ${age(Date.now() - r.createdAt)} · ${m.phase === 'amm' ? 'تخرّجت إلى PumpSwap' : 'على منحنى pump.fun'}${r.mayhem ? ' · وضع Mayhem (وكيل آلي يتداول أول 24 ساعة)' : ''}</p>
 
       <h3>1. المؤشرات الأساسية</h3>
       <table class="kv">
         ${row('القيمة السوقية', usd(m.mc), 'Market Cap = السعر × المعروض')}
-        ${row('السيولة الحقيقية', real != null ? `${usd(m.liq)} <span class="mute">(${sol(real)})</span>` : NA, 'Liquidity — لا تساوي مبلغ الخروج الممكن')}
+        ${row('السيولة الحقيقية', real != null ? `${usd(m.liq)} <span class="mute">(${sol(real)})</span>` : NA, 'Liquidity — لا تساوي مبلغ الخروج الممكن · ' + liqSrcText(m))}
         ${row('الفوليوم', usd(m.vol24), 'Volume — إجمالي التداول (24 ساعة)')}
         ${row('فوليوم 5 دقائق', usd(m.vol5), 'm5 Volume')}
         ${row('صافي الشراء 5د', m.netBuy == null ? NA : usd(m.netBuy), 'Net Buy = الشراء − البيع')}
@@ -169,7 +176,7 @@ import { createEngine } from './engine.js';
       <h3>3. الاحتياطيات: الحقيقية مقابل الافتراضية</h3>
       <table class="kv">
         ${m.phase === 'curve' && isNum(m.vSol) ? row('احتياطي SOL الافتراضي (للتسعير)', sol(m.vSol), isNum(m.V0) ? `يشمل ${m.V0.toFixed(2)} SOL افتراضية ليست أموالاً حقيقية` : '') : ''}
-        ${row('احتياطي SOL الحقيقي', real != null ? sol(real) : NA, m.phase === 'curve' ? 'الافتراضي − الجزء الافتراضي الثابت لهذه العملة (من حساب المنحنى على البلوكتشين)' : 'رصيد SOL في مجمع PumpSwap')}
+        ${row('احتياطي SOL الحقيقي', real != null ? sol(real) : NA, liqSrcText(m))}
         ${m.phase === 'curve' && isNum(m.progress) ? row('تقدم منحنى الربط', `${pct(m.progress)}<div class="bar"><i style="width:${(m.progress * 100).toFixed(1)}%"></i></div>`, 'نسبة المباع من التوكنات الحقيقية في المنحنى') : ''}
         ${row('شراء المطور عند الإطلاق', r.init && r.init.sol ? sol(r.init.sol) : NA)}
       </table>
@@ -190,7 +197,7 @@ import { createEngine } from './engine.js';
         ${row('Volume Acceleration', acc(m.acc), 'Volume 5m / Previous 5m Volume')}
         ${row('Suspected Volume Share / Adjusted Volume', '<span class="mute">غير مطبّق</span>', 'يتطلب تحليل المحافظ (القسم 3–4) — متوقف بطلبك')}
       </table>
-      <p class="note">صافي الشراء يُحسب بالضبط من تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
+      <p class="note">صافي الشراء = تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق (من قراءات البلوكتشين)، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
       <p class="note">آخر تحديث للسعر والفوليوم: ${m.dexAt ? age(Date.now() - m.dexAt) + ' مضت' : 'لم تُفهرس بعد في DexScreener'} · المشترون الفريدون: ${m.gtAt ? age(Date.now() - m.gtAt) + ' مضت' : 'بانتظار GeckoTerminal'}</p>
       ${pair ? `<p class="addr">pool: ${pair}</p>` : ''}`;
     el.scrollTop = top;

@@ -99,25 +99,48 @@ test('توحيد رسالة إنشاء PumpPortal (SOL أو lamports)', () => {
   assert.equal(b.mayhem, true); assert.equal(b.pool, 'pump');
 });
 
-test('منحنيات باحتياطي افتراضي مختلف (اكتشفها التحقق الحي): الثوابت من حساب البلوكتشين الحقيقي', () => {
+test('منحنيات باحتياطي افتراضي مختلف (اكتشفها التحقق الحي): السيولة من حساب البلوكتشين الحقيقي', () => {
   const fx = JSON.parse(readFileSync(new URL('./fixtures/curve-accounts.json', import.meta.url)));
   for (const f of fx) {
     const a = parseCurveAccount(f.b64);
     assert.ok(near(a.vSol, f.vSol)); assert.ok(near(a.realSol, f.realSol)); assert.ok(near(a.vTok, f.vTok));
     assert.ok(Math.abs(a.vSol - 30) > 1, 'ليست 30 SOL');
-    // السيولة المشتقة من السعر بثوابت هذه العملة تساوي الاحتياطي الحقيقي على البلوكتشين
-    const tr = new Tracker(); tr.solUsd = 70;
-    tr.addCreate({ mint: f.mint, curve: 'c' }, 'backfill');
-    tr.setCurveConst(f.mint, { V0: a.vSol - a.realSol, K: a.vSol * a.vTok, Vt0: (a.vSol * a.vTok) / (a.vSol - a.realSol), offTok: a.vTok - a.realTok });
+    let now = 1e12;
+    const tr = new Tracker({ now: () => now }); tr.solUsd = 70;
+    tr.addCreate({ mint: f.mint, curve: 'c', t: now - 60_000 }, 'backfill');
+    tr.applyChain(f.mint, a);
+    let m = tr.metrics(tr.coins.get(f.mint));
+    assert.equal(m.liqSrc, 'chain');
+    assert.ok(Math.abs(m.realSol - a.realSol) < 1e-9);
+    assert.ok(near(m.mc, (a.vSol / a.vTok) * a.supply * 70));
+    // بعد تقادم القراءة: الاشتقاق من السعر بثوابت هذه العملة يعطي نفس الاحتياطي الحقيقي
+    now += 120_000;
     tr.applyDex(f.mint, { dexId: 'pumpfun', pair: 'c', priceSol: a.vSol / a.vTok, vol5: 0, buys5: 0, sells5: 0 });
-    const m = tr.metrics(tr.coins.get(f.mint));
+    m = tr.metrics(tr.coins.get(f.mint));
+    assert.equal(m.liqSrc, 'derived');
     assert.ok(Math.abs(m.realSol - a.realSol) < 1e-6, `${f.name}: ${m.realSol} vs ${a.realSol}`);
     // افتراض 30 SOL الثابت كان سيعطي رقماً خاطئاً
     assert.ok(Math.abs(curveFromPrice(a.vSol / a.vTok).realSol - a.realSol) > 0.5 || a.vSol < 30);
   }
-  // بدون ثوابت (لا بيانات إطلاق ولا حساب) لا نخمّن السيولة
+  // بدون ثوابت (لا بيانات إطلاق ولا قراءة) لا نخمّن السيولة
   const tr = new Tracker(); tr.solUsd = 70;
   tr.addCreate({ mint: 'X', curve: 'c' }, 'backfill');
   tr.applyDex('X', { dexId: 'pumpfun', pair: 'c', priceSol: 3e-8, vol5: 10, buys5: 1, sells5: 0 });
   assert.equal(tr.metrics(tr.coins.get('X')).liq, null);
+});
+
+test('صافي الشراء من قراءات البلوكتشين قبل وبعد خمس دقائق، واكتمال المنحنى = تخرّج', () => {
+  let now = 1e12;
+  const tr = new Tracker({ now: () => now }); tr.solUsd = 100;
+  tr.addCreate({ mint: 'Z', curve: 'c', t: now - 20 * 60_000 }, 'pp');
+  const acc = (realSol, V0 = 42) => ({ vSol: V0 + realSol, vTok: (V0 * 1.07e9) / (V0 + realSol), realSol, realTok: (V0 * 1.07e9) / (V0 + realSol) - 2.799e8, supply: 1e9, complete: false });
+  tr.applyChain('Z', acc(3));
+  now += 5 * 60_000;
+  tr.applyDex('Z', { dexId: 'pumpfun', pair: 'c', priceSol: 1e-7, vol5: 1000, buys5: 5, sells5: 5 });
+  tr.applyChain('Z', acc(5.5));
+  const m = tr.metrics(tr.coins.get('Z'));
+  assert.ok(near(m.netBuy5Sol, 2.5)); assert.ok(near(m.netBuy, 250));
+  assert.ok(near(m.buy5, 625)); assert.ok(near(m.sell5, 375));
+  tr.applyChain('Z', { ...acc(0), complete: true });
+  assert.equal(tr.coins.get('Z').phase, 'amm');
 });

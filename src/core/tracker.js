@@ -5,6 +5,7 @@ import { WIN_MS, CURVE, docRelations } from './doc.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
+const CHAIN_FRESH_MS = 90 * 1000;
 
 export class Tracker {
   constructor({ retainMs = 2 * 60 * 60 * 1000, now = () => Date.now() } = {}) {
@@ -32,13 +33,27 @@ export class Tracker {
     return coin;
   }
 
-  /** ثوابت المنحنى الخاصة بالعملة (من حسابها على البلوكتشين). */
-  setCurveConst(mint, cc) {
+  /** حالة منحنى الربط مقروءة من حسابه على البلوكتشين مباشرة (المصدر الأدق للسيولة الحقيقية). */
+  applyChain(mint, a) {
     const coin = this.coins.get(mint);
-    if (coin && cc.V0 > 0 && cc.K > 0) coin.curveConst = cc;
+    if (!coin) return;
+    const t = this.now();
+    coin.chain = { ...a, at: t };
+    if (a.complete) { this.migrate(mint, t, null); return; } // اكتمل المنحنى: العملة تتخرّج إلى PumpSwap
+    if (a.vSol - a.realSol > 0) {
+      const V0 = a.vSol - a.realSol, K = a.vSol * a.vTok;
+      coin.curveConst = { V0, K, Vt0: K / V0, offTok: a.vTok - a.realTok, from: 'account' };
+    }
+    this.pushSnap(coin, { t, realSol: a.realSol, src: 'chain' });
   }
 
-  /** ثوابت المنحنى: من حساب البلوكتشين إن توفر، وإلا من بيانات الإطلاق (الاحتياطي بعد شراء المطور ومقداره). */
+  pushSnap(coin, snap) {
+    coin.snaps.push(snap);
+    const cut = snap.t - SNAP_KEEP_MS;
+    while (coin.snaps.length && coin.snaps[0].t < cut) coin.snaps.shift();
+  }
+
+  /** ثوابت المنحنى: من حساب البلوكتشين إن قُرئ، وإلا من بيانات الإطلاق (الاحتياطي بعد شراء المطور ومقداره). */
   curveConst(coin) {
     if (coin.curveConst) return coin.curveConst;
     const i = coin.init;
@@ -70,11 +85,9 @@ export class Tracker {
     if (d.dexId === 'pumpswap' && coin.phase !== 'amm') this.migrate(mint, this.now(), d.pair);
     if (d.dexId === 'pumpswap') coin.pair = d.pair; else if (!coin.pair) coin.pair = d.pair;
     if (d.image && !coin.image) coin.image = d.image;
-    // لقطة لاستخراج قيم "قبل خمس دقائق" (فوليوم النافذة السابقة والسيولة الحقيقية)
+    // لقطة لاستخراج قيم "قبل خمس دقائق": فوليوم النافذة السابقة، والسيولة المشتقة (إن لم تتوفر قراءة البلوكتشين)
     const st = this.state(coin);
-    coin.snaps.push({ t: coin.dex.at, vol5: d.vol5 ?? null, realSol: st.realSol, phase: coin.phase });
-    const cut = coin.dex.at - SNAP_KEEP_MS;
-    while (coin.snaps.length && coin.snaps[0].t < cut) coin.snaps.shift();
+    this.pushSnap(coin, { t: coin.dex.at, vol5: d.vol5 ?? null, realSol: st.src === 'derived' || st.src === 'pool' ? st.realSol : undefined, src: 'dex', phase: coin.phase });
   }
 
   applyGt(mint, g) {
@@ -82,35 +95,42 @@ export class Tracker {
     if (coin) coin.gt = { ...g, at: this.now() };
   }
 
-  /** السعر والسيولة الحقيقية الحالية. */
+  /** السعر والسيولة الحقيقية الحالية. المصدر: قراءة المنحنى على البلوكتشين، وإلا الاشتقاق من السعر بثوابت العملة. */
   state(coin) {
-    const d = coin.dex;
-    let priceSol = d && d.priceSol > 0 ? d.priceSol : null;
-    if (priceSol == null && coin.init.vSol > 0 && coin.init.vTok > 0) priceSol = coin.init.vSol / coin.init.vTok;
-    const out = { priceSol, vSol: null, realSol: null, progress: null };
+    const now = this.now();
+    const d = coin.dex, ch = coin.chain;
+    const out = { priceSol: null, vSol: null, realSol: null, V0: null, progress: null, supply: null, src: null, chainAt: ch?.at ?? null };
     if (coin.phase === 'amm') {
+      out.priceSol = d?.priceSol ?? null;
       out.realSol = d && d.liqQuote > 0 ? d.liqQuote : null;
-      out.progress = 1;
-    } else if (!coin.mayhem && priceSol) {
-      // وضع Mayhem يكسر معادلة المنحنى (وكيل يبيع توكنات إضافية)، فلا نشتق منه السيولة.
-      // لكل عملة ثوابتها الخاصة (V0، K): السيولة الحقيقية = √(السعر × K) − V0
-      const cc = this.curveConst(coin);
-      if (cc) {
-        const vSol = Math.sqrt(priceSol * cc.K), vTok = cc.K / vSol;
-        const realTok0 = cc.offTok != null ? cc.Vt0 - cc.offTok : CURVE.REAL_TOK0;
-        out.vSol = vSol;
-        out.realSol = Math.max(0, vSol - cc.V0);
-        out.V0 = cc.V0; out.ccFrom = cc.from || null;
-        out.progress = Math.min(1, Math.max(0, (cc.Vt0 - vTok) / realTok0));
-      }
+      out.progress = 1; out.src = out.realSol != null ? 'pool' : null;
+      return out;
+    }
+    if (ch && now - ch.at <= CHAIN_FRESH_MS && ch.vTok > 0) {
+      out.priceSol = ch.vSol / ch.vTok; out.vSol = ch.vSol; out.realSol = ch.realSol; out.supply = ch.supply || null;
+      const V0 = ch.vSol - ch.realSol, offTok = ch.vTok - ch.realTok, Vt0 = (ch.vSol * ch.vTok) / V0;
+      out.V0 = V0 > 0 ? V0 : null;
+      if (V0 > 0 && Vt0 - offTok > 0) out.progress = Math.min(1, Math.max(0, (Vt0 - ch.vTok) / (Vt0 - offTok)));
+      out.src = 'chain';
+      return out;
+    }
+    out.priceSol = d && d.priceSol > 0 ? d.priceSol : coin.init.vSol > 0 && coin.init.vTok > 0 ? coin.init.vSol / coin.init.vTok : null;
+    // وضع Mayhem يكسر معادلة المنحنى (وكيل يبيع توكنات إضافية)، فلا نشتق منه السيولة من السعر.
+    const cc = !coin.mayhem && out.priceSol ? this.curveConst(coin) : null;
+    if (cc) {
+      const vSol = Math.sqrt(out.priceSol * cc.K), vTok = cc.K / vSol;
+      const realTok0 = cc.offTok != null ? cc.Vt0 - cc.offTok : CURVE.REAL_TOK0;
+      out.vSol = vSol; out.realSol = Math.max(0, vSol - cc.V0); out.V0 = cc.V0;
+      out.progress = Math.min(1, Math.max(0, (cc.Vt0 - vTok) / realTok0));
+      out.src = 'derived';
     }
     return out;
   }
 
-  /** أقرب لقطة لوقت معيّن ضمن هامش مسموح. */
-  snapAt(coin, t) {
+  /** أقرب لقطة لوقت معيّن ضمن هامش مسموح (اختيارياً بشرط). */
+  snapAt(coin, t, pred = () => true) {
     let best = null;
-    for (const s of coin.snaps) if (Math.abs(s.t - t) <= SNAP_TOL_MS && (!best || Math.abs(s.t - t) < Math.abs(best.t - t))) best = s;
+    for (const s of coin.snaps) if (pred(s) && Math.abs(s.t - t) <= SNAP_TOL_MS && (!best || Math.abs(s.t - t) < Math.abs(best.t - t))) best = s;
     return best;
   }
 
@@ -122,9 +142,12 @@ export class Tracker {
     const st = this.state(coin);
     const age = now - coin.createdAt;
     const m = {
-      age, phase: coin.phase, priceSol: st.priceSol, priceUsd: d?.priceUsd ?? (st.priceSol && sol ? st.priceSol * sol : null),
-      mc: d?.mcUsd ?? (st.priceSol && sol ? st.priceSol * CURVE.SUPPLY * sol : null),
-      realSol: st.realSol, vSol: st.vSol, V0: st.V0 ?? null, ccFrom: st.ccFrom ?? null, progress: st.progress,
+      age, phase: coin.phase, priceSol: st.priceSol,
+      priceUsd: st.src === 'chain' && sol ? st.priceSol * sol : d?.priceUsd ?? (st.priceSol && sol ? st.priceSol * sol : null),
+      // القيمة السوقية = السعر × المعروض؛ على المنحنى نأخذ السعر والمعروض من حساب البلوكتشين مباشرة
+      mc: st.src === 'chain' && sol ? st.priceSol * (st.supply || CURVE.SUPPLY) * sol : d?.mcUsd ?? (st.priceSol && sol ? st.priceSol * CURVE.SUPPLY * sol : null),
+      mcDex: d?.mcUsd ?? null,
+      realSol: st.realSol, vSol: st.vSol, V0: st.V0, liqSrc: st.src, chainAt: st.chainAt, progress: st.progress,
       liq: st.realSol != null && sol ? st.realSol * sol : null,
       vol5: d?.vol5 ?? null, vol1h: d?.vol1h ?? null, vol24: d?.vol24 ?? null,
       buys5: d?.buys5 ?? null, sells5: d?.sells5 ?? null,
@@ -137,15 +160,23 @@ export class Tracker {
     };
 
     // فوليوم الخمس دقائق السابقة: قيمة m5 قبل خمس دقائق. إذا كانت العملة أحدث من ذلك فالسابق صفر (بداية جديدة).
-    const past = this.snapAt(coin, now - WIN_MS);
-    if (past && past.vol5 != null) m.prev5 = past.vol5;
+    const pastVol = this.snapAt(coin, now - WIN_MS, (s) => s.vol5 != null);
+    if (pastVol) m.prev5 = pastVol.vol5;
     else if (age <= WIN_MS) m.prev5 = 0;
 
     // صافي الشراء: على المنحنى (وفي المجمع) يساوي بالضبط تغيّر احتياطي SOL الحقيقي خلال النافذة.
+    // نقارن السيولة الحالية بلقطة من نفس المصدر قبل خمس دقائق.
     if (m.realSol != null && sol) {
       let base = null;
       if (age <= WIN_MS) base = coin.phase === 'curve' ? 0 : null;
-      else if (past && past.realSol != null && past.phase === coin.phase) base = past.realSol;
+      else if (coin.phase === 'curve') {
+        const want = st.src === 'chain' ? 'chain' : 'dex';
+        const p = this.snapAt(coin, now - WIN_MS, (s) => s.src === want && s.realSol != null && s.phase !== 'amm');
+        if (p) base = p.realSol;
+      } else {
+        const p = this.snapAt(coin, now - WIN_MS, (s) => s.realSol != null && s.phase === 'amm');
+        if (p) base = p.realSol;
+      }
       if (base != null) {
         m.netBuy5Sol = m.realSol - base;
         const net = m.netBuy5Sol * sol;
