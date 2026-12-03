@@ -54,58 +54,56 @@ async function pnProbe({ decodeUrl, CURVE_DISC_B58 }) {
     return c;
   }
 
-  const A = mk('A'); await A.ready;
-  A.sub('logsSubscribe', [{ mentions: [MINT_AUTH] }, { commitment: 'confirmed' }], 'A1 creates (confirmed)', (res) => {
-    const v = res.value; if (v.err) return;
-    const ce = decodeLogs(v.logs).find((e) => e.type === 'CreateEvent');
-    if (ce) created.push({ curve: ce.curve, mint: ce.mint, at: sec() });
-  });
-  const P = mk('P'); await P.ready;
-  P.sub('programSubscribe', [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }], 'P1 all curves', (res) => {
-    const k = res.value.pubkey; active.set(k, (active.get(k) || 0) + 1);
-  });
-  await sleep(15000);
-  const hot = () => [...active.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
-  let h = hot();
-  L('active curves seen', active.size, 'hottest counts', [...active.values()].sort((a, b) => b - a).slice(0, 5).join(','));
-
-  const B = mk('B'); await B.ready;
-  B.sub('logsSubscribe', [{ mentions: [h[0]] }, { commitment: 'processed' }], 'B1 hot curve processed');
-  await sleep(6000);
-  B.sub('logsSubscribe', [{ mentions: [h[1]] }, { commitment: 'confirmed' }], 'B2 hot curve confirmed');
-  await sleep(6000);
-  B.sub('logsSubscribe', [{ mentions: [h[2]] }], 'B3 hot curve default commitment');
-  await sleep(6000);
-  A.sub('logsSubscribe', [{ mentions: [h[3]] }, { commitment: 'confirmed' }], 'A2 hot curve on creates conn');
-  await sleep(6000);
-  const nw = created[created.length - 1];
-  const D = mk('D'); await D.ready;
-  if (nw) {
-    D.sub('logsSubscribe', [{ mentions: [nw.curve] }, { commitment: 'confirmed' }], 'D1 newest curve');
-    D.sub('logsSubscribe', [{ mentions: [nw.mint] }, { commitment: 'confirmed' }], 'D2 newest mint');
+  // اختبار فرضية "كل اتصال مرتبط بعقدة خلفية": نفتح 8 اتصالات، وعلى كل واحد اشتراك إطلاقات فوراً
+  const conns8 = [];
+  for (let i = 0; i < 8; i++) {
+    const c = mk('C' + i); await c.ready;
+    c.r0 = c.sub('logsSubscribe', [{ mentions: [MINT_AUTH] }, { commitment: 'confirmed' }], 'C' + i + ' creates', (res) => {
+      const v = res.value; if (v.err) return;
+      const ce = decodeLogs(v.logs).find((e) => e.type === 'CreateEvent');
+      if (ce && !created.some((x) => x.mint === ce.mint)) created.push({ curve: ce.curve, mint: ce.mint, at: sec() });
+    });
+    conns8.push(c);
+    await sleep(400);
   }
-  D.sub('logsSubscribe', [{ mentions: ['pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA'] }, { commitment: 'confirmed' }], 'D3 PumpSwap program');
-  D.sub('logsSubscribe', [{ mentions: [MINT_AUTH] }, { commitment: 'processed' }], 'D4 creates again (processed)');
   await sleep(6000);
-  // نغلق A ثم نجرب اتصالاً جديداً (هل الحد لكل IP؟)
-  try { A.ws.close(); } catch {}
-  await sleep(4000);
-  h = hot();
-  const G = mk('G'); await G.ready;
-  G.sub('logsSubscribe', [{ mentions: [h[4] || h[0]] }, { commitment: 'confirmed' }], 'G1 hot curve after closing A');
-  // H: حد accountSubscribe
+  const good = conns8.filter((c) => c.r0.resp === 'ok'), bad = conns8.filter((c) => c.r0.resp !== 'ok');
+  L('creates ack on', good.map((c) => c.name).join(',') || 'none', '| no ack on', bad.map((c) => c.name).join(',') || 'none');
+  // على أول اتصال ناجح: اشتراك البرنامج + اشتراك صفقات لكل عملة جديدة لمدة 60ث
+  const G1 = good[0], B1 = bad[0];
+  if (G1) G1.sub('programSubscribe', [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }], G1.name + ' program curves (good conn)', (res) => { const k = res.value.pubkey; active.set(k, (active.get(k) || 0) + 1); });
+  if (B1) B1.sub('programSubscribe', [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }], B1.name + ' program curves (bad conn)');
+  let done = 0;
+  const seenCurves = new Set();
+  const t1 = Date.now();
+  while (Date.now() - t1 < 60_000) {
+    for (const c of created) {
+      if (seenCurves.has(c.curve)) continue;
+      seenCurves.add(c.curve);
+      if (G1) G1.sub('logsSubscribe', [{ mentions: [c.curve] }, { commitment: 'processed' }], 'good-conn trade sub', null, 'T');
+      if (B1) B1.sub('logsSubscribe', [{ mentions: [c.curve] }, { commitment: 'processed' }], 'bad-conn trade sub', null, 'U');
+      done++;
+    }
+    await sleep(500);
+  }
+  // اتصال جديد مخصص للصفقات فقط
+  const N = mk('N'); await N.ready;
+  for (const c of created.slice(-5)) N.sub('logsSubscribe', [{ mentions: [c.curve] }, { commitment: 'processed' }], 'new-conn trade sub', null, 'V');
   const H = mk('H'); await H.ready;
-  const keys = [...new Set([...created.map((c) => c.curve), ...hot()])].slice(0, 500);
-  for (const k of keys) { H.sub('accountSubscribe', [k, { encoding: 'base64', commitment: 'processed' }], 'H acct', null, 'H'); await sleep(15); }
-  await sleep(25000);
+  const keys = [...new Set([...created.map((c) => c.curve), ...[...active.keys()]])].slice(0, 500);
+  for (const k of keys) { H.sub('accountSubscribe', [k, { encoding: 'base64', commitment: 'processed' }], 'H acct', null, 'H'); await sleep(10); }
+  await sleep(15000);
   const T = sec();
   for (const c of conns) try { c.ws.close(); } catch {}
+  const grp = (g) => { const a = reqs.filter((r) => r.group === g); return { sent: a.length, ok: a.filter((r) => r.resp === 'ok').length, err: a.filter((r) => r.resp && r.resp !== 'ok').length, noResp: a.filter((r) => !r.resp).length, firstErr: (a.find((r) => r.resp && r.resp !== 'ok') || {}).resp || null, notes: a.reduce((x, r) => x + r.notes, 0), kb: +(a.reduce((x, r) => x + r.bytes, 0) / 1024).toFixed(1) }; };
+  const extra = { goodConnTrades: grp('T'), badConnTrades: grp('U'), newConnTrades: grp('V') };
   const hReqs = reqs.filter((r) => r.group === 'H');
   const hErr = hReqs.filter((r) => r.resp && r.resp !== 'ok');
   return {
     seconds: T, created: created.length, activeCurves: active.size,
     conns: conns.map((c) => ({ name: c.name, opened: c.opened, closes: c.closes, kb: +(c.bytes / 1024).toFixed(1) })),
-    reqs: reqs.filter((r) => r.group !== 'H').map(({ conn, tag, method, sentAt, respAt, resp, notes, bytes }) => ({ conn, tag, method, sentAt, respAt, resp, notes, kb: +(bytes / 1024).toFixed(1) })),
+    reqs: reqs.filter((r) => !r.group).map(({ conn, tag, method, sentAt, respAt, resp, notes, bytes }) => ({ conn, tag, method, sentAt, respAt, resp, notes, kb: +(bytes / 1024).toFixed(1) })),
+    ...extra,
     acctCap: { sent: hReqs.length, ok: hReqs.filter((r) => r.resp === 'ok').length, err: hErr.length, noResp: hReqs.filter((r) => !r.resp).length, firstErr: hErr[0]?.resp ?? null, firstErrIndex: hErr.length ? hReqs.indexOf(hErr[0]) : null, notes: hReqs.reduce((a, r) => a + r.notes, 0) },
     log,
   };
@@ -122,6 +120,9 @@ const md = [
   `مدة ${r.seconds}ث · إطلاقات وصلت ${r.created} · منحنيات نشطة ظهرت في programSubscribe: ${r.activeCurves}`,
   '| الاتصال | الاشتراك | أُرسل | رد | النتيجة | إشعارات | KB |', '|---|---|---|---|---|---|---|',
   ...r.reqs.map((x) => `| ${x.conn} | ${x.tag} | ${x.sentAt} | ${x.respAt ?? '—'} | ${x.resp ?? 'لا رد'} | ${x.notes} | ${x.kb} |`),
+  `- صفقات لكل عملة على الاتصال الناجح: ${JSON.stringify(r.goodConnTrades)}`,
+  `- صفقات لكل عملة على اتصال لم يرد: ${JSON.stringify(r.badConnTrades)}`,
+  `- صفقات على اتصال جديد: ${JSON.stringify(r.newConnTrades)}`,
   `- حد accountSubscribe: أُرسل ${r.acctCap.sent} · مقبول ${r.acctCap.ok} · مرفوض ${r.acctCap.err} · بلا رد ${r.acctCap.noResp} · أول رفض عند رقم ${r.acctCap.firstErrIndex ?? '—'}: ${r.acctCap.firstErr ?? '—'} · إشعارات ${r.acctCap.notes}`,
   `- الاتصالات: ${r.conns.map((c) => `${c.name}:${c.opened ? 'مفتوح' : 'فشل'}${c.closes.length ? '(أُغلق ' + c.closes.map((x) => x.code + '@' + x.atSec).join(',') + ')' : ''} ${c.kb}KB`).join(' · ')}`,
   '```', ...r.log, '```',
