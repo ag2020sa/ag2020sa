@@ -32,7 +32,7 @@ export class ChainCreates {
 
   async tick() {
     try {
-      const sigs = await this.rpc('getSignaturesForAddress', [PUMP_MINT_AUTHORITY, { limit: 200, commitment: 'confirmed' }]);
+      const sigs = await this.rpc('getSignaturesForAddress', [PUMP_MINT_AUTHORITY, { limit: 100, commitment: 'confirmed' }]);
       const fresh = [];
       for (const s of sigs) {
         if (this.seen.has(s.signature)) continue;
