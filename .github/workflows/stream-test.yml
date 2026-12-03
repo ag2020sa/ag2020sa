@@ -1,0 +1,30 @@
+name: stream-test
+# اختبار مباشر: هل تصل بيانات من بث PumpPortal وبث سولانا؟ (دقيقتان)
+on:
+  workflow_dispatch:
+  push:
+    branches: [meme-intelligence]
+    paths: ['tools/stream-test.mjs', '.github/workflows/stream-test.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stream test (120s)
+        env:
+          TEST_SECONDS: '120'
+        run: node tools/stream-test.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify/stream-test.* || true
+          git commit -m "نتيجة اختبار البث [skip ci]" || echo "no changes"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push failed"
