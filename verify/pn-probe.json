@@ -1,174 +1,239 @@
 {
-  "seconds": 75.8,
-  "created": 18,
-  "activeCurves": 0,
+  "seconds": 88.5,
+  "created": 42,
+  "activeCurves": 449,
   "conns": [
     {
-      "name": "A",
-      "opened": true,
-      "closes": [
-        {
-          "atSec": 47.1,
-          "code": 1005
-        }
-      ],
-      "kb": 145
-    },
-    {
-      "name": "P",
+      "name": "C0",
       "opened": true,
       "closes": [],
-      "kb": 0
+      "kb": 4075.8
     },
     {
-      "name": "B",
+      "name": "C1",
       "opened": true,
       "closes": [],
-      "kb": 0
+      "kb": 408.5
     },
     {
-      "name": "D",
+      "name": "C2",
       "opened": true,
       "closes": [],
-      "kb": 0
+      "kb": 408.5
     },
     {
-      "name": "G",
+      "name": "C3",
       "opened": true,
       "closes": [],
-      "kb": 0
+      "kb": 398.8
+    },
+    {
+      "name": "C4",
+      "opened": true,
+      "closes": [],
+      "kb": 389.2
+    },
+    {
+      "name": "C5",
+      "opened": true,
+      "closes": [],
+      "kb": 389.2
+    },
+    {
+      "name": "C6",
+      "opened": true,
+      "closes": [],
+      "kb": 389.2
+    },
+    {
+      "name": "C7",
+      "opened": true,
+      "closes": [],
+      "kb": 379.7
+    },
+    {
+      "name": "N",
+      "opened": true,
+      "closes": [],
+      "kb": 175.4
     },
     {
       "name": "H",
       "opened": true,
       "closes": [],
-      "kb": 10.7
+      "kb": 0
     }
   ],
   "reqs": [
     {
-      "conn": "A",
-      "tag": "A1 creates (confirmed)",
+      "conn": "C0",
+      "tag": "C0 creates",
       "method": "logsSubscribe",
-      "sentAt": 0.3,
-      "respAt": 0.4,
+      "sentAt": 0.2,
+      "respAt": 0.3,
       "resp": "ok",
-      "notes": 18,
-      "kb": 145
+      "notes": 49,
+      "kb": 418
     },
     {
-      "conn": "P",
-      "tag": "P1 all curves",
+      "conn": "C1",
+      "tag": "C1 creates",
+      "method": "logsSubscribe",
+      "sentAt": 0.9,
+      "respAt": 1,
+      "resp": "ok",
+      "notes": 48,
+      "kb": 408.4
+    },
+    {
+      "conn": "C2",
+      "tag": "C2 creates",
+      "method": "logsSubscribe",
+      "sentAt": 1.6,
+      "respAt": 1.6,
+      "resp": "ok",
+      "notes": 48,
+      "kb": 408.4
+    },
+    {
+      "conn": "C3",
+      "tag": "C3 creates",
+      "method": "logsSubscribe",
+      "sentAt": 2.2,
+      "respAt": 2.3,
+      "resp": "ok",
+      "notes": 47,
+      "kb": 398.8
+    },
+    {
+      "conn": "C4",
+      "tag": "C4 creates",
+      "method": "logsSubscribe",
+      "sentAt": 2.8,
+      "respAt": 2.9,
+      "resp": "ok",
+      "notes": 46,
+      "kb": 389.2
+    },
+    {
+      "conn": "C5",
+      "tag": "C5 creates",
+      "method": "logsSubscribe",
+      "sentAt": 3.7,
+      "respAt": 3.8,
+      "resp": "ok",
+      "notes": 46,
+      "kb": 389.2
+    },
+    {
+      "conn": "C6",
+      "tag": "C6 creates",
+      "method": "logsSubscribe",
+      "sentAt": 4.3,
+      "respAt": 4.4,
+      "resp": "ok",
+      "notes": 46,
+      "kb": 389.2
+    },
+    {
+      "conn": "C7",
+      "tag": "C7 creates",
+      "method": "logsSubscribe",
+      "sentAt": 5,
+      "respAt": 5.1,
+      "resp": "ok",
+      "notes": 45,
+      "kb": 379.6
+    },
+    {
+      "conn": "C0",
+      "tag": "C0 program curves (good conn)",
       "method": "programSubscribe",
-      "sentAt": 0.5,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "B",
-      "tag": "B1 hot curve processed",
-      "method": "logsSubscribe",
-      "sentAt": 15.8,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "B",
-      "tag": "B2 hot curve confirmed",
-      "method": "logsSubscribe",
-      "sentAt": 21.8,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "B",
-      "tag": "B3 hot curve default commitment",
-      "method": "logsSubscribe",
-      "sentAt": 27.8,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "A",
-      "tag": "A2 hot curve on creates conn",
-      "method": "logsSubscribe",
-      "sentAt": 33.8,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "D",
-      "tag": "D1 newest curve",
-      "method": "logsSubscribe",
-      "sentAt": 40,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "D",
-      "tag": "D2 newest mint",
-      "method": "logsSubscribe",
-      "sentAt": 40,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "D",
-      "tag": "D3 PumpSwap program",
-      "method": "logsSubscribe",
-      "sentAt": 40,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "D",
-      "tag": "D4 creates again (processed)",
-      "method": "logsSubscribe",
-      "sentAt": 40,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
-    },
-    {
-      "conn": "G",
-      "tag": "G1 hot curve after closing A",
-      "method": "logsSubscribe",
-      "sentAt": 50.3,
-      "respAt": null,
-      "resp": null,
-      "notes": 0,
-      "kb": 0
+      "sentAt": 11.4,
+      "respAt": 26,
+      "resp": "ok",
+      "notes": 4753,
+      "kb": 2954
     }
   ],
-  "acctCap": {
-    "sent": 18,
-    "ok": 18,
+  "goodConnTrades": {
+    "sent": 32,
+    "ok": 27,
+    "err": 0,
+    "noResp": 5,
+    "firstErr": null,
+    "notes": 212,
+    "kb": 702.6
+  },
+  "badConnTrades": {
+    "sent": 0,
+    "ok": 0,
     "err": 0,
     "noResp": 0,
     "firstErr": null,
+    "notes": 0,
+    "kb": 0
+  },
+  "newConnTrades": {
+    "sent": 5,
+    "ok": 5,
+    "err": 0,
+    "noResp": 0,
+    "firstErr": null,
+    "notes": 49,
+    "kb": 175.2
+  },
+  "acctCap": {
+    "sent": 159,
+    "ok": 0,
+    "err": 0,
+    "noResp": 159,
+    "firstErr": null,
     "firstErrIndex": null,
-    "notes": 18
+    "notes": 0
   },
   "log": [
-    "0.4s A resp A1 creates (confirmed) ok",
-    "15.5s active curves seen 0 hottest counts ",
-    "47.1s A closed 1005"
+    "0.3s C0 resp C0 creates ok",
+    "1s C1 resp C1 creates ok",
+    "1.6s C2 resp C2 creates ok",
+    "2.3s C3 resp C3 creates ok",
+    "2.9s C4 resp C4 creates ok",
+    "3.8s C5 resp C5 creates ok",
+    "4.4s C6 resp C6 creates ok",
+    "5.1s C7 resp C7 creates ok",
+    "11.4s creates ack on C0,C1,C2,C3,C4,C5,C6,C7 | no ack on none",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "11.5s C0 resp good-conn trade sub ok",
+    "15.5s C0 resp good-conn trade sub ok",
+    "18s C0 resp good-conn trade sub ok",
+    "26s C0 resp C0 program curves (good conn) ok",
+    "34s C0 resp good-conn trade sub ok",
+    "35s C0 resp good-conn trade sub ok",
+    "37.5s C0 resp good-conn trade sub ok",
+    "40.5s C0 resp good-conn trade sub ok",
+    "41s C0 resp good-conn trade sub ok",
+    "41s C0 resp good-conn trade sub ok",
+    "41s C0 resp good-conn trade sub ok",
+    "46s C0 resp good-conn trade sub ok",
+    "46s C0 resp good-conn trade sub ok",
+    "51s C0 resp good-conn trade sub ok",
+    "53s C0 resp good-conn trade sub ok",
+    "56s C0 resp good-conn trade sub ok",
+    "56s C0 resp good-conn trade sub ok",
+    "62.5s C0 resp good-conn trade sub ok",
+    "67s C0 resp good-conn trade sub ok",
+    "68.5s C0 resp good-conn trade sub ok",
+    "70s C0 resp good-conn trade sub ok",
+    "71.7s N resp new-conn trade sub ok",
+    "71.7s N resp new-conn trade sub ok",
+    "71.7s N resp new-conn trade sub ok",
+    "71.7s N resp new-conn trade sub ok",
+    "71.7s N resp new-conn trade sub ok"
   ]
 }
