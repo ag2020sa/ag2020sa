@@ -1,0 +1,31 @@
+name: pn-probe
+# فحص مصادر البث المجانية من داخل المتصفح: الاكتمال والتأخير واستهلاك البيانات لكل مزود (دقيقتان ونصف)
+on:
+  workflow_dispatch:
+  push:
+    branches: [meme-intelligence]
+    paths: ['tools/pn-probe.mjs', '.github/workflows/pn-probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.49.1
+      - name: publicnode probe
+        env:
+          TEST_SECONDS: '150'
+        run: node tools/pn-probe.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify/pn-probe.* || true
+          git commit -m "نتيجة فحص publicnode [skip ci]" || echo "no changes"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push failed"
