@@ -58,9 +58,9 @@ export class ChainCreates {
     try {
       const tx = await this.rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
       const evs = decodeLogs(tx?.meta?.logMessages);
-      const c = evs.find((e) => e.name === 'CreateEvent');
+      const c = evs.find((e) => e.type === 'CreateEvent');
       if (!c) return;
-      const t = evs.find((e) => e.name === 'TradeEvent' && e.mint === c.mint && e.isBuy);
+      const t = evs.find((e) => e.type === 'TradeEvent' && e.mint === c.mint && e.isBuy);
       this.onCreate({
         mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig: s.signature,
         t: (c.ts || s.blockTime) * 1000, mayhem: c.mayhem,

@@ -22,6 +22,8 @@ export class CurveConstants {
   constructor({ tracker, rpcUrls, fetchImpl = (...a) => globalThis.fetch(...a), everyMs = 4000 }) {
     Object.assign(this, { tracker, rpcUrls, fetch: fetchImpl, everyMs });
     this.status = 'idle'; this.done = 0; this.timer = null;
+    // بعض مزودي RPC العامة يرفضون الطلبات الكبيرة من المتصفح؛ نبدأ بدفعة 100 وننزل تلقائياً
+    this.modes = [100, 20, 1]; this.mode = 0; this.pauseUntil = 0;
   }
 
   async rpc(method, params) {
@@ -41,21 +43,34 @@ export class CurveConstants {
   start() { this.tick(); }
   stop() { clearTimeout(this.timer); }
 
+  apply(c, acc) {
+    c._ccTry = (c._ccTry || 0) + 1;
+    const a = acc && parseCurveAccount(acc.data[0]);
+    if (!a || a.complete || !(a.vSol - a.realSol > 0)) return;
+    this.tracker.setCurveConst(c.mint, { V0: a.vSol - a.realSol, K: a.vSol * a.vTok, Vt0: (a.vSol * a.vTok) / (a.vSol - a.realSol), offTok: a.vTok - a.realTok, supply: a.supply, from: 'account' });
+    this.done++;
+  }
+
   async tick() {
-    const due = [...this.tracker.coins.values()].filter((c) => c.phase === 'curve' && c.curve && !c.curveConst && (c._ccTry || 0) < 3).slice(0, 100);
-    if (due.length) {
-      try {
-        const res = await this.rpc('getMultipleAccounts', [due.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
-        res.value.forEach((acc, i) => {
-          const c = due[i];
-          c._ccTry = (c._ccTry || 0) + 1;
-          const a = acc && parseCurveAccount(acc.data[0]);
-          if (!a || a.complete) return;
-          this.tracker.setCurveConst(c.mint, { V0: a.vSol - a.realSol, K: a.vSol * a.vTok, Vt0: (a.vSol * a.vTok) / (a.vSol - a.realSol), offTok: a.vTok - a.realTok, supply: a.supply });
-          this.done++;
-        });
-        this.status = 'live';
-      } catch (e) { this.status = 'error: ' + e.message; }
+    if (Date.now() >= this.pauseUntil) {
+      const size = this.modes[this.mode];
+      const due = [...this.tracker.coins.values()].filter((c) => c.phase === 'curve' && c.curve && !(c.curveConst && c.curveConst.from === 'account') && (c._ccTry || 0) < 3)
+        .sort((a, b) => b.createdAt - a.createdAt).slice(0, size === 1 ? 8 : size);
+      if (due.length) {
+        try {
+          if (size === 1) {
+            for (const c of due) this.apply(c, await this.rpc('getAccountInfo', [c.curve, { encoding: 'base64', commitment: 'confirmed' }]).then((r) => r.value));
+          } else {
+            const res = await this.rpc('getMultipleAccounts', [due.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
+            res.value.forEach((acc, i) => this.apply(due[i], acc));
+          }
+          this.status = 'live';
+        } catch (e) {
+          this.status = `error (${size}): ${e.message}`;
+          if (this.mode < this.modes.length - 1) this.mode++;      // جرّب دفعة أصغر
+          else { this.mode = 0; this.pauseUntil = Date.now() + 60_000; } // كل الطرق رُفضت: هدنة دقيقة ثم من جديد
+        }
+      }
     }
     this.timer = setTimeout(() => this.tick(), this.everyMs);
   }

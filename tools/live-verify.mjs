@@ -159,8 +159,8 @@ async function main() {
     const c = chainNow.get(r.curve);
     if (!c || c.complete) continue;
     const ageDex = tEnd - (r.m.dexAt || 0);
-    liq.push({ mint: r.mint, name: r.name, page: r.m.realSol, chain: c.realSol, diff: r.m.realSol - c.realSol, dexAgeSec: Math.round(ageDex / 1000),
-      vSolMinus30: c.vSol - 30 });
+    liq.push({ mint: r.mint, name: r.name, source: r.source, ccFrom: r.m.ccFrom, page: r.m.realSol, chain: c.realSol, diff: r.m.realSol - c.realSol, relErr: c.realSol > 0 ? Math.abs(r.m.realSol - c.realSol) / c.realSol : null,
+      dexAgeSec: Math.round(ageDex / 1000), pageV0: r.m.V0, chainV0: c.vSol - c.realSol, pageVSol: r.m.vSol, chainVSol: c.vSol, priceSol: r.m.priceSol, chainPrice: c.vSol / c.vTok, init: r.init });
   }
   const liqErr = liq.filter((x) => x.chain > 0.5).map((x) => Math.abs(x.diff) / x.chain);
 
@@ -199,6 +199,24 @@ async function main() {
   const missing = chainSigs.filter((s) => !pageSigs.has(s.sig));
   const bySource = rows.reduce((a, r) => ((a[r.source] = (a[r.source] || 0) + 1), a), {});
 
+  // تشخيص: أي طرق RPC يقبلها المزود العام من داخل المتصفح؟
+  let rpcProbe = null;
+  try {
+    const keys = rows.filter((r) => r.curve).slice(0, 100).map((r) => r.curve);
+    rpcProbe = await page.evaluate(async (keys) => {
+      const urls = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
+      const tries = [['getMultipleAccounts', [keys.slice(0, 100), { encoding: 'base64' }]], ['getMultipleAccounts', [keys.slice(0, 20), { encoding: 'base64' }]],
+        ['getMultipleAccounts', [keys.slice(0, 5), { encoding: 'base64' }]], ['getAccountInfo', [keys[0], { encoding: 'base64' }]], ['getSignaturesForAddress', [keys[0], { limit: 1 }]]];
+      const out = [];
+      for (const u of urls) for (const [m, p] of tries) {
+        try { const r = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: m, params: p }) });
+          const t = await r.text(); out.push({ u: u.slice(8, 30), m, n: Array.isArray(p[0]) ? p[0].length : 1, status: r.status, body: t.slice(0, 120) }); }
+        catch (e) { out.push({ u: u.slice(8, 30), m, n: Array.isArray(p[0]) ? p[0].length : 1, err: String(e).slice(0, 80) }); }
+      }
+      return out;
+    }, keys);
+  } catch (e) { rpcProbe = String(e); }
+
   // تشخيص: لماذا لم تصل بعض الإطلاقات؟ نفك أول 8 منها من البلوكتشين
   const missingDecoded = [];
   for (const m of missing.slice(0, 8)) {
@@ -206,9 +224,9 @@ async function main() {
       const tx = await rpc('getTransaction', [m.sig, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
       const logs = tx?.meta?.logMessages || [];
       const evs = decodeLogs(logs);
-      const c = evs.find((e) => e.name === 'CreateEvent');
+      const c = evs.find((e) => e.type === 'CreateEvent');
       missingDecoded.push({ sig: m.sig.slice(0, 16), ix: logs.filter((l) => /Instruction: /.test(l)).map((l) => l.replace(/^Program log: Instruction: /, '')).slice(0, 6),
-        events: evs.map((e) => e.name), create: c ? { mint: c.mint, name: c.name, symbol: c.symbol, mayhem: c.mayhem, vSol: c.vSol, vTok: c.vTok, supply: c.supply, tokenProgram: c.tokenProgram } : null,
+        events: evs.map((e) => e.type), create: c ? { mint: c.mint, name: c.name, symbol: c.symbol, mayhem: c.mayhem, vSol: c.vSol, vTok: c.vTok, supply: c.supply, tokenProgram: c.tokenProgram } : null,
         programs: [...new Set(logs.filter((l) => / invoke \[1\]/.test(l)).map((l) => l.split(' ')[1]))] });
     } catch (e) { missingDecoded.push({ sig: m.sig.slice(0, 16), err: e.message }); }
   }
@@ -232,16 +250,18 @@ async function main() {
     coins: { total: rows.length, curve: rows.filter((r) => r.m.phase === 'curve').length, amm: rows.filter((r) => r.m.phase === 'amm').length, bySource,
       withDexData: rows.filter((r) => r.m.dexAt).length, withUniqueBuyers: rows.filter((r) => r.m.uniqueBuyers5 != null).length },
     completeness: { chainCreatesSinceOpen: chainSigs.length, receivedByPage: chainSigs.length - missing.length, missing: missing.slice(0, 20) },
+    realLiquidityWorst: liq.filter((x) => x.chain > 0.5).sort((a, b) => (b.relErr || 0) - (a.relErr || 0)).slice(0, 12),
+    realLiquidityByCc: ['account', 'create'].map((k) => { const e = liq.filter((x) => x.ccFrom === k && x.chain > 0.5).map((x) => x.relErr); return { ccFrom: k, n: e.length, median: median(e), within2: e.filter((v) => v <= 0.02).length }; }),
     realLiquidity: { pageUnknown: rows.filter((r) => r.m.phase === 'curve' && !r.mayhem && r.m.realSol == null).length, compared: liq.length, comparedOver0_5Sol: liqErr.length, medianRelErr: median(liqErr), within2pct: liqErr.filter((e) => e <= 0.02).length, within10pct: liqErr.filter((e) => e <= 0.10).length, sample: liq.slice(0, 15) },
     netBuy5: { compared: net.length, medianAbsErrSol: median(netAbs), within0_25Sol: netAbs.filter((e) => e <= 0.25).length, sample: net.slice(0, 15) },
     dexscreener: { compared: dex.length, mcMedianRelErr: median(mcErr), sample: dex.slice(0, 10) },
-    diagnostics: { ppPools: final.status.ppPools, ppOtherSample: final.status.ppOtherSample, missingDecoded, curveOdd, finalStatus: final.status },
+    diagnostics: { rpcProbe, errorKinds: errors.reduce((a, e) => { const k = e.replace(/https?:\/\/[^ ']+/g, 'URL').slice(0, 90); a[k] = (a[k] || 0) + 1; return a; }, {}), ppPools: final.status.ppPools, ppOtherSample: final.status.ppOtherSample, missingDecoded, curveOdd, finalStatus: final.status },
     timeline,
   };
   await writeFile(`${OUT}/report.json`, JSON.stringify(report, null, 2));
   const md = [
     `# تقرير التحقق الحي — ${report.ranAt}`,
-    `الرابط المختبَر: ${target} · مدة التشغيل: ${MINUTES} دقائق على بيانات حقيقية · أخطاء: ${errors.length}${errors.length ? ' — ' + errors.slice(0, 5).join(' | ') : ''}`,
+    `الرابط المختبَر: ${target} · مدة التشغيل: ${MINUTES} دقائق على بيانات حقيقية · أخطاء الصفحة: ${errors.length} (التفصيل في report.json)`,
     `## العملات`, `الإجمالي ${report.coins.total} (قبل التخرج ${report.coins.curve}، بعد التخرج ${report.coins.amm}) · حسب المصدر: ${JSON.stringify(bySource)} · ببيانات DexScreener: ${report.coins.withDexData} · بالمشترين الفريدين: ${report.coins.withUniqueBuyers}`,
     `## الاكتمال`, `إطلاقات على البلوكتشين منذ الفتح: ${chainSigs.length} · وصلت للصفحة: ${chainSigs.length - missing.length} (${chainSigs.length ? pct((chainSigs.length - missing.length) / chainSigs.length) : '—'})`,
     `## السيولة الحقيقية (الصفحة مقابل حساب المنحنى على البلوكتشين)`, `قورنت ${liq.length} عملة (منها ${liqErr.length} بسيولة أكبر من 0.5 SOL) · الخطأ النسبي الوسيط ${report.realLiquidity.medianRelErr != null ? pct(report.realLiquidity.medianRelErr) : '—'} · ضمن 2%: ${report.realLiquidity.within2pct} · ضمن 10%: ${report.realLiquidity.within10pct} · بلا ثوابت بعد: ${report.realLiquidity.pageUnknown}`,

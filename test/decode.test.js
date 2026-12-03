@@ -31,11 +31,12 @@ test('CreateEvent + TradeEvent حقيقيان (Kneepads) يطابقان أرقا
   assert.equal(ev.length, 2);
   const [c, t] = ev;
   const x = fx.kneepads.expect;
-  assert.equal(c.name, 'CreateEvent');
+  assert.equal(c.type, 'CreateEvent');
+  assert.equal(c.name, x.name); assert.equal(c.symbol, x.symbol); // اسم العملة لا يُستبدل بنوع الحدث
   assert.equal(c.mint, x.mint); assert.equal(c.curve, x.curve); assert.equal(c.user, x.user);
-  assert.equal(c.name === 'CreateEvent' && c.mayhem, false);
+  assert.equal(c.mayhem, false);
   assert.ok(near(c.vSol, 30)); assert.ok(near(c.vTok, 1073000000)); assert.ok(near(c.realTok, 793100000)); assert.ok(near(c.supply, 1e9));
-  assert.equal(t.name, 'TradeEvent');
+  assert.equal(t.type, 'TradeEvent');
   assert.equal(t.mint, x.mint); assert.equal(t.isBuy, true); assert.equal(t.user, x.user);
   assert.ok(near(t.sol, x.sol)); assert.ok(near(t.tok, x.tok)); assert.ok(near(t.vSol, x.vSol)); assert.ok(near(t.vTok, x.vTok)); assert.ok(near(t.realSol, x.realSol));
   assert.equal(t.ix, 'buy');
@@ -54,13 +55,13 @@ test('أحداث PumpSwap الحقيقية (بيع وشراء) تُفك بالح
   const ev = decodeLogs([...wrap(PUMP_AMM, [fx.ammSell.data]), ...wrap(PUMP_AMM, [fx.ammBuy.data])]);
   assert.equal(ev.length, 2);
   const [s, b] = ev;
-  assert.equal(s.name, 'SellEvent'); assert.equal(s.isBuy, false);
+  assert.equal(s.type, 'SellEvent'); assert.equal(s.isBuy, false);
   for (const [e, x] of [[s, fx.ammSell.expect], [b, fx.ammBuy.expect]]) {
     assert.equal(e.pool, x.pool); assert.equal(e.user, x.user);
     assert.equal(e.baseRaw, x.baseRaw); assert.equal(e.quoteRaw, x.quoteRaw);
     assert.equal(e.poolBaseRaw, x.poolBaseRaw); assert.equal(e.poolQuoteRaw, x.poolQuoteRaw);
   }
-  assert.equal(b.name, 'BuyEvent'); assert.equal(b.isBuy, true);
+  assert.equal(b.type, 'BuyEvent'); assert.equal(b.isBuy, true);
 });
 
 test('حدث بنفس المميز من برنامج آخر يُتجاهل (الربط بالبرنامج)', () => {
@@ -89,6 +90,6 @@ test('أحداث emit_cpi تُفك من بيانات التعليمة الداخ
   const withTag = new Uint8Array(raw.length + 8);
   withTag.set([228, 69, 165, 46, 81, 203, 154, 29]); withTag.set(raw, 8);
   const e = decodeCpiEvent(withTag, PUMP);
-  assert.equal(e.name, 'TradeEvent');
+  assert.equal(e.type, 'TradeEvent');
   assert.equal(decodeCpiEvent(raw, PUMP), null);
 });

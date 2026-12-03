@@ -44,7 +44,7 @@ export class Tracker {
     const i = coin.init;
     if (i && i.vSol > 0 && i.vTok > 0 && i.sol >= 0) {
       const V0 = i.vSol - (i.sol || 0);
-      if (V0 > 0) return { V0, K: i.vSol * i.vTok, Vt0: (i.vSol * i.vTok) / V0, offTok: null, fromCreate: true };
+      if (V0 > 0) return { V0, K: i.vSol * i.vTok, Vt0: (i.vSol * i.vTok) / V0, offTok: null, from: 'create' };
     }
     return null;
   }
@@ -100,7 +100,7 @@ export class Tracker {
         const realTok0 = cc.offTok != null ? cc.Vt0 - cc.offTok : CURVE.REAL_TOK0;
         out.vSol = vSol;
         out.realSol = Math.max(0, vSol - cc.V0);
-        out.V0 = cc.V0;
+        out.V0 = cc.V0; out.ccFrom = cc.from || null;
         out.progress = Math.min(1, Math.max(0, (cc.Vt0 - vTok) / realTok0));
       }
     }
@@ -124,7 +124,7 @@ export class Tracker {
     const m = {
       age, phase: coin.phase, priceSol: st.priceSol, priceUsd: d?.priceUsd ?? (st.priceSol && sol ? st.priceSol * sol : null),
       mc: d?.mcUsd ?? (st.priceSol && sol ? st.priceSol * CURVE.SUPPLY * sol : null),
-      realSol: st.realSol, vSol: st.vSol, V0: st.V0 ?? null, progress: st.progress,
+      realSol: st.realSol, vSol: st.vSol, V0: st.V0 ?? null, ccFrom: st.ccFrom ?? null, progress: st.progress,
       liq: st.realSol != null && sol ? st.realSol * sol : null,
       vol5: d?.vol5 ?? null, vol1h: d?.vol1h ?? null, vol24: d?.vol24 ?? null,
       buys5: d?.buys5 ?? null, sells5: d?.sells5 ?? null,

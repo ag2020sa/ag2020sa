@@ -81,7 +81,7 @@ const DECODERS = {
   CreatePoolEvent: decCreatePool,
 };
 
-/** يفك حدثاً واحداً من بايتات (تبدأ بالمميز). يرجع {name, ...} أو null. */
+/** يفك حدثاً واحداً من بايتات (تبدأ بالمميز). يرجع {type, ...} أو null. */
 export function decodeEventBytes(bytes, programId) {
   if (!bytes || bytes.length < 8) return null;
   const name = DISC_BY_KEY.get(discKey(bytes, 0));
@@ -90,7 +90,7 @@ export function decodeEventBytes(bytes, programId) {
   try {
     const r = new Reader(bytes, 8);
     const ev = DECODERS[name](r);
-    ev.name = name;
+    ev.type = name; // نوع الحدث (حقل name محجوز لاسم العملة في CreateEvent)
     return ev;
   } catch {
     return null;
