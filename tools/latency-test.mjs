@@ -96,7 +96,7 @@ const appear = { all: [] }, chainDelay = [], liveDelay = [], volDelay = [];
 let notSeen = 0, liveWithin30 = 0;
 for (const s of launched) {
   const c = bySig.get(s.signature);
-  if (!c) { notSeen++; continue; }
+  if (!c) { notSeen++; (globalThis.__missing ||= []).push(s.signature); continue; }
   const bt = s.blockTime * 1000;
   const d = (c.seenAt - bt) / 1000;
   appear.all.push(d); (appear[c.source] || (appear[c.source] = [])).push(d);
@@ -131,10 +131,10 @@ for (const r of sample) {
 }
 
 const L = lastStatus?.live || {};
-const kb = (L.creates?.kb || 0) + (L.curves?.kb || 0) + (L.trades?.kb || 0);
+const kb = (L.creates?.kb || 0) + (L.creates2?.kb || 0) + (L.curves?.kb || 0) + (L.trades?.kb || 0);
 const r = {
   ranAt: new Date(openedAt).toISOString(), seconds: SECONDS, target: TARGET, pageErrors,
-  launchedInWindow: launched.length, appeared: launched.length - notSeen, notSeen,
+  launchedInWindow: launched.length, appeared: launched.length - notSeen, notSeen, notSeenSigs: globalThis.__missing || [],
   appearDelaySec: Object.fromEntries(Object.entries(appear).map(([k, v]) => [k, stats(v)])),
   liquidityFirstSec: stats(chainDelay), liveVolumeFirstSec: stats(liveDelay), anyVolumeFirstSec: stats(volDelay),
   liveCoverageWithin30s: launched.length - notSeen ? Math.round((100 * liveWithin30) / (launched.length - notSeen)) : null,
@@ -156,7 +156,7 @@ const md = [
   `- العملات الجديدة التي اكتمل سجل صفقاتها خلال 30ث: ${r.liveCoverageWithin30s ?? '—'}%`,
   `- اكتمال الصفقات (عينة ${tx.coins} عملة، آخر 5 دقائق): **${tx.matched} من ${tx.chainTrades}** صفقة على البلوكتشين موجودة في الصفحة (${r.tradeCompleteness.pct ?? '—'}%) · ناقصة: ${tx.missing} · زائدة: ${tx.extra}`,
   `- استهلاك البيانات للبث: ${r.bandwidthKBps} KB/ث · زمن حساب الجدول كل ثانية: وسيط ${r.snapshotMs?.median.toFixed(1)}ms (أقصى ${r.snapshotMs?.max.toFixed(1)}ms) · ذاكرة ${r.heapMB ?? '—'}MB`,
-  `- حالة البث: الإطلاقات ${L.creates?.status} · المنحنيات ${L.curves?.status} · الصفقات ${L.trades?.live}/${L.trades?.shards} اتصال، ${L.trades?.subs} اشتراك (إعادة إرسال ${L.trades?.stale}, نقل ${L.trades?.moved}, إعادة اتصال ${L.trades?.reconnects}) · جلب ما فات: ${JSON.stringify(r.fill)} · صفقات فاتت واستُردت: ${r.checks?.missed ?? 0}`,
+  `- حالة البث: الإطلاقات ${L.creates?.status}/${L.creates2?.status} (إعادة اتصال ${L.creates?.reconnects}/${L.creates2?.reconnects}) · المنحنيات ${L.curves?.status} (إعادة اتصال ${L.curves?.reconnects}) · الصفقات ${L.trades?.live}/${L.trades?.shards} اتصال، ${L.trades?.subs} اشتراك (إعادة إرسال ${L.trades?.stale}, نقل ${L.trades?.moved}, إعادة اتصال ${L.trades?.reconnects}) · جلب ما فات: ${JSON.stringify(r.fill)} · صفقات فاتت واستُردت: ${r.checks?.missed ?? 0}`,
   pageErrors.length ? `- أخطاء الصفحة: ${pageErrors.slice(0, 3).join(' | ')}` : '- أخطاء الصفحة: لا يوجد',
   `ملاحظة: وقت البلوك في سولانا بدقة ثانية واحدة.`,
 ].join('\n');

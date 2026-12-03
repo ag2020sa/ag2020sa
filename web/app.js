@@ -114,7 +114,7 @@ import { createEngine } from './engine.js';
     const tr = L.trades || {};
     const trDot = !tr.shards ? 'wait' : tr.live === tr.shards ? 'live' : tr.live ? 'wait' : 'err';
     $('#status').innerHTML = [
-      `<span class="pill" title="بث سولانا المباشر: كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${ch(L.creates)}"></i>الإطلاقات</span>`,
+      `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
       s.liveTrades ? `<span class="pill" title="بث سولانا المباشر: كل صفقة لكل عملة (الفوليوم والصفقات والمشترون)"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></span>` : '',
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',

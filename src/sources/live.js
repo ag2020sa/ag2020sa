@@ -154,7 +154,8 @@ export class LiveFeed {
     Object.assign(this, { urls, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log, WS, ackMs, trades, perShard, maxShards });
     this.seenSigs = new Set();
     this.creates = 0; this.curveNotes = 0; this.tradeNotes = 0; this.moved = 0;
-    this.ch = { creates: this.mk('creates', 60_000), curves: this.mk('curves', 20_000, 20_000) };
+    // قناتا إطلاقات متطابقتان على اتصالين مستقلين: إذا أغلق المزود أحدهما لا تفوت أي عملة أثناء إعادة الاتصال
+    this.ch = { creates: this.mk('creates', 60_000), creates2: this.mk('creates2', 60_000), curves: this.mk('curves', 20_000, 20_000) };
     this.shards = [];
     this.shardOf = new Map(); // curve -> shard
     this.started = false;
@@ -197,14 +198,15 @@ export class LiveFeed {
     this.started = true;
     const creates = (res) => this.handleCreate(res);
     // confirmed فقط: اكتمل 100% مقابل 97% لـ processed في القياس، والفرق ~0.1ث، ونصف استهلاك البيانات
-    this.ch.creates.add('logs:creates:confirmed', 'logsSubscribe', [{ mentions: [PUMP_MINT_AUTHORITY] }, { commitment: 'confirmed' }], creates, 'logsUnsubscribe');
+    for (const k of ['creates', 'creates2']) this.ch[k].add('logs:creates:confirmed', 'logsSubscribe', [{ mentions: [PUMP_MINT_AUTHORITY] }, { commitment: 'confirmed' }], creates, 'logsUnsubscribe');
     this.ch.curves.add('program:curves', 'programSubscribe',
       [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }],
       (res) => this.handleCurve(res), 'programUnsubscribe');
-    for (const c of Object.values(this.ch)) c.start();
+    this.ch.creates.start(); this.ch.curves.start();
+    this.t2 = setTimeout(() => this.ch.creates2.start(), 1500); // بفارق زمني حتى لا يُغلقا معاً
   }
 
-  stop() { for (const c of [...Object.values(this.ch), ...this.shards]) c.stop(); }
+  stop() { clearTimeout(this.t2); for (const c of [...Object.values(this.ch), ...this.shards]) c.stop(); }
 
   /** بث صفقات عملة: اشتراك سجلات على حساب منحناها. الاشتراكات موزعة على عدة اتصالات (حد لكل اتصال). */
   watchTrades(curve, mint, avoid = null) {

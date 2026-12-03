@@ -31,6 +31,7 @@ test('بث الإطلاقات: حدث الإنشاء وصفقة المطور م�
   const feed = new LiveFeed({ WS: FakeWS, onCreate: (c) => got.push(c), trades: false });
   feed.start();
   await tick();
+  assert.equal(FakeWS.all.filter((w) => w.sent.some((m) => m.method === 'logsSubscribe')).length, 1); // الثانية تبدأ بعد 1.5ث
   const ws = FakeWS.all[0];
   const subs = ws.sent.filter((m) => m.method === 'logsSubscribe');
   assert.equal(subs.length, 1);
