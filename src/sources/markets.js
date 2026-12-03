@@ -38,7 +38,7 @@ export function parseDexPairs(arr, mints) {
 }
 
 export class Markets {
-  constructor({ tracker, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), dexEveryMs = 2000, gtEveryMs = 2600 }) {
+  constructor({ tracker, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), dexEveryMs = 2000, gtEveryMs = 4000 }) {
     Object.assign(this, { tracker, log, fetch: fetchImpl, dexEveryMs, gtEveryMs });
     this.status = { dex: 'idle', gt: 'idle', sol: 'idle' };
     this.lastOk = { dex: null, gt: null, sol: null };
@@ -95,6 +95,7 @@ export class Markets {
 
   async gtTick() {
     const now = Date.now();
+    if (now < (this.gtPauseUntil || 0)) return; // تهدئة بعد رفض/حد طلبات
     const due = this.tracker.queue('gt', (c) => c.pair && c.dex && (c.dex.vol5 > 0 || !c.gt) && now - Math.max(c.gt?.at || 0, c._gtTry || 0) >= 20_000).slice(0, 30);
     if (!due.length) return;
     try {
@@ -109,6 +110,6 @@ export class Markets {
         this.tracker.applyGt(c.mint, { buyers5: num(m5.buyers), sellers5: num(m5.sellers), traders5: num(m5.unique_traders) });
       }
       this.status.gt = 'live'; this.lastOk.gt = now;
-    } catch (e) { this.status.gt = 'error: ' + e.message; }
+    } catch (e) { this.status.gt = 'error: ' + e.message; this.gtPauseUntil = Date.now() + 30_000; }
   }
 }

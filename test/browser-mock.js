@@ -66,6 +66,7 @@
     }
     if (u.includes('publicnode')) {
       const body = JSON.parse(opt.body);
+      if (body.method === 'getMultipleAccounts') return json({ jsonrpc: '2.0', id: 1, result: { value: body.params[0].map(() => null) } });
       if (body.method === 'getSignaturesForAddress') return json({ jsonrpc: '2.0', id: 1, result: [{ signature: 'MISSEDsig', err: null, blockTime: Math.floor(Date.now() / 1000) }] });
       if (body.method === 'getTransaction') return json({ jsonrpc: '2.0', id: 1, result: { meta: { logMessages: [
         'Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]', 'Program log: Instruction: CreateV2',

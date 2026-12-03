@@ -6,21 +6,27 @@ import { PUMP_MINT_AUTHORITY } from '../solana/programs.js';
 import { decodeLogs } from '../solana/decode.js';
 
 export class ChainCreates {
-  constructor({ rpcUrl, onCreate, isKnownSig, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), intervalMs = 15_000, startAt = Date.now() }) {
-    Object.assign(this, { rpcUrl, onCreate, isKnownSig, log, fetch: fetchImpl, intervalMs, startAt });
+  constructor({ rpcUrls, onCreate, isKnownSig, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), intervalMs = 6_000, graceMs = 3_000, startAt = Date.now() }) {
+    Object.assign(this, { rpcUrls, onCreate, isKnownSig, log, fetch: fetchImpl, intervalMs, graceMs, startAt });
     this.seen = new Set(); this.status = 'idle'; this.lastOkAt = null; this.recovered = 0; this.total = 0; this.timer = null;
   }
 
   async rpc(method, params) {
-    const r = await this.fetch(this.rpcUrl, { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-    if (r.status === 429) throw new Error('rate-limited');
-    const j = await r.json();
-    if (j.error) throw new Error(j.error.message || 'rpc error');
-    return j.result;
+    let last;
+    for (const url of this.rpcUrls) {
+      try {
+        const r = await this.fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        if (j.error) throw new Error(j.error.message || 'rpc error');
+        return j.result;
+      } catch (e) { last = e; }
+    }
+    throw last;
   }
 
-  start() { if (!this.rpcUrl) { this.status = 'disabled'; return; } this.tick(); }
+  start() { if (!this.rpcUrls?.length) { this.status = 'disabled'; return; } this.tick(); }
   stop() { clearTimeout(this.timer); }
 
   async tick() {
@@ -35,7 +41,7 @@ export class ChainCreates {
         fresh.push(s);
       }
       // ننتظر قليلاً قبل الاسترداد لنعطي البث فرصة الوصول أولاً
-      await new Promise((r) => setTimeout(r, 8000));
+      await new Promise((r) => setTimeout(r, this.graceMs));
       for (const s of fresh) {
         if (this.isKnownSig(s.signature)) continue;
         await this.recover(s);
@@ -61,7 +67,7 @@ export class ChainCreates {
         initSol: t ? t.sol : 0, initTok: t ? t.tok : 0, vSol: t ? t.vSol : c.vSol, vTok: t ? t.vTok : c.vTok,
       });
       this.recovered++;
-      await new Promise((r) => setTimeout(r, 300));
+      await new Promise((r) => setTimeout(r, 150));
     } catch (e) {
       this.log('تعذر استرداد إطلاق ' + s.signature.slice(0, 8) + ': ' + e.message);
     }

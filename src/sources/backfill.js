@@ -4,7 +4,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Backfill {
-  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 10, gapMs = 2400 }) {
+  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 10, gapMs = 3500 }) {
     Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs });
     this.status = 'idle'; this.added = 0;
   }
@@ -14,9 +14,14 @@ export class Backfill {
     const now = Date.now();
     try {
       for (let page = 1; page <= this.maxPages; page++) {
-        const r = await this.fetch(`https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=${page}`, { headers: { accept: 'application/json' } });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const j = await r.json();
+        let j = null;
+        for (let attempt = 0; attempt < 3 && !j; attempt++) {
+          try {
+            const r = await this.fetch(`https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=${page}`, { headers: { accept: 'application/json' } });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            j = await r.json();
+          } catch (e) { if (attempt === 2) throw e; await sleep(15_000); } // غالباً حد الطلبات: ننتظر ونعيد
+        }
         let older = false;
         for (const p of j?.data || []) {
           const a = p?.attributes || {}, rel = p?.relationships || {};

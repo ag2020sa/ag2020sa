@@ -109,7 +109,7 @@ import { createEngine } from './engine.js';
     $('#status').innerHTML = [
       `<span class="pill"><i class="dot ${pp}"></i>بث الإطلاقات</span>`,
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
-      `<span class="pill" title="إطلاقات رصدها فحص البلوكتشين منذ فتح الصفحة / المستردة منها"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
+      `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
       `<span class="pill"><i class="dot ${d(s.gt, s.gtAt)}"></i>GeckoTerminal</span>`,
       `<span class="pill">SOL ${isNum(s.solUsd) ? `<span class="num">$${s.solUsd.toFixed(2)}</span>` : '—'}</span>`,
@@ -168,9 +168,9 @@ import { createEngine } from './engine.js';
 
       <h3>3. الاحتياطيات: الحقيقية مقابل الافتراضية</h3>
       <table class="kv">
-        ${m.phase === 'curve' && isNum(m.vSol) ? row('احتياطي SOL الافتراضي (للتسعير)', sol(m.vSol), 'يشمل 30 SOL افتراضية ليست أموالاً حقيقية') : ''}
-        ${row('احتياطي SOL الحقيقي', real != null ? sol(real) : NA, m.phase === 'curve' ? 'vSol − 30 (وثائق pump.fun)' : 'رصيد SOL في مجمع PumpSwap')}
-        ${m.phase === 'curve' && isNum(m.progress) ? row('تقدم منحنى الربط', `${pct(m.progress)}<div class="bar"><i style="width:${(m.progress * 100).toFixed(1)}%"></i></div>`, 'نسبة المباع من 793.1 مليون توكن') : ''}
+        ${m.phase === 'curve' && isNum(m.vSol) ? row('احتياطي SOL الافتراضي (للتسعير)', sol(m.vSol), isNum(m.V0) ? `يشمل ${m.V0.toFixed(2)} SOL افتراضية ليست أموالاً حقيقية` : '') : ''}
+        ${row('احتياطي SOL الحقيقي', real != null ? sol(real) : NA, m.phase === 'curve' ? 'الافتراضي − الجزء الافتراضي الثابت لهذه العملة (من حساب المنحنى على البلوكتشين)' : 'رصيد SOL في مجمع PumpSwap')}
+        ${m.phase === 'curve' && isNum(m.progress) ? row('تقدم منحنى الربط', `${pct(m.progress)}<div class="bar"><i style="width:${(m.progress * 100).toFixed(1)}%"></i></div>`, 'نسبة المباع من التوكنات الحقيقية في المنحنى') : ''}
         ${row('شراء المطور عند الإطلاق', r.init && r.init.sol ? sol(r.init.sol) : NA)}
       </table>
 

@@ -1,7 +1,7 @@
 // سجل العملات الجديدة وتطبيق مؤشرات المستند على كل عملة.
 // كل عملة تُطلق تدخل هنا (من بث PumpPortal أو من فحص البلوكتشين)، وتُحدَّث مقاييسها من DexScreener وGeckoTerminal.
 
-import { WIN_MS, CURVE, curveFromPrice, docRelations } from './doc.js';
+import { WIN_MS, CURVE, docRelations } from './doc.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
@@ -30,6 +30,23 @@ export class Tracker {
     this.coins.set(c.mint, coin);
     this.stats[source] = (this.stats[source] || 0) + 1;
     return coin;
+  }
+
+  /** ثوابت المنحنى الخاصة بالعملة (من حسابها على البلوكتشين). */
+  setCurveConst(mint, cc) {
+    const coin = this.coins.get(mint);
+    if (coin && cc.V0 > 0 && cc.K > 0) coin.curveConst = cc;
+  }
+
+  /** ثوابت المنحنى: من حساب البلوكتشين إن توفر، وإلا من بيانات الإطلاق (الاحتياطي بعد شراء المطور ومقداره). */
+  curveConst(coin) {
+    if (coin.curveConst) return coin.curveConst;
+    const i = coin.init;
+    if (i && i.vSol > 0 && i.vTok > 0 && i.sol >= 0) {
+      const V0 = i.vSol - (i.sol || 0);
+      if (V0 > 0) return { V0, K: i.vSol * i.vTok, Vt0: (i.vSol * i.vTok) / V0, offTok: null, fromCreate: true };
+    }
+    return null;
   }
 
   migrate(mint, t, pool) {
@@ -76,8 +93,16 @@ export class Tracker {
       out.progress = 1;
     } else if (!coin.mayhem && priceSol) {
       // وضع Mayhem يكسر معادلة المنحنى (وكيل يبيع توكنات إضافية)، فلا نشتق منه السيولة.
-      const c = curveFromPrice(priceSol);
-      Object.assign(out, { vSol: c.vSol, realSol: c.realSol, progress: c.progress });
+      // لكل عملة ثوابتها الخاصة (V0، K): السيولة الحقيقية = √(السعر × K) − V0
+      const cc = this.curveConst(coin);
+      if (cc) {
+        const vSol = Math.sqrt(priceSol * cc.K), vTok = cc.K / vSol;
+        const realTok0 = cc.offTok != null ? cc.Vt0 - cc.offTok : CURVE.REAL_TOK0;
+        out.vSol = vSol;
+        out.realSol = Math.max(0, vSol - cc.V0);
+        out.V0 = cc.V0;
+        out.progress = Math.min(1, Math.max(0, (cc.Vt0 - vTok) / realTok0));
+      }
     }
     return out;
   }
@@ -99,7 +124,7 @@ export class Tracker {
     const m = {
       age, phase: coin.phase, priceSol: st.priceSol, priceUsd: d?.priceUsd ?? (st.priceSol && sol ? st.priceSol * sol : null),
       mc: d?.mcUsd ?? (st.priceSol && sol ? st.priceSol * CURVE.SUPPLY * sol : null),
-      realSol: st.realSol, vSol: st.vSol, progress: st.progress,
+      realSol: st.realSol, vSol: st.vSol, V0: st.V0 ?? null, progress: st.progress,
       liq: st.realSol != null && sol ? st.realSol * sol : null,
       vol5: d?.vol5 ?? null, vol1h: d?.vol1h ?? null, vol24: d?.vol24 ?? null,
       buys5: d?.buys5 ?? null, sells5: d?.sells5 ?? null,

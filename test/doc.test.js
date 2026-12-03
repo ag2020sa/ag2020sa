@@ -4,6 +4,8 @@ import { docCalculator, docRelations, curveFromPrice, CURVE } from '../src/core/
 import { Tracker } from '../src/core/tracker.js';
 import { parseDexPairs } from '../src/sources/markets.js';
 import { normalizeCreate } from '../src/sources/pumpportal.js';
+import { parseCurveAccount } from '../src/sources/curves.js';
+import { readFileSync } from 'node:fs';
 
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
 
@@ -48,7 +50,7 @@ test('التتبع: صافي الشراء من تغيّر الاحتياطي ا�
   let now = 1_000_000;
   const tr = new Tracker({ now: () => now });
   tr.solUsd = 100;
-  tr.addCreate({ mint: 'M1', name: 'Test', symbol: 'TST', vSol: 31, vTok: CURVE.K / 31, t: now }, 'pp');
+  tr.addCreate({ mint: 'M1', name: 'Test', symbol: 'TST', vSol: 31, vTok: CURVE.K / 31, initSol: 1, initTok: CURVE.V_TOK0 - CURVE.K / 31, t: now }, 'pp');
   const priceAt = (vSol) => vSol * vSol / CURVE.K;
   // بعد دقيقة: احتياطي حقيقي 5 SOL، فوليوم 5د = 2000$
   now += 60_000;
@@ -95,4 +97,27 @@ test('توحيد رسالة إنشاء PumpPortal (SOL أو lamports)', () => {
   const b = normalizeCreate({ mint: 'Y', txType: 'create', vSolInBondingCurve: 39900000000, vTokensInBondingCurve: 806647759700000, isMayhemMode: true });
   assert.ok(near(a.vSol, 39.9)); assert.ok(near(b.vSol, 39.9)); assert.ok(near(b.vTok, 806647759.7));
   assert.equal(b.mayhem, true); assert.equal(b.pool, 'pump');
+});
+
+test('منحنيات باحتياطي افتراضي مختلف (اكتشفها التحقق الحي): الثوابت من حساب البلوكتشين الحقيقي', () => {
+  const fx = JSON.parse(readFileSync(new URL('./fixtures/curve-accounts.json', import.meta.url)));
+  for (const f of fx) {
+    const a = parseCurveAccount(f.b64);
+    assert.ok(near(a.vSol, f.vSol)); assert.ok(near(a.realSol, f.realSol)); assert.ok(near(a.vTok, f.vTok));
+    assert.ok(Math.abs(a.vSol - 30) > 1, 'ليست 30 SOL');
+    // السيولة المشتقة من السعر بثوابت هذه العملة تساوي الاحتياطي الحقيقي على البلوكتشين
+    const tr = new Tracker(); tr.solUsd = 70;
+    tr.addCreate({ mint: f.mint, curve: 'c' }, 'backfill');
+    tr.setCurveConst(f.mint, { V0: a.vSol - a.realSol, K: a.vSol * a.vTok, Vt0: (a.vSol * a.vTok) / (a.vSol - a.realSol), offTok: a.vTok - a.realTok });
+    tr.applyDex(f.mint, { dexId: 'pumpfun', pair: 'c', priceSol: a.vSol / a.vTok, vol5: 0, buys5: 0, sells5: 0 });
+    const m = tr.metrics(tr.coins.get(f.mint));
+    assert.ok(Math.abs(m.realSol - a.realSol) < 1e-6, `${f.name}: ${m.realSol} vs ${a.realSol}`);
+    // افتراض 30 SOL الثابت كان سيعطي رقماً خاطئاً
+    assert.ok(Math.abs(curveFromPrice(a.vSol / a.vTok).realSol - a.realSol) > 0.5 || a.vSol < 30);
+  }
+  // بدون ثوابت (لا بيانات إطلاق ولا حساب) لا نخمّن السيولة
+  const tr = new Tracker(); tr.solUsd = 70;
+  tr.addCreate({ mint: 'X', curve: 'c' }, 'backfill');
+  tr.applyDex('X', { dexId: 'pumpfun', pair: 'c', priceSol: 3e-8, vol5: 10, buys5: 1, sells5: 0 });
+  assert.equal(tr.metrics(tr.coins.get('X')).liq, null);
 });
