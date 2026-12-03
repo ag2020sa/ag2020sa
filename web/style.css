@@ -1,0 +1,84 @@
+:root{
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f4,#0f1513);
+  --panel: light-dark(#ffffff,#161e1b);
+  --line: light-dark(#e3e6df,#25302c);
+  --ink: light-dark(#14201c,#e7eee9);
+  --mute: light-dark(#5d6b65,#93a39c);
+  --acc: light-dark(#0b7a5c,#3fcf9f);
+  --up: light-dark(#0b7a5c,#3fcf9f);
+  --down: light-dark(#c0392b,#ff7a6b);
+  --warn: light-dark(#a8551b,#e8a25f);
+  --chip: light-dark(#eef1ec,#1e2824);
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.num,td.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px max(3vw,14px);border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--acc);color:var(--panel);font-weight:700;letter-spacing:.5px}
+h1{margin:0;font-size:24px;line-height:1.1}
+.sub{margin:2px 0 0;color:var(--mute);font-size:13px}
+.status{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.dot.live{background:var(--up)}.dot.err{background:var(--down)}.dot.wait{background:var(--warn)}
+.controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(3vw,14px)}
+.tabs{display:flex;gap:6px}
+.tab,.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;min-height:40px}
+.tab.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.tab b{font-weight:700;margin-inline-start:4px}
+.btn.on{background:var(--warn);color:#fff;border-color:var(--warn)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sel{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+select,input[type=search]{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;min-height:40px}
+input[type=search]{width:260px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{padding:0 max(3vw,14px) 20px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-height:calc(100vh - 230px)}
+table.coins{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.coins th{position:sticky;top:0;z-index:2;background:var(--panel);text-align:start;font-weight:500;color:var(--mute);padding:10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+.coins th.on{color:var(--ink)}
+.coins th small{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.coins td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.coins td.n{text-align:right}
+.coins tr{cursor:pointer}
+.coins tbody tr:hover{background:var(--chip)}
+.coins tr.fresh td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:light-dark(#dff5ec,#173a2e)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){.coins tr.fresh td{animation:none}}
+.coin{display:flex;gap:10px;align-items:center;min-width:190px}
+.av{width:32px;height:32px;border-radius:8px;flex:none;object-fit:cover;background:var(--chip);display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--mute)}
+.nm{font-weight:500;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sy{color:var(--mute);font-size:12px;direction:ltr;unicode-bidi:isolate}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);color:var(--warn);margin-inline-start:4px}
+.up{color:var(--up)}.down{color:var(--down)}.mute{color:var(--mute)}
+.new{color:var(--acc);font-weight:500}
+.empty{color:var(--mute);text-align:center;padding:30px}
+.foot{padding:14px max(3vw,14px) 24px;color:var(--mute);font-size:12px}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(560px,100%);background:var(--panel);border-inline-end:1px solid var(--line);box-shadow:0 0 40px rgba(0,0,0,.18);transform:translateX(-102%);transition:transform .22s ease;z-index:10;overflow:auto}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.drawer.open{transform:none}
+.drawer-in{padding:18px 20px 30px}
+.close{position:sticky;top:0;float:left;font-size:26px;line-height:1;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.dh{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.dh .av{width:52px;height:52px;font-size:16px}
+.dh h2{margin:0;font-size:22px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.links a{font-size:13px;color:var(--acc);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:8px}
+.addr{font-size:12px;color:var(--mute);direction:ltr;unicode-bidi:isolate;word-break:break-all}
+h3{font-size:15px;margin:18px 0 6px}
+.kv{width:100%;border-collapse:collapse;font-size:13.5px}
+.kv td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.kv td:last-child{text-align:left}
+.kv .f{color:var(--mute);font-size:12px;direction:ltr;unicode-bidi:isolate}
+.note{color:var(--mute);font-size:12.5px;margin:6px 0}
+.bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc)}
+@media (max-width:600px){input[type=search]{width:100%}.tools{width:100%}.top{padding:12px}.tablewrap{max-height:none}}
+.age{white-space:nowrap;font-variant-numeric:tabular-nums}
+/* عمود العملة ثابت أثناء التمرير الأفقي (مهم على الجوال) */
+.coins td:first-child,.coins th:first-child{position:sticky;right:0;background:var(--panel);z-index:1;box-shadow:-1px 0 0 var(--line)}
+.coins th:first-child{z-index:3}
+.coins tbody tr:hover td:first-child{background:var(--chip)}
+@media (max-width:600px){.coin{min-width:150px}.nm{max-width:110px}}

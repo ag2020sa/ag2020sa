@@ -1,0 +1,69 @@
+// فحص الاكتمال من البلوكتشين نفسه (مجاني عبر RPC عام).
+// عنوان "سلطة السك" في pump.fun يظهر في معاملات الإنشاء فقط، فقائمة توقيعاته = قائمة كل الإطلاقات.
+// أي إطلاق لم يصل من بث PumpPortal (انقطاع اتصال مثلاً) يُجلب ويُفك من سجلاته ويُضاف.
+
+import { PUMP_MINT_AUTHORITY } from '../solana/programs.js';
+import { decodeLogs } from '../solana/decode.js';
+
+export class ChainCreates {
+  constructor({ rpcUrl, onCreate, isKnownSig, log = () => {}, fetchImpl = globalThis.fetch, intervalMs = 15_000, startAt = Date.now() }) {
+    Object.assign(this, { rpcUrl, onCreate, isKnownSig, log, fetch: fetchImpl, intervalMs, startAt });
+    this.seen = new Set(); this.status = 'idle'; this.lastOkAt = null; this.recovered = 0; this.total = 0; this.timer = null;
+  }
+
+  async rpc(method, params) {
+    const r = await this.fetch(this.rpcUrl, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+    if (r.status === 429) throw new Error('rate-limited');
+    const j = await r.json();
+    if (j.error) throw new Error(j.error.message || 'rpc error');
+    return j.result;
+  }
+
+  start() { if (!this.rpcUrl) { this.status = 'disabled'; return; } this.tick(); }
+  stop() { clearTimeout(this.timer); }
+
+  async tick() {
+    try {
+      const sigs = await this.rpc('getSignaturesForAddress', [PUMP_MINT_AUTHORITY, { limit: 200, commitment: 'confirmed' }]);
+      const fresh = [];
+      for (const s of sigs) {
+        if (this.seen.has(s.signature)) continue;
+        this.seen.add(s.signature);
+        if (s.err || !s.blockTime || s.blockTime * 1000 < this.startAt - 1000) continue;
+        this.total++;
+        fresh.push(s);
+      }
+      // ننتظر قليلاً قبل الاسترداد لنعطي البث فرصة الوصول أولاً
+      await new Promise((r) => setTimeout(r, 8000));
+      for (const s of fresh) {
+        if (this.isKnownSig(s.signature)) continue;
+        await this.recover(s);
+      }
+      if (this.seen.size > 20000) this.seen = new Set([...this.seen].slice(-5000));
+      this.status = 'live'; this.lastOkAt = Date.now();
+    } catch (e) {
+      this.status = 'error: ' + e.message;
+    }
+    this.timer = setTimeout(() => this.tick(), this.intervalMs);
+  }
+
+  async recover(s) {
+    try {
+      const tx = await this.rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
+      const evs = decodeLogs(tx?.meta?.logMessages);
+      const c = evs.find((e) => e.name === 'CreateEvent');
+      if (!c) return;
+      const t = evs.find((e) => e.name === 'TradeEvent' && e.mint === c.mint && e.isBuy);
+      this.onCreate({
+        mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig: s.signature,
+        t: (c.ts || s.blockTime) * 1000, mayhem: c.mayhem,
+        initSol: t ? t.sol : 0, initTok: t ? t.tok : 0, vSol: t ? t.vSol : c.vSol, vTok: t ? t.vTok : c.vTok,
+      });
+      this.recovered++;
+      await new Promise((r) => setTimeout(r, 300));
+    } catch (e) {
+      this.log('تعذر استرداد إطلاق ' + s.signature.slice(0, 8) + ': ' + e.message);
+    }
+  }
+}

@@ -1,0 +1,41 @@
+// عند فتح الصفحة: جلب العملات التي انطلقت قبل الفتح مباشرة (أحدث مجمعات pump.fun في GeckoTerminal)،
+// حتى لا تبدأ القائمة فارغة. العملات التي تنطلق بعد الفتح تأتي من البث لحظياً.
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+export class Backfill {
+  constructor({ tracker, fetchImpl = globalThis.fetch, windowMs = 20 * 60_000, maxPages = 10, gapMs = 2400 }) {
+    Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs });
+    this.status = 'idle'; this.added = 0;
+  }
+
+  async run() {
+    this.status = 'running';
+    const now = Date.now();
+    try {
+      for (let page = 1; page <= this.maxPages; page++) {
+        const r = await this.fetch(`https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=${page}`, { headers: { accept: 'application/json' } });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        let older = false;
+        for (const p of j?.data || []) {
+          const a = p?.attributes || {}, rel = p?.relationships || {};
+          if (rel.dex?.data?.id !== 'pump-fun') continue;
+          const created = Date.parse(a.pool_created_at);
+          if (!Number.isFinite(created)) continue;
+          if (now - created > this.windowMs) { older = true; continue; }
+          const mint = String(rel.base_token?.data?.id || '').replace(/^solana_/, '');
+          if (mint.length < 32 || this.tracker.coins.has(mint)) continue;
+          const name = String(a.name || '').split(' / ')[0];
+          this.tracker.addCreate({ mint, name, symbol: '', curve: a.address, t: created }, 'backfill');
+          this.added++;
+        }
+        if (older || !(j?.data || []).length) break;
+        await sleep(this.gapMs);
+      }
+      this.status = 'done';
+    } catch (e) {
+      this.status = 'error: ' + e.message;
+    }
+  }
+}
