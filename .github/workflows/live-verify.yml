@@ -8,7 +8,7 @@ on:
         default: '9'
   push:
     branches: [meme-intelligence]
-    paths-ignore: ['verify/**', '**.md', 'tools/stream-test.mjs', '.github/workflows/**']
+    paths-ignore: ['verify/**', '**.md', 'tools/stream-test.mjs', 'tools/latency-test.mjs', '.github/workflows/**']
 permissions:
   contents: write
 concurrency:
