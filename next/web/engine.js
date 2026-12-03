@@ -103,7 +103,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     onMigrate: (m) => tracker.migrate(m.mint, Date.now(), m.pool),
   });
   const chain = new ChainCreates({
-    rpcUrls,
+    rpcUrls, intervalMs: 4000, graceMs: 1500, // احتياط إذا انقطع البث: يلتقط أي إطلاق فات خلال ثوانٍ
     isKnownSig: (s) => knownSigs.has(s),
     onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'chain')); },
   });
