@@ -37,9 +37,10 @@ export class CurveWatcher {
     throw last;
   }
 
-  /** فترة التحديث حسب نشاط العملة: النشطة كل ~15ث، الهادئة كل دقيقة، الخامدة كل 3 دقائق. */
+  /** فترة التحديث حسب نشاط العملة: الساخنة كل ~5ث، النشطة كل ~15ث، الهادئة كل دقيقة، الخامدة كل 3 دقائق. */
   interval(c, now) {
     const age = now - c.createdAt;
+    if (c.dex && (c.dex.buys5 || 0) + (c.dex.sells5 || 0) >= 15) return 5_000;
     if (age < 10 * 60_000 || (c.dex && c.dex.vol5 > 0)) return 15_000;
     if (age < 60 * 60_000) return 60_000;
     return 180_000;

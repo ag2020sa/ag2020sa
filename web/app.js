@@ -5,6 +5,9 @@ import { createEngine } from './engine.js';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
   const NA = '<span class="mute">—</span>';
+  const PENDING = '<span class="mute" title="DexScreener يفهرس العملة عادة خلال دقيقة من إطلاقها">يُفهرس…</span>';
+  const waitingDex = (r) => !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
+  const dexCell = (fmt) => (r) => (waitingDex(r) ? PENDING : fmt(r));
 
   const usd = (v) => {
     if (!isNum(v)) return NA;
@@ -32,13 +35,13 @@ import { createEngine } from './engine.js';
     { id: 'mc', ar: 'القيمة السوقية', en: 'Market Cap', key: (r) => r.m.mc, cell: (r) => usd(r.m.mc) },
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
-    { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: (r) => usd(r.m.vol5) },
+    { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: dexCell((r) => usd(r.m.vol5)) },
     { id: 'acc', ar: 'التسارع', en: 'V5 / V prev5', key: (r) => r.m.acc === 'new' ? Infinity : r.m.acc, cell: (r) => acc(r.m.acc) },
     { id: 'net', ar: 'صافي الشراء 5د', en: 'Net Buy', key: (r) => r.m.netBuy, cell: (r) => r.m.netBuy == null ? NA : `<span class="${r.m.netBuy > 0 ? 'up' : r.m.netBuy < 0 ? 'down' : ''}">${usd(r.m.netBuy)}</span>` },
     { id: 'nbr', ar: 'نسبة صافي الشراء', en: 'Net Buy Ratio', key: (r) => r.m.netBuyRatio, cell: (r) => pct(r.m.netBuyRatio, true) },
     { id: 'volLiq', ar: 'الفوليوم / السيولة', en: 'V5 / Liq', key: (r) => r.m.volLiq, cell: (r) => pct(r.m.volLiq) },
     { id: 'volMc', ar: 'الفوليوم / القيمة', en: 'V5 / MC', key: (r) => r.m.volMc, cell: (r) => pct(r.m.volMc) },
-    { id: 'txs', ar: 'الصفقات 5د', en: 'TXs', key: (r) => r.m.txs5, cell: (r) => int(r.m.txs5) },
+    { id: 'txs', ar: 'الصفقات 5د', en: 'TXs', key: (r) => r.m.txs5, cell: dexCell((r) => int(r.m.txs5)) },
     { id: 'ub', ar: 'مشترون فريدون 5د', en: 'Unique Buyers', key: (r) => r.m.uniqueBuyers5, cell: (r) => int(r.m.uniqueBuyers5) },
     { id: 'vol', ar: 'الفوليوم الكلي', en: 'Volume 24h', key: (r) => r.m.vol24, cell: (r) => usd(r.m.vol24) },
   ];
@@ -46,12 +49,13 @@ import { createEngine } from './engine.js';
   const S = { rows: [], status: null, phase: 'curve', sort: 'new', col: 'mc', dir: -1, q: '', paused: false, order: null, open: null, seen: new Set(), first: true };
 
   function coinCell(r) {
-    const mono = esc((r.symbol || r.name || '?').slice(0, 2).toUpperCase());
+    const mono = esc((r.symbol || r.name || r.mint).slice(0, 2).toUpperCase());
     const img = r.image ? `<img class="av" src="${esc(r.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${mono}'}))">` : `<span class="av">${mono}</span>`;
     const tags = (r.mayhem ? '<span class="tag" title="وضع Mayhem: وكيل آلي يتداول أول 24 ساعة">Mayhem</span>' : '') +
       (r.source === 'chain' ? '<span class="tag" title="لم تصل من البث فاستُردت من البلوكتشين">مُستردة</span>' : '') +
       (r.source === 'backfill' ? '<span class="tag" title="انطلقت قبل فتح الصفحة؛ مؤشرات الخمس دقائق تكتمل بعد 5 دقائق من الفتح">قبل الفتح</span>' : '');
-    return `<div class="coin">${img}<div><div class="nm">${esc(r.name)}${tags}</div><div class="sy">$${esc(r.symbol)}</div></div></div>`;
+    const short = r.mint.slice(0, 4) + '…' + r.mint.slice(-4);
+    return `<div class="coin">${img}<div><div class="nm">${esc(r.name || short)}${tags}</div><div class="sy">${r.symbol ? '$' + esc(r.symbol) : esc(short)}</div></div></div>`;
   }
 
   function renderHead() {
