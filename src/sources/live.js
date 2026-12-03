@@ -196,7 +196,7 @@ export class LiveFeed {
   start() {
     this.started = true;
     const creates = (res) => this.handleCreate(res);
-    this.ch.creates.add('logs:creates:processed', 'logsSubscribe', [{ mentions: [PUMP_MINT_AUTHORITY] }, { commitment: 'processed' }], creates, 'logsUnsubscribe');
+    // confirmed فقط: اكتمل 100% مقابل 97% لـ processed في القياس، والفرق ~0.1ث، ونصف استهلاك البيانات
     this.ch.creates.add('logs:creates:confirmed', 'logsSubscribe', [{ mentions: [PUMP_MINT_AUTHORITY] }, { commitment: 'confirmed' }], creates, 'logsUnsubscribe');
     this.ch.curves.add('program:curves', 'programSubscribe',
       [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }],

@@ -33,13 +33,13 @@ test('بث الإطلاقات: حدث الإنشاء وصفقة المطور م�
   await tick();
   const ws = FakeWS.all[0];
   const subs = ws.sent.filter((m) => m.method === 'logsSubscribe');
-  assert.equal(subs.length, 2);
+  assert.equal(subs.length, 1);
   assert.deepEqual(subs[0].params[0], { mentions: [PUMP_MINT_AUTHORITY] });
   ws.reply({ jsonrpc: '2.0', id: subs[0].id, result: 11 });
-  ws.reply({ jsonrpc: '2.0', id: subs[1].id, result: 12 });
+  // اشتراك واحد (confirmed)
   const note = { jsonrpc: '2.0', method: 'logsNotification', params: { subscription: 11, result: { context: { slot: 400 }, value: { signature: fx.kneepads.createSig, err: null, logs: logsOf(fx.kneepads.create, fx.kneepads.trade) } } } };
   ws.reply(note);
-  ws.reply({ ...note, params: { ...note.params, subscription: 12 } }); // نفس الإطلاق من اشتراك confirmed: لا يتكرر
+  ws.reply(note); // نفس الإطلاق مرتين: لا يتكرر
   assert.equal(got.length, 1);
   const c = got[0], e = fx.kneepads.expect;
   assert.equal(c.mint, e.mint); assert.equal(c.curve, e.curve); assert.equal(c.name, e.name);
