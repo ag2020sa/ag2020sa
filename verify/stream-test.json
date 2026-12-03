@@ -1,0 +1,288 @@
+{
+  "ranAt": "2026-12-03T18:28:29.274Z",
+  "seconds": 120,
+  "pumpportal": {
+    "opened": true,
+    "openedAtSec": 0.3,
+    "firstCreateSec": 1.8,
+    "creates": 20,
+    "createsPerMinute": 10,
+    "migrations": 0,
+    "acks": [
+      "{\"message\":\"Successfully subscribed to token creation events.\"}",
+      "{\"message\":\"Subscribed to 'migration' events.\"}"
+    ],
+    "tradeWithoutKey": {
+      "mint": "3ADunTZeMHvQ3t87ZvVFeyFC5maE8SDFLDC6DpPfGvW5",
+      "sentAtSec": 1.8,
+      "replies": [
+        "{\"message\":\"'subscribeTokenTrade' and 'subscribeAccountTrade' methods are only available when connecting with an API key funded with at least 0.02 SOL.\"}"
+      ]
+    },
+    "closes": [
+      {
+        "atSec": 120.1,
+        "code": 1005,
+        "reason": ""
+      }
+    ],
+    "errors": 0,
+    "pools": {
+      "pump": 20
+    }
+  },
+  "solanaWs": [
+    {
+      "url": "wss://solana-rpc.publicnode.com",
+      "opened": true,
+      "subscribed": "ok",
+      "notifications": 0,
+      "withEvents": 0,
+      "failedTx": 0,
+      "closes": [],
+      "error": null
+    },
+    {
+      "url": "wss://api.mainnet-beta.solana.com",
+      "opened": true,
+      "subscribed": "ok",
+      "notifications": 60706,
+      "withEvents": 8049,
+      "failedTx": 47096,
+      "closes": [
+        {
+          "atSec": 120.1,
+          "code": 1005
+        }
+      ],
+      "error": null
+    }
+  ],
+  "chainSameWindow": {
+    "count": 46,
+    "ppMatched": 15,
+    "ppReceivedInWindow": 15
+  },
+  "firstCoins": [
+    {
+      "atSec": 1.8,
+      "name": "tst",
+      "symbol": "TST",
+      "mint": "3ADunTZeMHvQ3t87ZvVFeyFC5maE8SDFLDC6DpPfGvW5",
+      "sig": "XmjQSXoVXecZtnYPxJy3kd8xv7jYJWepkPGw5qi7cutkFiFQEgzpXwD6enQ1Yj5Rt9QppzfQSPYjmZFkzwYH7Ud",
+      "devBuySol": 0.493827158,
+      "mcSol": 28.887029970238522,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 2.1,
+      "name": "HORIZON LINE",
+      "symbol": "HZIONL",
+      "mint": "A6nxaD5yvVnYAMxrkyfT2zayTPAd2G8Udj39nu4bpump",
+      "sig": "3SnCYSpfhJpqxqZ9WR3pz5YWDSQuEjwipz8gK48EuNzvMMYzLUDmjJF4NKwDq2cdCMwWQfG8EU3TBK6phw7yCWeZ",
+      "devBuySol": 0.059259258,
+      "mcSol": 28.069557848389476,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 16.4,
+      "name": "Bunker",
+      "symbol": "BUNK",
+      "mint": "7NGkjKzjBWwzGMJfb7pZMswTmt1WG8AK11P6Vfqppump",
+      "sig": "3eNGuojmmNfmAmtA16rNXvW8GfPgN8jP5FwXbCz7igZpMG1sDKh9Yrx2Tn2Z7LqKSMxFdvyZFDFTgkcEUiQARC5Z",
+      "devBuySol": 0.395061727,
+      "mcSol": 28.700210543278637,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 27,
+      "name": "💎",
+      "symbol": "💎",
+      "mint": "J2LxmaLvP3H2mvUBm3n3Da144TtqQJdhMYrYenpL7X5R",
+      "sig": "2wJEJD46n36Cz9hGHvAf8kcSJD2eVZeUDgtfvU3cvwKfYwaguGwtNUXc25JY31JshLdsFhY1HDtJKM1xoU1xtTKa",
+      "devBuySol": 0.069135801,
+      "mcSol": 28.088006456010525,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 27.4,
+      "name": "QuantumAmusementToken",
+      "symbol": "QAT",
+      "mint": "urivV3aCyggKU1JPYLuAQA8BrTLDLeAxen8Yhtupump",
+      "sig": "2BxdsQhLoBjS3RpHL7BTMNpc14arFkQJYfNuwv4LSNn4zzJFZf3EdvfTdacRECVQbkHqzfV1bVhZGPp4MMNKWX9z",
+      "devBuySol": 0.029629628,
+      "mcSol": 28.014248387538213,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 46.6,
+      "name": "Drake Kirk",
+      "symbol": "DrakeKirk",
+      "mint": "3GakgYnbU3uYY5LawbcwdbyAmDNasSra4koEFH5qpump",
+      "sig": "wYZw7WhJxykvgeu6R5kFsfxwEuueSA5U43smepJRbMpJ5T74zkCVwpojdnaNZqBZF26J1kfbtqGSt3Gn3AWbJgC",
+      "devBuySol": 3.950617282,
+      "mcSol": 35.807530718509945,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 52.2,
+      "name": "Tepe",
+      "symbol": "Tepe",
+      "mint": "7VMPVbCxvvQ9E15uZ2G4CHnvYQEDG747NCm5g8zvpump",
+      "sig": "3AcZvEWUwb7Mh6YHq18omRVxhpJhWtnhc72K91V12RvNRh9v7XjvxdaviLE8ViSoZoz2Qb3wdWVEvswMiRqqSgYc",
+      "devBuySol": 0.098765431,
+      "mcSol": 28.14338864462131,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 56.3,
+      "name": "Jelly Panic Terminal",
+      "symbol": "JLYPNC",
+      "mint": "8wLDQoomhgREknDBUpR8i4JQdo6tYfV34sE2p4pJPtA5",
+      "sig": "5ksr1KsyEQmut44FHNZn3vtPwDBVLg1fcmCXn2kaU6K1b7hGx1JMgEM1Qy8jM4KEtHMwLDuZ5z6LeS4QmZtoBHeG",
+      "devBuySol": 0.01,
+      "mcSol": 27.977635911773792,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 56.6,
+      "name": "PQC Shelter",
+      "symbol": "SHELTER",
+      "mint": "5TqikTWogTahU6Egp1WyFhZXG7NhWVdTFxN2Lv4cB8iR",
+      "sig": "4Q8MhfHeNPxe3Bq84SrvQ3F6aNEYN5QTrh5iiwX6nkEZf2GWKKUkSQ7bPMUcTH8PcTHdUr4aypUpmopyRapzdZMt",
+      "devBuySol": 2.074074073,
+      "mcSol": 31.958565630328998,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 57.5,
+      "name": "Bitcoin Crash",
+      "symbol": "BTC Crash",
+      "mint": "6w2kLvU1R5rFjKjhYL8LVrcgR1NvGCnt5HEXx6uXpump",
+      "sig": "2jv9z8NqxzwoPcc43x7wex6xM7Cx7GQd2unJtrPVdKcsqVrdBwaM8tHgh53YnfgDTf5TQTETFnURWiRVeERn6ESw",
+      "devBuySol": 0.019753085,
+      "mcSol": 27.99582402250284,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 58.5,
+      "name": "CAMO Coin",
+      "symbol": "CAMO",
+      "mint": "87y8NFEesa8zkNZSqamFEoPaZvUYE7y6T91B4Jafpump",
+      "sig": "5auH17pY6eQXRMzYyS3EEgPjGxnmH7V9Xo7kEQkVCY6JVDTStHRBNXnL4MCQ2D6FNbAExHHn5755wL1EXdu8eT8B",
+      "devBuySol": 0.98765432,
+      "mcSol": 29.830218088096093,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 67.8,
+      "name": "dog wif cap",
+      "symbol": "cap",
+      "mint": "EGAHjyPdb4SFSoG1Ujc7vaWUkHGEy39oCU6JcQT6pump",
+      "sig": "35DA3AWgq4EQFJWThmo3cPGmwspHrF9Adp63Vtt15oX11KXWqj2bxUsAdbUX4Ji881fZ5TWYT3GtBXjzbHYvggfh",
+      "devBuySol": 0.059259258,
+      "mcSol": 28.069557848389476,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 68.6,
+      "name": "Live Until I Get a Job Offer",
+      "symbol": "HireMe",
+      "mint": "7DGCdfemU636E6spRxqXncRV9d2rmsMfntCABEWDpump",
+      "sig": "2MzqSmti2bxPjcZpFsv5sjkTV5qA96dJ8qUmaZLxw7g58dys61WWFenVCsdEtg4tzxNyzXPzGWZbi9jt8tR4LSAG",
+      "devBuySol": 0.98765432,
+      "mcSol": 29.830218088096093,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 75.1,
+      "name": "Cloudflare",
+      "symbol": "Cloudflare",
+      "mint": "GZzfGcVeZmhMtpusxXjAn6mPtKFry7mZruYhmfYZpump",
+      "sig": "4DYHbB4fpWrifJhgczmwGLnchnUuTqZDbatyrfmacbXrLqumgtYh2cMvDvkAEJZmA55cnjbLNXSkmXgpThFtErAc",
+      "devBuySol": 0.177777776,
+      "mcSol": 28.291341146245355,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 79.5,
+      "name": "SDWOGGY",
+      "symbol": "SDWOGGY",
+      "mint": "9MxC727YgakfCPpEix2v8tLxMN1yPGER8CZ9JhQ2pump",
+      "sig": "2Zu7JGuGYujfBTkNhJkfhejQegFuKZY3RVU9hVyVu8SiJ9BmK3RjHGjMZf3wNguudbF1ZV1DG2ZBjwuRdSuAepUx",
+      "devBuySol": 0.888888887,
+      "mcSol": 29.640368334061225,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 79.7,
+      "name": "666 LUCIFER 666",
+      "symbol": "LUCIFER",
+      "mint": "7kVt3YoAp1qxbKQGaGnPB9F7Wy7YMMSbMPb7jXuWpump",
+      "sig": "61FweP8qZF2jXpggfywQpm61KF1VwHC1cmNYXCbT3zGr6yyhFVtmU4mmKh5jaPWv5VH143oXUp2fCTUrGoGQTC3j",
+      "devBuySol": 0.059259258,
+      "mcSol": 28.069557848389476,
+      "pool": "pump",
+      "mayhem": true
+    },
+    {
+      "atSec": 80.1,
+      "name": "Migratecoin",
+      "symbol": "MIGRATE",
+      "mint": "2sNRxZLBZyJ7BUkbTZZF1gM7EsWDgjCBZGV9nnmwHX42",
+      "sig": "5tQLbPMVK8mDmzPwJ5fGfAfbgmW3uJYGkGKJnRGmeuotRN9f4Y6mG6tYjrCkTLwogvJzWmw4TfRbzSwjDYznDMAZ",
+      "devBuySol": 0,
+      "mcSol": 27.958993476234856,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 103.6,
+      "name": "Min-Jun Park",
+      "symbol": "MINJ",
+      "mint": "B8mC2AgKED7uRYzYWkMmuS3dNP4LUepZkvixj3K6jJmr",
+      "sig": "32EpqwCd714afuBCfK7TeET4xuNsjf87xDzNcxKCgVSRDos9LchgrTKivL6ZkVbxhVA5JNxPHfdPjDA23TeMzdUK",
+      "devBuySol": 0,
+      "mcSol": 27.958993476234856,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 110.4,
+      "name": "ape in pain",
+      "symbol": "pain",
+      "mint": "Fupt4SREnPeaLoFD13s1dTnYi6NMp8RypPJ1JpTkpump",
+      "sig": "35f8sKHKdQFcf3GEASikJvNih7FFSoUxauogCUQqFx9NHoZihkjTiLhTBtsaMUaxv5XojxPaSGiNXnYk6C1sXb6G",
+      "devBuySol": 4.444444442,
+      "mcSol": 36.85678014656802,
+      "pool": "pump",
+      "mayhem": false
+    },
+    {
+      "atSec": 112.1,
+      "name": "QubitTools",
+      "symbol": "QUBIT",
+      "mint": "797ZiAx8ga9RBF5hYecKvQ1RSWWv8u5mQURgF75Xpump",
+      "sig": "5nYQ93WzVV7zA3S3rCzFY5fwMV74rwqbBEimCPE9No17uLcmpZ8yBTgSLmUfBQkf4CYEMoGqj35YTj8YeHJzBfVR",
+      "devBuySol": 0.027654319,
+      "mcSol": 28.010563028933166,
+      "pool": "pump",
+      "mayhem": false
+    }
+  ]
+}
