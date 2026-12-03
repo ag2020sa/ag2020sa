@@ -39,6 +39,8 @@ export class CurveWatcher {
 
   /** فترة التحديث حسب نشاط العملة: الساخنة كل ~5ث، النشطة كل ~15ث، الهادئة كل دقيقة، الخامدة كل 3 دقائق. */
   interval(c, now) {
+    // بث المنحنيات اللحظي حي منذ قبل آخر قراءة: أي تغيير كان سيصل فوراً، فلا حاجة للقراءة الدورية إلا كتحقق نادر
+    if (this.tracker.curvesLiveSince != null && c.chain && c.chain.at >= this.tracker.curvesLiveSince) return 5 * 60_000;
     const age = now - c.createdAt;
     if (c.dex && (c.dex.buys5 || 0) + (c.dex.sells5 || 0) >= 15) return 5_000;
     if (age < 10 * 60_000 || (c.dex && c.dex.vol5 > 0)) return 15_000;
@@ -60,9 +62,10 @@ export class CurveWatcher {
         for (const c of due) c._chainTry = now;
         try {
           const res = await this.rpc('getMultipleAccounts', [due.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
+          const slot = res.context?.slot ?? null;
           res.value.forEach((acc, i) => {
             const a = acc && parseCurveAccount(acc.data[0]);
-            if (a) { this.tracker.applyChain(due[i].mint, a); this.reads++; }
+            if (a) { this.tracker.applyChain(due[i].mint, a, slot, 'acct'); this.reads++; }
           });
           this.status = 'live';
         } catch (e) {

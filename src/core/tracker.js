@@ -1,56 +1,138 @@
 // سجل العملات الجديدة وتطبيق مؤشرات المستند على كل عملة.
-// كل عملة تُطلق تدخل هنا (من بث PumpPortal أو من فحص البلوكتشين)، وتُحدَّث مقاييسها من DexScreener وGeckoTerminal.
+// المصدر الأساسي لحظي من البلوكتشين نفسه (بث سولانا): الإطلاق، احتياطي المنحنى بعد كل تغيير، وكل صفقة بحدثها.
+// DexScreener وGeckoTerminal احتياط فقط للعملات التي لا تغطيها صفقات البث (مثل ما انطلق قبل فتح الصفحة، أو بعد التخرج).
 
 import { WIN_MS, CURVE, docRelations } from './doc.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
 const CHAIN_FRESH_MS = 90 * 1000;
+const CHAIN_SNAP_EVERY_MS = 2000;     // لقطة احتياطي واحدة كل ثانيتين لكل عملة تكفي لنافذة الخمس دقائق
+const TRADE_KEEP_MS = 2 * WIN_MS + 30_000; // النافذة الحالية + السابقة (للتسارع)
 
 export class Tracker {
   constructor({ retainMs = 2 * 60 * 60 * 1000, now = () => Date.now() } = {}) {
     this.coins = new Map();
+    this.byCurve = new Map(); // عنوان المنحنى → العملة
     this.retainMs = retainMs;
     this.now = now;
     this.solUsd = null;
-    this.stats = { pp: 0, chain: 0, backfill: 0, migrations: 0, startedAt: now() };
+    this.curvesLiveSince = null; // منذ متى يصل احتياطي كل المنحنيات لحظياً بدون انقطاع
+    this.lat = [];               // فرق وقت الوصول عن وقت البلوك لآخر الصفقات (لمحاذاة الصفقات المجلوبة لاحقاً)
+    this.stats = { pp: 0, chain: 0, live: 0, backfill: 0, migrations: 0, trades: 0, startedAt: now() };
   }
 
-  /** إضافة عملة جديدة من حدث إنشاء (مصدرين محتملين؛ الأول يفوز والثاني يؤكد). */
+  /** إضافة عملة جديدة من حدث إنشاء (عدة مصادر محتملة؛ الأول يفوز والبقية تؤكد وتكمل الناقص). */
   addCreate(c, source) {
-    const ex = this.coins.get(c.mint);
-    if (ex) { ex.confirmedBy.add(source); return ex; }
-    const coin = {
-      mint: c.mint, name: c.name || '', symbol: c.symbol || '', uri: c.uri || '', dev: c.dev || null,
-      curve: c.curve || null, sig: c.sig || null, createdAt: c.t || this.now(), mayhem: !!c.mayhem,
-      init: { sol: c.initSol || 0, tok: c.initTok || 0, vSol: c.vSol || null, vTok: c.vTok || null },
-      source, confirmedBy: new Set([source]),
-      phase: 'curve', graduatedAt: null, pair: c.curve || null, dexId: null,
-      dex: null, gt: null, image: null, snaps: [],
-    };
-    this.coins.set(c.mint, coin);
-    this.stats[source] = (this.stats[source] || 0) + 1;
+    let coin = this.coins.get(c.mint);
+    if (coin) {
+      coin.confirmedBy.add(source);
+      if (!coin.curve && c.curve) { coin.curve = c.curve; this.byCurve.set(c.curve, coin.mint); }
+      if (!coin.name && c.name) coin.name = c.name;
+      if (!coin.symbol && c.symbol) coin.symbol = c.symbol;
+    } else {
+      coin = {
+        mint: c.mint, name: c.name || '', symbol: c.symbol || '', uri: c.uri || '', dev: c.dev || null,
+        curve: c.curve || null, sig: c.sig || null, createdAt: c.t || this.now(), mayhem: !!c.mayhem,
+        init: { sol: c.initSol || 0, tok: c.initTok || 0, vSol: c.vSol || null, vTok: c.vTok || null },
+        source, confirmedBy: new Set([source]),
+        phase: 'curve', graduatedAt: null, pair: c.curve || null, dexId: null,
+        dex: null, gt: null, image: null, snaps: [],
+        trades: [], tradeKeys: new Set(), seenSigs: new Set(), tot: { sol: 0, n: 0 }, tradeCov: null, covHold: false, lastSig: null, lastSlot: -1, devSeen: false,
+        fresh: source !== 'backfill', // رُصدت لحظة إطلاقها (وليست من قبل فتح الصفحة)
+      };
+      this.coins.set(c.mint, coin);
+      if (coin.curve) this.byCurve.set(coin.curve, coin.mint);
+      this.stats[source] = (this.stats[source] || 0) + 1;
+    }
+    // صفقة المطور داخل معاملة الإنشاء نفسها: أول صفقة، ومنها احتياطي المنحنى بعد الإطلاق مباشرة
+    if (c.devTrade && !coin.devSeen) {
+      coin.devSeen = true;
+      this.addTrade(coin.mint, c.devTrade, c.sig, c.slot ?? null, coin.createdAt, { supply: c.supply });
+    } else if (!c.devTrade && c.realTok > 0 && c.vTok > 0 && !coin.chain) {
+      // إطلاق بدون شراء من المطور: الاحتياطي الابتدائي من حدث الإنشاء نفسه
+      this.applyChain(coin.mint, { vTok: c.vTok, vSol: c.vSol, realTok: c.realTok, realSol: c.realSol || 0, supply: c.supply ?? null, complete: false }, c.slot ?? null, 'trade');
+    }
     return coin;
   }
 
-  /** حالة منحنى الربط مقروءة من حسابه على البلوكتشين مباشرة (المصدر الأدق للسيولة الحقيقية). */
-  applyChain(mint, a) {
+  coinByCurve(curve) { const m = this.byCurve.get(curve); return m ? this.coins.get(m) : null; }
+
+  /** حالة منحنى الربط (من حسابه على البلوكتشين، أو من الاحتياطي المرفق بحدث صفقة). */
+  applyChain(mint, a, slot = null, kind = 'acct') {
     const coin = this.coins.get(mint);
     if (!coin) return;
+    const ch = coin.chain;
+    // لا نسمح لقراءة أقدم (رقم بلوك أصغر) أن تكتب فوق حالة أحدث. وفي نفس البلوك، حالة الحساب هي نهاية البلوك
+    // بينما احتياطي الصفقة قد يكون وسطه (إذا تعددت الصفقات)، فلا تكتب الصفقة فوق قراءة الحساب لنفس البلوك.
+    if (slot != null && ch?.slot != null && (slot < ch.slot || (slot === ch.slot && kind === 'trade' && ch.kind === 'acct'))) return;
     const t = this.now();
-    coin.chain = { ...a, at: t };
+    coin.chain = { ...a, supply: a.supply ?? ch?.supply ?? null, slot: slot ?? ch?.slot ?? null, kind, at: t };
     if (a.complete) { this.migrate(mint, t, null); return; } // اكتمل المنحنى: العملة تتخرّج إلى PumpSwap
     if (a.vSol - a.realSol > 0) {
       const V0 = a.vSol - a.realSol, K = a.vSol * a.vTok;
       coin.curveConst = { V0, K, Vt0: K / V0, offTok: a.vTok - a.realTok, from: 'account' };
     }
-    this.pushSnap(coin, { t, realSol: a.realSol, src: 'chain' });
+    const last = coin.snaps[coin.snaps.length - 1];
+    if (last && last.src === 'chain' && t - last.t0 < CHAIN_SNAP_EVERY_MS) { last.t = t; last.realSol = a.realSol; }
+    else this.pushSnap(coin, { t, t0: t, realSol: a.realSol, src: 'chain' });
   }
 
   pushSnap(coin, snap) {
     coin.snaps.push(snap);
     const cut = snap.t - SNAP_KEEP_MS;
     while (coin.snaps.length && coin.snaps[0].t < cut) coin.snaps.shift();
+  }
+
+  /** صفقة من حدث TradeEvent (من البث لحظياً أو من جلب ما فات). المفتاح = التوقيع + ترتيب الحدث داخل المعاملة. */
+  addTrade(mint, ev, sig, slot, t, { supply } = {}) {
+    const coin = this.coins.get(mint);
+    if (!coin) return false;
+    const key = sig + ':' + (ev.order ?? 0);
+    if (coin.tradeKeys.has(key)) return false;
+    coin.tradeKeys.add(key);
+    const tr = { t, sol: ev.sol, isBuy: ev.isBuy, user: ev.user, key };
+    const arr = coin.trades;
+    if (!arr.length || arr[arr.length - 1].t <= t) arr.push(tr);
+    else { let i = arr.length - 1; while (i > 0 && arr[i - 1].t > t) i--; arr.splice(i, 0, tr); }
+    coin.tot.sol += ev.sol; coin.tot.n++;
+    this.stats.trades++;
+    this.markSig(coin, sig);
+    if (sig === coin.sig) coin.devSeen = true;
+    if (slot != null && slot >= coin.lastSlot) { coin.lastSlot = slot; coin.lastSig = sig; }
+    else if (slot == null && !coin.lastSig) coin.lastSig = sig;
+    // الاحتياطي بعد الصفقة مرفق بالحدث نفسه → السيولة والقيمة السوقية تتحدث مع كل صفقة
+    if (coin.phase === 'curve' && ev.vTok > 0) {
+      this.applyChain(mint, { vTok: ev.vTok, vSol: ev.vSol, realTok: ev.realTok, realSol: ev.realSol, supply: supply ?? null, complete: false }, slot, 'trade');
+    }
+    const cut = this.now() - TRADE_KEEP_MS;
+    while (arr.length && arr[0].t < cut) coin.tradeKeys.delete(arr.shift().key);
+    return true;
+  }
+
+  markSig(coin, sig) {
+    coin.seenSigs.add(sig);
+    if (coin.seenSigs.size > 6000) coin.seenSigs = new Set([...coin.seenSigs].slice(-3000));
+  }
+
+  /** تسجيل فرق وصول صفقة حية عن وقت بلوكها (لتحويل أوقات الصفقات المجلوبة لاحقاً لنفس ساعة الصفحة). */
+  noteLatency(arrivalMs, blockTsSec) {
+    if (!(blockTsSec > 0)) return;
+    this.lat.push(arrivalMs - blockTsSec * 1000);
+    if (this.lat.length > 101) this.lat.shift();
+  }
+
+  /** وقت صفقة مجلوبة (وقت البلوك بالثواني) على ساعة الصفحة. */
+  localTime(blockTsSec) {
+    const s = [...this.lat].sort((a, b) => a - b);
+    const off = s.length ? s[s.length >> 1] : 0;
+    return blockTsSec * 1000 + off;
+  }
+
+  /** بداية التغطية الكاملة لصفقات العملة: كل صفقة بعد هذا الوقت مسجلة. */
+  setTradeCoverage(mint, since) {
+    const coin = this.coins.get(mint);
+    if (coin) coin.tradeCov = since;
   }
 
   /** ثوابت المنحنى: من حساب البلوكتشين إن قُرئ، وإلا من بيانات الإطلاق (الاحتياطي بعد شراء المطور ومقداره). */
@@ -67,7 +149,7 @@ export class Tracker {
   migrate(mint, t, pool) {
     const coin = this.coins.get(mint);
     if (!coin) return null;
-    if (coin.phase !== 'amm') this.stats.migrations++;
+    if (coin.phase !== 'amm') { this.stats.migrations++; this.onMigrate?.(coin); }
     coin.phase = 'amm';
     coin.graduatedAt = coin.graduatedAt || t || this.now();
     if (pool) coin.ammPool = pool;
@@ -95,7 +177,14 @@ export class Tracker {
     if (coin) coin.gt = { ...g, at: this.now() };
   }
 
-  /** السعر والسيولة الحقيقية الحالية. المصدر: قراءة المنحنى على البلوكتشين، وإلا الاشتقاق من السعر بثوابت العملة. */
+  /** هل حالة المنحنى المقروءة ما زالت هي الحالية؟ (قراءة حديثة، أو البث اللحظي مستمر منذ قبلها فأي تغيير كان سيصل) */
+  chainCurrent(coin, now = this.now()) {
+    const ch = coin.chain;
+    if (!ch || !(ch.vTok > 0)) return false;
+    return now - ch.at <= CHAIN_FRESH_MS || (this.curvesLiveSince != null && ch.at >= this.curvesLiveSince);
+  }
+
+  /** السعر والسيولة الحقيقية الحالية. المصدر: حالة المنحنى من البلوكتشين، وإلا الاشتقاق من السعر بثوابت العملة. */
   state(coin) {
     const now = this.now();
     const d = coin.dex, ch = coin.chain;
@@ -106,7 +195,7 @@ export class Tracker {
       out.progress = 1; out.src = out.realSol != null ? 'pool' : null;
       return out;
     }
-    if (ch && now - ch.at <= CHAIN_FRESH_MS && ch.vTok > 0) {
+    if (this.chainCurrent(coin, now)) {
       out.priceSol = ch.vSol / ch.vTok; out.vSol = ch.vSol; out.realSol = ch.realSol; out.supply = ch.supply || null;
       const V0 = ch.vSol - ch.realSol, offTok = ch.vTok - ch.realTok, Vt0 = (ch.vSol * ch.vTok) / V0;
       out.V0 = V0 > 0 ? V0 : null;
@@ -134,6 +223,25 @@ export class Tracker {
     return best;
   }
 
+  /** احتياطي SOL الحقيقي عند وقت معيّن من سجل حالات المنحنى، إذا كان البث مستمراً منذ تلك الحالة. */
+  realSolAt(coin, t) {
+    if (this.curvesLiveSince == null) return null;
+    let s = null;
+    for (const x of coin.snaps) { if (x.src !== 'chain') continue; if (x.t <= t) s = x; else break; }
+    return s && s.t0 >= this.curvesLiveSince ? s.realSol : null;
+  }
+
+  /** مجاميع صفقات نافذة زمنية من سجل الصفقات. */
+  tradeWindow(coin, from, to) {
+    const w = { sol: 0, buySol: 0, sellSol: 0, buys: 0, sells: 0, buyers: new Set(), sellers: new Set() };
+    for (const tr of coin.trades) {
+      if (tr.t <= from || tr.t > to) continue; // نافذة نصف مفتوحة (from, to] حتى لا تُحسب صفقة في نافذتين
+      w.sol += tr.sol;
+      if (tr.isBuy) { w.buySol += tr.sol; w.buys++; w.buyers.add(tr.user); } else { w.sellSol += tr.sol; w.sells++; w.sellers.add(tr.user); }
+    }
+    return w;
+  }
+
   /** مؤشرات المستند لعملة واحدة. كل قيمة غير متاحة تبقى null ولا تُخمَّن. */
   metrics(coin) {
     const now = this.now();
@@ -144,7 +252,7 @@ export class Tracker {
     const m = {
       age, phase: coin.phase, priceSol: st.priceSol,
       priceUsd: st.src === 'chain' && sol ? st.priceSol * sol : d?.priceUsd ?? (st.priceSol && sol ? st.priceSol * sol : null),
-      // القيمة السوقية = السعر × المعروض؛ على المنحنى نأخذ السعر والمعروض من حساب البلوكتشين مباشرة
+      // القيمة السوقية = السعر × المعروض؛ على المنحنى نأخذ السعر والمعروض من حالة المنحنى على البلوكتشين
       mc: st.src === 'chain' && sol ? st.priceSol * (st.supply || CURVE.SUPPLY) * sol : d?.mcUsd ?? (st.priceSol && sol ? st.priceSol * CURVE.SUPPLY * sol : null),
       mcDex: d?.mcUsd ?? null,
       realSol: st.realSol, vSol: st.vSol, V0: st.V0, liqSrc: st.src, chainAt: st.chainAt, progress: st.progress,
@@ -156,29 +264,50 @@ export class Tracker {
       uniqueBuyers5: coin.gt?.buyers5 ?? null, uniqueSellers5: coin.gt?.sellers5 ?? null,
       holders: null, // لا يوجد مصدر مجاني يعطي عدد الهولدرز لكل عملة لحظياً
       prev5: null, netBuy5Sol: null, buy5: null, sell5: null, flowNote: null,
+      volSrc: d ? 'dex' : null, tradeCov: coin.tradeCov, trades5: null,
       dexAt: d?.at ?? null, gtAt: coin.gt?.at ?? null,
     };
 
-    // فوليوم الخمس دقائق السابقة: قيمة m5 قبل خمس دقائق. إذا كانت العملة أحدث من ذلك فالسابق صفر (بداية جديدة).
-    const pastVol = this.snapAt(coin, now - WIN_MS, (s) => s.vol5 != null);
-    if (pastVol) m.prev5 = pastVol.vol5;
-    else if (age <= WIN_MS) m.prev5 = 0;
+    // ===== المصدر الأول: صفقات البلوكتشين نفسها (لحظية ودقيقة) إذا كانت مغطاة كاملة للنافذة =====
+    const cov = coin.covHold ? null : coin.tradeCov; // أثناء ترميم فجوة في البث لا نعتمد على سجل الصفقات
+    const sinceBirth = cov != null && cov <= coin.createdAt;
+    const cur = coin.phase === 'curve' && cov != null && (sinceBirth || cov <= now - WIN_MS);
+    if (cur) {
+      const w = this.tradeWindow(coin, now - WIN_MS, now);
+      m.volSrc = 'live';
+      m.trades5 = w.buys + w.sells;
+      m.buys5 = w.buys; m.sells5 = w.sells; m.txs5 = w.buys + w.sells;
+      m.uniqueBuyers5 = w.buyers.size; m.uniqueSellers5 = w.sellers.size;
+      m.netBuy5Sol = w.buySol - w.sellSol;
+      if (sol) {
+        m.vol5 = w.sol * sol; m.buy5 = w.buySol * sol; m.sell5 = w.sellSol * sol;
+        if (sinceBirth) m.vol24 = coin.tot.sol * sol; // كل صفقات العملة منذ إطلاقها (عمرها أقل من يوم)
+        if (sinceBirth || cov <= now - 2 * WIN_MS) m.prev5 = age <= WIN_MS ? 0 : this.tradeWindow(coin, now - 2 * WIN_MS, now - WIN_MS).sol * sol;
+      } else { m.vol5 = null; m.buy5 = null; m.sell5 = null; }
+    } else {
+      // ===== الاحتياط: DexScreener للفوليوم، والصافي من تغيّر الاحتياطي الحقيقي =====
+      const pastVol = this.snapAt(coin, now - WIN_MS, (s) => s.vol5 != null);
+      if (pastVol) m.prev5 = pastVol.vol5;
+      else if (age <= WIN_MS) m.prev5 = 0;
 
-    // صافي الشراء: على المنحنى (وفي المجمع) يساوي بالضبط تغيّر احتياطي SOL الحقيقي خلال النافذة.
-    // نقارن السيولة الحالية بلقطة من نفس المصدر قبل خمس دقائق.
-    if (m.realSol != null && sol) {
-      let base = null;
-      if (age <= WIN_MS) base = coin.phase === 'curve' ? 0 : null;
-      else if (coin.phase === 'curve') {
-        const want = st.src === 'chain' ? 'chain' : 'dex';
-        const p = this.snapAt(coin, now - WIN_MS, (s) => s.src === want && s.realSol != null && s.phase !== 'amm');
-        if (p) base = p.realSol;
-      } else {
-        const p = this.snapAt(coin, now - WIN_MS, (s) => s.realSol != null && s.phase === 'amm');
-        if (p) base = p.realSol;
+      // صافي الشراء: على المنحنى (وفي المجمع) يساوي بالضبط تغيّر احتياطي SOL الحقيقي خلال النافذة.
+      if (m.realSol != null && sol) {
+        let base = null;
+        if (age <= WIN_MS) base = coin.phase === 'curve' ? 0 : null; // عمرها أقل من النافذة: بدأت باحتياطي حقيقي صفر
+        else if (coin.phase === 'curve') {
+          if (st.src === 'chain') base = this.realSolAt(coin, now - WIN_MS);
+          if (base == null) {
+            const want = st.src === 'chain' ? 'chain' : 'dex';
+            const p = this.snapAt(coin, now - WIN_MS, (s) => s.src === want && s.realSol != null && s.phase !== 'amm');
+            if (p) base = p.realSol;
+          }
+        } else {
+          const p = this.snapAt(coin, now - WIN_MS, (s) => s.realSol != null && s.phase === 'amm');
+          if (p) base = p.realSol;
+        }
+        if (base != null) m.netBuy5Sol = m.realSol - base;
       }
-      if (base != null) {
-        m.netBuy5Sol = m.realSol - base;
+      if (m.netBuy5Sol != null && sol) {
         const net = m.netBuy5Sol * sol;
         if (m.vol5 != null && m.vol5 > 0) {
           // شراء = (الفوليوم + الصافي) / 2 ، بيع = (الفوليوم − الصافي) / 2
@@ -202,14 +331,22 @@ export class Tracker {
     };
   }
 
-  /** حذف العملات الأقدم من مدة التتبع إذا خمدت (لا فوليوم في آخر 5 دقائق). */
+  /** آخر نشاط معروف للعملة (صفقة أو تغيّر احتياطي). */
+  lastActivity(coin) {
+    const tr = coin.trades.length ? coin.trades[coin.trades.length - 1].t : 0;
+    return Math.max(tr, coin.chain?.at || 0, coin.createdAt);
+  }
+
+  /** حذف العملات الأقدم من مدة التتبع إذا خمدت (لا صفقات في آخر 5 دقائق). */
   prune() {
     const now = this.now();
     let n = 0;
     for (const [k, c] of this.coins) {
       const old = now - c.createdAt > this.retainMs;
-      const quiet = !c.dex || !(c.dex.vol5 > 0);
-      if ((old && quiet) || now - c.createdAt > this.retainMs * 6) { this.coins.delete(k); n++; }
+      const quiet = now - this.lastActivity(c) > WIN_MS && (!c.dex || !(c.dex.vol5 > 0));
+      if ((old && quiet) || now - c.createdAt > this.retainMs * 6) {
+        this.coins.delete(k); if (c.curve) this.byCurve.delete(c.curve); this.onRemove?.(c); n++;
+      }
     }
     return n;
   }

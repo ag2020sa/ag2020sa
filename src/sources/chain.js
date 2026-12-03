@@ -32,7 +32,7 @@ export class ChainCreates {
 
   async tick() {
     try {
-      const sigs = await this.rpc('getSignaturesForAddress', [PUMP_MINT_AUTHORITY, { limit: 200, commitment: 'confirmed' }]);
+      const sigs = await this.rpc('getSignaturesForAddress', [PUMP_MINT_AUTHORITY, { limit: 100, commitment: 'confirmed' }]);
       const fresh = [];
       for (const s of sigs) {
         if (this.seen.has(s.signature)) continue;
@@ -66,8 +66,9 @@ export class ChainCreates {
       const t = evs.find((e) => e.type === 'TradeEvent' && e.mint === c.mint && e.isBuy);
       this.onCreate({
         mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig: s.signature,
-        t: (c.ts || s.blockTime) * 1000, mayhem: c.mayhem,
+        t: (c.ts || s.blockTime) * 1000, mayhem: c.mayhem, slot: tx.slot ?? null, supply: c.supply,
         initSol: t ? t.sol : 0, initTok: t ? t.tok : 0, vSol: t ? t.vSol : c.vSol, vTok: t ? t.vTok : c.vTok,
+        realSol: t ? t.realSol : 0, realTok: t ? t.realTok : c.realTok, devTrade: t || null,
       });
       this.recovered++;
       await new Promise((r) => setTimeout(r, 150));

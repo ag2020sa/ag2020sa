@@ -6,8 +6,8 @@ import { createEngine } from './engine.js';
   const isNum = (x) => typeof x === 'number' && Number.isFinite(x);
   const NA = '<span class="mute">—</span>';
   const PENDING = '<span class="mute" title="DexScreener يفهرس العملة عادة خلال دقيقة من إطلاقها">يُفهرس…</span>';
-  const waitingDex = (r) => !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
-  const dexCell = (fmt) => (r) => (waitingDex(r) ? PENDING : fmt(r));
+  const waitingVol = (r) => r.m.volSrc !== 'live' && !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
+  const volCell = (fmt) => (r) => (waitingVol(r) ? PENDING : fmt(r));
 
   const usd = (v) => {
     if (!isNum(v)) return NA;
@@ -35,14 +35,14 @@ import { createEngine } from './engine.js';
     { id: 'mc', ar: 'القيمة السوقية', en: 'Market Cap', key: (r) => r.m.mc, cell: (r) => usd(r.m.mc) },
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
-    { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: dexCell((r) => usd(r.m.vol5)) },
+    { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: volCell((r) => usd(r.m.vol5)) },
     { id: 'acc', ar: 'التسارع', en: 'V5 / V prev5', key: (r) => r.m.acc === 'new' ? Infinity : r.m.acc, cell: (r) => acc(r.m.acc) },
     { id: 'net', ar: 'صافي الشراء 5د', en: 'Net Buy', key: (r) => r.m.netBuy, cell: (r) => r.m.netBuy == null ? NA : `<span class="${r.m.netBuy > 0 ? 'up' : r.m.netBuy < 0 ? 'down' : ''}">${usd(r.m.netBuy)}</span>` },
     { id: 'nbr', ar: 'نسبة صافي الشراء', en: 'Net Buy Ratio', key: (r) => r.m.netBuyRatio, cell: (r) => pct(r.m.netBuyRatio, true) },
     { id: 'volLiq', ar: 'الفوليوم / السيولة', en: 'V5 / Liq', key: (r) => r.m.volLiq, cell: (r) => pct(r.m.volLiq) },
     { id: 'volMc', ar: 'الفوليوم / القيمة', en: 'V5 / MC', key: (r) => r.m.volMc, cell: (r) => pct(r.m.volMc) },
-    { id: 'txs', ar: 'الصفقات 5د', en: 'TXs', key: (r) => r.m.txs5, cell: dexCell((r) => int(r.m.txs5)) },
-    { id: 'ub', ar: 'مشترون فريدون 5د', en: 'Unique Buyers', key: (r) => r.m.uniqueBuyers5, cell: (r) => int(r.m.uniqueBuyers5) },
+    { id: 'txs', ar: 'الصفقات 5د', en: 'TXs', key: (r) => r.m.txs5, cell: volCell((r) => int(r.m.txs5)) },
+    { id: 'ub', ar: 'مشترون فريدون 5د', en: 'Unique Buyers', key: (r) => r.m.uniqueBuyers5, cell: volCell((r) => int(r.m.uniqueBuyers5)) },
     { id: 'vol', ar: 'الفوليوم الكلي', en: 'Volume 24h', key: (r) => r.m.vol24, cell: (r) => usd(r.m.vol24) },
   ];
 
@@ -109,9 +109,14 @@ import { createEngine } from './engine.js';
     const s = S.status; if (!s) return;
     const now = Date.now();
     const d = (st, at) => st === 'live' && at && now - at < 60_000 ? 'live' : String(st || '').startsWith('error') ? 'err' : 'wait';
-    const pp = s.pumpportal === 'live' ? 'live' : s.pumpportal === 'reconnecting' ? 'err' : 'wait';
+    const L = s.live || {};
+    const ch = (c) => !c ? 'wait' : c.status === 'live' ? 'live' : String(c.status || '').startsWith('error') || c.status === 'no-ack' || c.status === 'closed' ? 'err' : 'wait';
+    const tr = L.trades || {};
+    const trDot = !tr.shards ? 'wait' : tr.live === tr.shards ? 'live' : tr.live ? 'wait' : 'err';
     $('#status').innerHTML = [
-      `<span class="pill"><i class="dot ${pp}"></i>بث الإطلاقات</span>`,
+      `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
+      `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
+      s.liveTrades ? `<span class="pill" title="بث سولانا المباشر: كل صفقة لكل عملة (الفوليوم والصفقات والمشترون)"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></span>` : '',
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
@@ -122,7 +127,7 @@ import { createEngine } from './engine.js';
   }
 
   function liqSrcText(m) {
-    if (m.liqSrc === 'chain') return `مقروء من حساب منحنى الربط على البلوكتشين قبل ${age(Date.now() - m.chainAt)}`;
+    if (m.liqSrc === 'chain') return `من احتياطي منحنى الربط على البلوكتشين (يتحدث لحظة كل صفقة) · آخر تغيّر قبل ${age(Date.now() - m.chainAt)}`;
     if (m.liqSrc === 'pool') return 'رصيد SOL في مجمع PumpSwap (DexScreener)';
     if (m.liqSrc === 'derived') return 'مشتق من السعر بثوابت منحنى هذه العملة (بانتظار قراءة البلوكتشين)';
     return 'غير متاح بعد';
@@ -159,7 +164,7 @@ import { createEngine } from './engine.js';
       <table class="kv">
         ${row('القيمة السوقية', usd(m.mc), 'Market Cap = السعر × المعروض')}
         ${row('السيولة الحقيقية', real != null ? `${usd(m.liq)} <span class="mute">(${sol(real)})</span>` : NA, 'Liquidity — لا تساوي مبلغ الخروج الممكن · ' + liqSrcText(m))}
-        ${row('الفوليوم', usd(m.vol24), 'Volume — إجمالي التداول (24 ساعة)')}
+        ${row('الفوليوم', usd(m.vol24), m.volSrc === 'live' && m.tradeCov != null && m.tradeCov <= r.createdAt ? 'Volume — إجمالي التداول منذ الإطلاق (كل صفقاتها على البلوكتشين)' : 'Volume — إجمالي التداول (24 ساعة)')}
         ${row('فوليوم 5 دقائق', usd(m.vol5), 'm5 Volume')}
         ${row('صافي الشراء 5د', m.netBuy == null ? NA : usd(m.netBuy), 'Net Buy = الشراء − البيع')}
         ${row('عدد الصفقات 5د', int(m.txs5), `TXs — شراء ${int(m.buys5)} · بيع ${int(m.sells5)}`)}
@@ -201,8 +206,10 @@ import { createEngine } from './engine.js';
         ${row('Volume Acceleration', acc(m.acc), 'Volume 5m / Previous 5m Volume')}
         ${row('Suspected Volume Share / Adjusted Volume', '<span class="mute">غير مطبّق</span>', 'يتطلب تحليل المحافظ (القسم 3–4) — متوقف بطلبك')}
       </table>
-      <p class="note">صافي الشراء = تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق (من قراءات البلوكتشين)، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
-      <p class="note">آخر تحديث للسعر والفوليوم: ${m.dexAt ? age(Date.now() - m.dexAt) + ' مضت' : 'لم تُفهرس بعد في DexScreener'} · المشترون الفريدون: ${m.gtAt ? age(Date.now() - m.gtAt) + ' مضت' : 'بانتظار GeckoTerminal'}</p>
+      ${m.volSrc === 'live'
+        ? `<p class="note">الفوليوم والصفقات والمشترون وصافي الشراء محسوبة من صفقات البلوكتشين نفسها (حدث TradeEvent لكل صفقة) لحظة حدوثها: الشراء = مجموع مبالغ الشراء، البيع = مجموع مبالغ البيع، خلال آخر 5 دقائق. سجل صفقات هذه العملة كامل ${m.tradeCov != null && m.tradeCov <= r.createdAt ? 'منذ إطلاقها' : 'منذ ' + age(Date.now() - m.tradeCov) + ' (قبل ذلك من DexScreener)'} · صفقات معروفة: ${int(r.tradesKnown)}.</p>`
+        : `<p class="note">صافي الشراء = تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق (من البلوكتشين)، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
+      <p class="note">الفوليوم والصفقات من DexScreener (هذه العملة غير مغطاة ببث الصفقات بعد${m.phase === 'amm' ? '، لأنها تخرّجت' : ''}): ${m.dexAt ? 'آخر تحديث قبل ' + age(Date.now() - m.dexAt) : 'لم تُفهرس بعد'} · المشترون الفريدون: ${m.gtAt ? 'GeckoTerminal قبل ' + age(Date.now() - m.gtAt) : 'بانتظار GeckoTerminal'}</p>`}
       ${pair ? `<p class="addr">pool: ${pair}</p>` : ''}`;
     el.scrollTop = top;
   }
@@ -232,7 +239,7 @@ import { createEngine } from './engine.js';
   renderHead();
   const engine = createEngine();
   engine.start();
-  window.MI = { snapshot: () => engine.snapshot(), detail: (m) => engine.detail(m) }; // للتحقق الآلي فقط
+  window.MI = { snapshot: () => engine.snapshot(), detail: (m) => engine.detail(m), trades: (m) => engine.trades(m) }; // للتحقق الآلي فقط
   const tick = () => {
     const d = engine.snapshot();
     S.rows = d.rows; S.status = d.status;
@@ -240,5 +247,5 @@ import { createEngine } from './engine.js';
     if (S.open) loadDetail();
   };
   tick();
-  setInterval(tick, 2000);
+  setInterval(tick, 1000);
 }
