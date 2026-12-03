@@ -20,7 +20,7 @@ jobs:
       - name: Latency + quality test (240s)
         env:
           TEST_SECONDS: '240'
-          TARGET_URL: https://ag2020sa.github.io/ag2020sa/next/
+          TARGET_URL: https://ag2020sa.github.io/ag2020sa/
         run: node tools/latency-test.mjs
       - name: Save result
         if: always()
