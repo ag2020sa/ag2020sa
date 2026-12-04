@@ -1,13 +1,20 @@
 {
-  "ranAt": "2026-12-04T14:54:23.496Z",
-  "minutes": 8,
-  "target": "http://localhost:8787/",
+  "ranAt": "2026-12-04T15:19:38.862Z",
+  "minutes": 7,
+  "target": "https://ag2020sa.github.io/ag2020sa/next/",
   "hosting": {
-    "url": "http://localhost:8787/",
+    "url": "https://ag2020sa.github.io/ag2020sa/next/",
     "ok": true
   },
   "errors": [
-    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/3vjXuJbWiBzrWpM9WTPV4MgcbXvAKZiuYGY9DypmaDSv,EWzgDGCifwxXerS3HpUMAj6QLVipRFSPKRPUQQPLuhb4' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
@@ -19,14 +26,8 @@
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
-    "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
+    "console: Access to fetch at 'https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/3vjXuJbWiBzrWpM9WTPV4MgcbXvAKZiuYGY9DypmaDSv,EWzgDGCifwxXerS3HpUMAj6QLVipRFSPKRPUQQPLuhb4,7qWpVt9UEVek8cJkf1S6HmDZjBMWVfpcQCvtx894Piot,2jXZAV3UJemFbETo2WXhhzwxxKJQ1UtCxGMH5T129fZF' from origin 'https://ag2020sa.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "console: Failed to load resource: net::ERR_FAILED",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502",
@@ -40,367 +41,359 @@
     "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebSocket handshake: Unexpected response code: 502"
   ],
   "coins": {
-    "total": 322,
-    "curve": 320,
-    "amm": 2,
+    "total": 265,
+    "curve": 258,
+    "amm": 7,
     "bySource": {
-      "backfill": 68,
-      "live": 253,
-      "chain": 1
+      "backfill": 37,
+      "live": 225,
+      "chain": 3
     },
-    "withDexData": 303,
-    "withUniqueBuyers": 309
+    "withDexData": 240,
+    "withUniqueBuyers": 264
   },
   "completeness": {
-    "chainCreatesSinceOpen": 238,
-    "receivedByPage": 235,
+    "chainCreatesSinceOpen": 212,
+    "receivedByPage": 211,
     "missing": [
       {
-        "sig": "4c9HsH89rrqo9SodMFsKNRRW4AkYwgb6zpgs5H9Qn25QL7UZ5xnHwF1M4KH2rCEufqcYAcwW5PosUSHQUQA5fq4",
-        "t": 1796395948000
-      },
-      {
-        "sig": "3oSX6ci1gyVR7qyQx19qeokAVGcMCb6yLNbArVho2BuyvBV3FDvsxRr2xdwuToH3QVzz8fArNu434aYcxgPGZeNW",
-        "t": 1796395901000
-      },
-      {
-        "sig": "21SPZtfnLeM5zNzQsVdky4oKWsD9Pg2vYbFQpCBfLf36QpCWqBMp8SzabCWKuAgVxRraNsn3WGd8fNNiDRHQzPGr",
-        "t": 1796395805000
+        "sig": "iVcFzQGcFH6AEtdBgyZc6mbRpfvcd9xJLHNJN7Fu53315fDw69Tg7pjRkn2B8bVvxY95LAykJXeN7wCsdgv8b7R",
+        "t": 1796397163000
       }
     ]
   },
   "realLiquidityWorst": [
     {
-      "mint": "8yztjmfnm16gV8Lvg7Ynpv2giz5TRdoSTzf7McPHniv8",
-      "name": "Official Alon Cohen",
+      "mint": "DJ6Hwr8BxjfFq7qkac2kbm4gYJE6VvD5E7QgGy65pump",
+      "name": "POIS",
       "source": "live",
       "liqSrc": "chain",
-      "chainAgeSec": 6,
-      "mcPage": 115262.54023634501,
-      "mcChain": 87433.915787496,
-      "mcDex": 4722.51,
-      "page": 294.717989418,
-      "chain": 95.405547745,
-      "diff": 199.312441673,
-      "relErr": 2.089107461609281,
-      "dexAgeSec": 7,
-      "pageV0": 1249.804620119,
-      "chainV0": 1249.804620119,
-      "pageVSol": 1544.522609537,
-      "chainVSol": 1345.210167864,
-      "priceSol": 0.0000017788801641537929,
-      "chainPrice": 0.0000013493929437070142,
+      "chainAgeSec": 1,
+      "mcPage": 44532718.96515671,
+      "mcChain": 7995966.859838662,
+      "mcDex": null,
+      "page": 144631.291232052,
+      "chain": 31051.357764387,
+      "diff": 113579.93346766499,
+      "relErr": 3.6578089218994,
+      "dexAgeSec": 1796397501,
+      "pageV0": 52465.932024418,
+      "chainV0": 52465.932024418005,
+      "pageVSol": 197097.22325647,
+      "chainVSol": 83517.289788805,
+      "priceSol": 0.0006900553027838648,
+      "chainPrice": 0.00012390124521327437,
       "init": {
         "sol": 0,
         "tok": 0,
-        "vSol": 1249.804620119,
+        "vSol": 52465.932024418,
         "vTok": 1073000000
       }
     },
     {
-      "mint": "DyCB89eNcuyKS1hCqYFvtDVXZPDFPdF9LJcQYS1cpump",
-      "name": "Official Alon Cohen",
+      "mint": "3dW3Ws3by54tJcFVpbfMBXUhZDfhiJARkJ4iUvr8pump",
+      "name": "Groksie",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 245,
+      "mcPage": 0,
+      "mcChain": 3244271.169073806,
+      "mcDex": null,
+      "page": 0,
+      "chain": 3.486389035,
+      "diff": -3.486389035,
+      "relErr": 1,
+      "dexAgeSec": 48,
+      "pageV0": null,
+      "chainV0": 53934.345109468995,
+      "pageVSol": 0,
+      "chainVSol": 53937.831498504,
+      "priceSol": 0,
+      "chainPrice": 0.00005027149870727212,
+      "init": {
+        "sol": 0,
+        "tok": 69355.688385,
+        "vSol": null,
+        "vTok": 1072930644.311615
+      }
+    },
+    {
+      "mint": "9XaMrS95PwZc1bV2NqcJdAAZ2N4j9tacCuWwZvmppump",
+      "name": "Act II: The SI Prophecy",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 11,
+      "mcPage": 30300.34207317993,
+      "mcChain": 30699.549600640265,
+      "mcDex": null,
+      "page": 0,
+      "chain": 3.307879575,
+      "diff": -3.307879575,
+      "relErr": 1,
+      "dexAgeSec": 1796397501,
+      "pageV0": 503.792779802,
+      "chainV0": 503.792779802,
+      "pageVSol": 503.792779802,
+      "chainVSol": 507.100659377,
+      "priceSol": 4.6951796812861134e-7,
+      "chainPrice": 4.757038754263619e-7,
+      "init": {
+        "sol": 0,
+        "tok": 0,
+        "vSol": 503.792779802,
+        "vTok": 1073000000
+      }
+    },
+    {
+      "mint": "9BRiW2zb7Ed1AM1iYeSsw7FieirJRVra1XnH85Wbpump",
+      "name": "Post Quantum Chicken",
       "source": "live",
       "liqSrc": "chain",
       "chainAgeSec": 0,
-      "mcPage": 82198.25386334481,
-      "mcChain": 78819.61491639407,
-      "mcDex": 4028.3,
-      "page": 54.507328445,
-      "chain": 27.420146078,
-      "diff": 27.087182367,
-      "relErr": 0.9878569680098406,
-      "dexAgeSec": 7,
-      "pageV0": 1249.804620119,
-      "chainV0": 1249.804620119,
-      "pageVSol": 1304.311948564,
-      "chainVSol": 1277.224766197,
-      "priceSol": 0.00000126858945695416,
-      "chainPrice": 0.0000012164459436128415,
-      "init": {
-        "sol": 0,
-        "tok": 64186016.128915,
-        "vSol": null,
-        "vTok": 1008813983.871085
-      }
-    },
-    {
-      "mint": "2ym5TEqWCbvqShHe1KWCcwJfQKTNjjKBrc5LThFPpump",
-      "name": "Ash Candle",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 48,
-      "mcPage": 3103.504641139122,
-      "mcChain": 7051.124015019222,
-      "mcDex": 3112.37,
-      "page": 9.265934776,
-      "chain": 29.185990191,
-      "diff": -19.920055415,
-      "relErr": 0.6825211440365211,
-      "dexAgeSec": 5,
-      "pageV0": 30,
-      "chainV0": 30.000000000000004,
-      "pageVSol": 39.265934776,
-      "chainVSol": 59.185990191,
-      "priceSol": 4.789728591927034e-8,
-      "chainPrice": 1.0882203896935291e-7,
-      "init": {
-        "sol": 9.120121974,
-        "tok": 250149804.865278,
-        "vSol": 39.120121974,
-        "vTok": 822850195.134722
-      }
-    },
-    {
-      "mint": "4K7HKLZnRNW5UVW4mtDWLd6edFca4ws8spfjRShzpump",
-      "name": "mooni.fun",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 25,
-      "mcPage": 2315.1384861815864,
-      "mcChain": 2351.991250169994,
-      "mcDex": 2309.55,
-      "page": 3.913938539,
-      "chain": 4.182796721,
-      "diff": -0.2688581819999998,
-      "relErr": 0.06427713320376771,
-      "dexAgeSec": 3,
-      "pageV0": 30,
-      "chainV0": 30.000000000000004,
-      "pageVSol": 33.913938539,
-      "chainVSol": 34.182796721,
-      "priceSol": 3.5730202734494735e-8,
-      "chainPrice": 3.629896211389759e-8,
-      "init": {
-        "sol": 1,
-        "tok": 34612903.225805,
-        "vSol": 31,
-        "vTok": 1038387096.774195
-      }
-    },
-    {
-      "mint": "CUzrpdAUU4CdxU3NPEJhHBUhDG26F68vuBvuf4g2pump",
-      "name": "Aqua Splash",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 58,
-      "mcPage": 2100.2312905862764,
-      "mcChain": 2112.965464832258,
-      "mcDex": 2095.53,
-      "page": 2.301545613,
-      "chain": 2.39932339,
-      "diff": -0.09777777700000012,
-      "relErr": 0.040752229319116554,
-      "dexAgeSec": 1,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 32.301545613,
-      "chainVSol": 32.39932339,
-      "priceSol": 3.241347774652792e-8,
-      "chainPrice": 3.261000794555534e-8,
-      "init": {
-        "sol": 3.456790122,
-        "tok": 110863468.564034,
-        "vSol": 33.456790122,
-        "vTok": 962136531.435966
-      }
-    },
-    {
-      "mint": "Css1Z9wPU9sWEX9mKKiU86qwA14xp7W3qS4eF4DNpump",
-      "name": "Kitty Clicker",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 18,
-      "mcPage": 4133.003509049705,
-      "mcChain": 4205.970393827287,
-      "mcDex": 4202.79,
-      "page": 15.312980468,
-      "chain": 15.711223697,
-      "diff": -0.3982432290000002,
-      "relErr": 0.02534769007687436,
-      "dexAgeSec": 5,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 45.312980468,
-      "chainVSol": 45.711223697,
-      "priceSol": 6.37858400964535e-8,
-      "chainPrice": 6.491195916085017e-8,
-      "init": {
-        "sol": 1.975308641,
-        "tok": 66285714.223523,
-        "vSol": 31.975308641,
-        "vTok": 1006714285.776477
-      }
-    },
-    {
-      "mint": "RQT6L7cXeEdFquvbkHPVFAamWjUP72q3P6Bb6aspump",
-      "name": "Bonktato",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 12,
-      "mcPage": 20604.134783003374,
-      "mcChain": 21216.48640611658,
-      "mcDex": 19450.54,
-      "page": 71.173536878,
-      "chain": 72.665960168,
-      "diff": -1.492423290000005,
-      "relErr": 0.020538134864654625,
-      "dexAgeSec": 3,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 101.173536878,
-      "chainVSol": 102.665960168,
-      "priceSol": 3.1798957918054434e-7,
-      "chainPrice": 3.2744017912055834e-7,
-      "init": {
-        "sol": 0.493827159,
-        "tok": 17376518.16691,
-        "vSol": 30.493827159,
-        "vTok": 1055623481.83309
-      }
-    },
-    {
-      "mint": "B26XzSH1pSJu98mWv5R7AYRP7j9821LgRRJmcod4pump",
-      "name": "PROMISED",
-      "source": "backfill",
-      "liqSrc": "chain",
-      "chainAgeSec": 187,
-      "mcPage": 1872.629665093904,
-      "mcChain": 1872.629665093904,
-      "mcDex": 1868.44,
-      "page": 0.501113277,
-      "chain": 0.501113277,
-      "diff": 0,
-      "relErr": 0,
-      "dexAgeSec": 12,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 30.501113277,
-      "chainVSol": 30.501113277,
-      "priceSol": 2.8900835945580736e-8,
-      "chainPrice": 2.8900835945580736e-8,
-      "init": {
-        "sol": 0,
-        "tok": 0,
-        "vSol": null,
-        "vTok": null
-      }
-    },
-    {
-      "mint": "5rGgCZYC6qTzgXqost8fX2HJRMEET9fMuzR7v4m67MyE",
-      "name": "jobcat",
-      "source": "backfill",
-      "liqSrc": "chain",
-      "chainAgeSec": 240,
-      "mcPage": 2041.033391070405,
-      "mcChain": 2041.033391070405,
-      "mcDex": 2036.47,
-      "page": 1.843060111,
-      "chain": 1.843060111,
-      "diff": 0,
-      "relErr": 0,
-      "dexAgeSec": 12,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 31.843060111,
-      "chainVSol": 31.843060111,
-      "priceSol": 3.1499859419251566e-8,
-      "chainPrice": 3.1499859419251566e-8,
-      "init": {
-        "sol": 0,
-        "tok": 0,
-        "vSol": null,
-        "vTok": null
-      }
-    },
-    {
-      "mint": "3cDRr5uULWR4Qk392dZDx6kVDiMDi3fXmd1MQGCApump",
-      "name": "MAMETCHI",
-      "source": "backfill",
-      "liqSrc": "chain",
-      "chainAgeSec": 182,
-      "mcPage": 1934.5124842799125,
-      "mcChain": 1934.5124842799125,
-      "mcDex": 1945.41,
-      "page": 1.000986195,
-      "chain": 1.000986195,
-      "diff": 0,
-      "relErr": 0,
-      "dexAgeSec": 9,
-      "pageV0": 30,
-      "chainV0": 30,
-      "pageVSol": 31.000986195,
-      "chainVSol": 31.000986195,
-      "priceSol": 2.9855891415694304e-8,
-      "chainPrice": 2.9855891415694304e-8,
-      "init": {
-        "sol": 0,
-        "tok": 0,
-        "vSol": null,
-        "vTok": null
-      }
-    },
-    {
-      "mint": "B1LshnA6e2UQ85Z66CSR7KuJn7mWmdXQu9YP9BzCpump",
-      "name": "Mamegga",
-      "source": "live",
-      "liqSrc": "chain",
-      "chainAgeSec": 16,
-      "mcPage": 3436446.916484677,
-      "mcChain": 3436446.916484677,
+      "mcPage": 1821.2133857098463,
+      "mcChain": 2398.634719831893,
       "mcDex": null,
-      "page": 3.717572219,
-      "chain": 3.717572219,
-      "diff": 0,
-      "relErr": 0,
-      "dexAgeSec": 1,
-      "pageV0": 56899.849764123,
-      "chainV0": 56899.849764123,
-      "pageVSol": 56903.567336342,
-      "chainVSol": 56903.567336342,
-      "priceSol": 0.00005303568047665217,
-      "chainPrice": 0.00005303568047665217,
+      "page": 0.14,
+      "chain": 4.58954818,
+      "diff": -4.449548180000001,
+      "relErr": 0.9694959079828203,
+      "dexAgeSec": 1796397501,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 30.14,
+      "chainVSol": 34.58954818,
+      "priceSol": 2.8220552966759845e-8,
+      "chainPrice": 3.716796652718514e-8,
       "init": {
-        "sol": 0,
-        "tok": 70100.26217,
-        "vSol": null,
-        "vTok": 1072929899.73783
+        "sol": 0.14,
+        "tok": 4984074.31984,
+        "vSol": 30.14,
+        "vTok": 1068015925.68016
       }
     },
     {
-      "mint": "2DqfAxY5vPLULaQfsWPVjy1i6ttpSEm66DE3yUBWpump",
-      "name": "QDAY",
-      "source": "backfill",
+      "mint": "FK7rETTSLso3CcWzFvu3bFuJqzffhfz9KrL3Ruypump",
+      "name": "En-VID-eeyah",
+      "source": "live",
       "liqSrc": "chain",
-      "chainAgeSec": 171,
-      "mcPage": 1873.1279344073705,
-      "mcChain": 1873.1279344073705,
-      "mcDex": 1883.68,
-      "page": 0.505170853,
-      "chain": 0.505170853,
-      "diff": 0,
-      "relErr": 0,
-      "dexAgeSec": 16,
+      "chainAgeSec": 15,
+      "mcPage": 2056.7741621037235,
+      "mcChain": 2096.136694799134,
+      "mcDex": null,
+      "page": 2.029940759,
+      "chain": 2.33498262,
+      "diff": -0.30504186099999986,
+      "relErr": 0.13063988501978652,
+      "dexAgeSec": 1796397501,
       "pageV0": 30,
       "chainV0": 30,
-      "pageVSol": 30.505170853,
-      "chainVSol": 30.505170853,
-      "priceSol": 2.8908525880197088e-8,
-      "chainPrice": 2.8908525880197088e-8,
+      "pageVSol": 32.029940759,
+      "chainVSol": 32.33498262,
+      "priceSol": 3.1870677339485916e-8,
+      "chainPrice": 3.2480618188566424e-8,
+      "init": {
+        "sol": 7,
+        "tok": 202999999.999999,
+        "vSol": 37,
+        "vTok": 870000000.000001
+      }
+    },
+    {
+      "mint": "6zZ88LrWkAnbDaZGmWan91fqZsTGsMuS1jLkCXtjpump",
+      "name": "MANYWORLDS",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 2,
+      "mcPage": 2829.9808598726972,
+      "mcChain": 2715.2747677501397,
+      "mcDex": null,
+      "page": 7.571157975,
+      "chain": 6.801856149,
+      "diff": 0.7693018260000004,
+      "relErr": 0.11310174886793249,
+      "dexAgeSec": 1796397501,
+      "pageV0": 30,
+      "chainV0": 30.000000000000004,
+      "pageVSol": 37.571157975,
+      "chainVSol": 36.801856149,
+      "priceSol": 4.3851876654105485e-8,
+      "chainPrice": 4.207445212288123e-8,
+      "init": {
+        "sol": 0.790123456,
+        "tok": 27534883.660147,
+        "vSol": 30.790123456,
+        "vTok": 1045465116.339853
+      }
+    },
+    {
+      "mint": "3HeGsE2FnLwzrmbjVJb9R7sAgbuP7cA3fYAUa7fLpump",
+      "name": "PoisRocket",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 28,
+      "mcPage": 1867.8354102325352,
+      "mcChain": 1868.77412093621,
+      "mcDex": 1864.13,
+      "page": 0.52334556,
+      "chain": 0.531014596,
+      "diff": -0.007669036000000018,
+      "relErr": 0.014442232017290947,
+      "dexAgeSec": 42,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 30.52334556,
+      "chainVSol": 30.531014596,
+      "priceSol": 2.8942983036066247e-8,
+      "chainPrice": 2.8957528797338036e-8,
+      "init": {
+        "sol": 0.492767736,
+        "tok": 17339842.16368,
+        "vSol": 30.492767736,
+        "vTok": 1055660157.83632
+      }
+    },
+    {
+      "mint": "4ds9ttEy79ThvPYX5qCecF4rhMTuxexNQPkdS9uHwzii",
+      "name": "Peter",
+      "source": "backfill",
+      "liqSrc": "chain",
+      "chainAgeSec": 288,
+      "mcPage": 1934.5828873010305,
+      "mcChain": 1934.5828873010305,
+      "mcDex": 1931.14,
+      "page": 1.063937398,
+      "chain": 1.063937398,
+      "diff": 0,
+      "relErr": 0,
+      "dexAgeSec": 44,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 31.063937398,
+      "chainVSol": 31.063937398,
+      "priceSol": 2.997726640274317e-8,
+      "chainPrice": 2.997726640274317e-8,
       "init": {
         "sol": 0,
         "tok": 0,
         "vSol": null,
         "vTok": null
+      }
+    },
+    {
+      "mint": "AaaaUrkSD2diincrLfU5ER1FgPbinV3rCvs9Duugpump",
+      "name": "Donald Thump",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 98,
+      "mcPage": 1994.3357118887238,
+      "mcChain": 1994.3357118887238,
+      "mcDex": 1990.78,
+      "page": 1.540019991,
+      "chain": 1.540019991,
+      "diff": 0,
+      "relErr": 0,
+      "dexAgeSec": 44,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 31.540019991,
+      "chainVSol": 31.540019991,
+      "priceSol": 3.09031643587003e-8,
+      "chainPrice": 3.09031643587003e-8,
+      "init": {
+        "sol": 0.888888887,
+        "tok": 30877697.777999,
+        "vSol": 30.888888887,
+        "vTok": 1042122302.222001
+      }
+    },
+    {
+      "mint": "GjjLifgFReRPYxESdf8B6ZZyWeTq3iHxbwtvDw17pump",
+      "name": "John Stockman",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 226,
+      "mcPage": 9182210.98343329,
+      "mcChain": 9182210.98343329,
+      "mcDex": null,
+      "page": 8.377307766,
+      "chain": 8.377307766,
+      "diff": 0,
+      "relErr": 0,
+      "dexAgeSec": 42,
+      "pageV0": 152652.531129492,
+      "chainV0": 152652.531129492,
+      "pageVSol": 152660.908437258,
+      "chainVSol": 152660.908437258,
+      "priceSol": 0.00014228265256734007,
+      "chainPrice": 0.00014228265256734007,
+      "init": {
+        "sol": 0,
+        "tok": 58881.159064,
+        "vSol": null,
+        "vTok": 1072941118.840936
+      }
+    },
+    {
+      "mint": "7rqpBNHCc3QXVxUFZsd4ugdgBkYHLtagSJXaVjTupump",
+      "name": "Pygmecoin",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 105,
+      "mcPage": 193469.10176723578,
+      "mcChain": 193469.10176723578,
+      "mcDex": null,
+      "page": 64.223219736,
+      "chain": 64.223219736,
+      "diff": 0,
+      "relErr": 0,
+      "dexAgeSec": 39,
+      "pageV0": 3086.957885435,
+      "chainV0": 3086.957885435,
+      "pageVSol": 3151.181105171,
+      "chainVSol": 3151.181105171,
+      "priceSol": 0.0000029978941933406027,
+      "chainPrice": 0.0000029978941933406027,
+      "init": {
+        "sol": 0,
+        "tok": 202558.358516,
+        "vSol": null,
+        "vTok": 1072797441.641484
+      }
+    },
+    {
+      "mint": "2s2ndbX9WYhbf2uqxdbkdGHRC5WXCWXfbvysYXg1pump",
+      "name": "The Quantum Pokeball",
+      "source": "live",
+      "liqSrc": "chain",
+      "chainAgeSec": 163,
+      "mcPage": 2034.1184506346995,
+      "mcChain": 2034.1184506346995,
+      "mcDex": 2030.49,
+      "page": 1.853044694,
+      "chain": 1.853044694,
+      "diff": 0,
+      "relErr": 0,
+      "dexAgeSec": 46,
+      "pageV0": 30,
+      "chainV0": 30,
+      "pageVSol": 31.853044694,
+      "chainVSol": 31.853044694,
+      "priceSol": 3.151961649701247e-8,
+      "chainPrice": 3.151961649701247e-8,
+      "init": {
+        "sol": 2.962962962,
+        "tok": 96449438.144093,
+        "vSol": 32.962962962,
+        "vTok": 976550561.855907
       }
     }
   ],
   "realLiquidityBySrc": [
     {
       "liqSrc": "chain",
-      "n": 30,
+      "n": 20,
       "median": 0,
-      "within2": 23
+      "within2": 14
     },
     {
       "liqSrc": "derived",
@@ -410,71 +403,44 @@
     }
   ],
   "mcVsChain": {
-    "n": 203,
+    "n": 161,
     "median": 0,
-    "within2": 196
+    "within2": 154
   },
   "dexVsChainMc": {
-    "n": 170,
-    "median": 0.005631880072742062,
-    "within2": 132,
-    "over20pct": 34
+    "n": 138,
+    "median": 0.0017811163299223812,
+    "within2": 116,
+    "over20pct": 21
   },
   "realLiquidity": {
     "pageUnknown": 0,
-    "compared": 203,
-    "comparedOver0_5Sol": 30,
+    "compared": 164,
+    "comparedOver0_5Sol": 20,
     "medianRelErr": 0,
-    "within2pct": 23,
-    "within10pct": 27,
+    "within2pct": 14,
+    "within10pct": 14,
     "sample": [
       {
-        "mint": "ziCjAhwHh5we1xT2UMZ8chrJk5TReavZYpC1kRCpump",
-        "name": "DERP",
+        "mint": "BBgVVHHbcWJbLc7LTthck7Hn9bMBoKxCwLowemhRpump",
+        "name": "THE KEY",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 114,
-        "mcPage": 870.2265222844785,
-        "mcChain": 870.2265222844785,
-        "mcDex": 868.28,
-        "page": 0.005848856,
-        "chain": 0.005848856,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 13.792158541,
-        "chainV0": 13.792158541,
-        "pageVSol": 13.798007397,
-        "chainVSol": 13.798007397,
-        "priceSol": 1.3430457940959619e-8,
-        "chainPrice": 1.3430457940959619e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "3exHArqFFsbYsvvbYcfpmGCjfKT6dSa1iwJ9uWXHpump",
-        "name": "lets pump",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 49,
-        "mcPage": 43.70080331690844,
-        "mcChain": 43.70080331690844,
-        "mcDex": 674.45,
+        "chainAgeSec": 132,
+        "mcPage": 5423.179975178837,
+        "mcChain": 5423.179975178837,
+        "mcDex": 5421.08,
         "page": 1e-9,
         "chain": 1e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 0.728099892,
-        "chainV0": 0.728099892,
-        "pageVSol": 0.728099893,
-        "chainVSol": 0.728099893,
-        "priceSol": 6.744471535906851e-10,
-        "chainPrice": 6.744471535906851e-10,
+        "dexAgeSec": 44,
+        "pageV0": 85.46261288699999,
+        "chainV0": 85.46261288699999,
+        "pageVSol": 85.462612888,
+        "chainVSol": 85.462612888,
+        "priceSol": 8.403470946275412e-8,
+        "chainPrice": 8.403470946275412e-8,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -483,25 +449,25 @@
         }
       },
       {
-        "mint": "AyfJAe7dxyurWSkvar4ZxYmAi5qxYFdh84nARUs8pump",
-        "name": "JUMP",
+        "mint": "97mFAPW85kBaJgYhWHQajpXyVjBHgRrvZbcgXajnpump",
+        "name": "TUESDOG",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 193,
-        "mcPage": 319.73303096135953,
-        "mcChain": 319.73303096135953,
-        "mcDex": 321.53,
+        "chainAgeSec": 132,
+        "mcPage": 1235.2145875382582,
+        "mcChain": 1235.2145875382582,
+        "mcDex": 1234.74,
         "page": 1e-9,
         "chain": 1e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 5.315490894,
-        "chainV0": 5.315490894,
-        "pageVSol": 5.315490895,
-        "chainVSol": 5.315490895,
-        "priceSol": 4.9345324633283354e-9,
-        "chainPrice": 4.9345324633283354e-9,
+        "dexAgeSec": 37,
+        "pageV0": 20.577504135,
+        "chainV0": 20.577504135,
+        "pageVSol": 20.577504136,
+        "chainVSol": 20.577504136,
+        "priceSol": 1.914022759027285e-8,
+        "chainPrice": 1.914022759027285e-8,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -510,25 +476,25 @@
         }
       },
       {
-        "mint": "B26XzSH1pSJu98mWv5R7AYRP7j9821LgRRJmcod4pump",
-        "name": "PROMISED",
+        "mint": "HEW3GFfbwKY8TH8Yqpvjve8pM1LRCfhTADr7t9z5pump",
+        "name": "kittylick",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 187,
-        "mcPage": 1872.629665093904,
-        "mcChain": 1872.629665093904,
-        "mcDex": 1868.44,
-        "page": 0.501113277,
-        "chain": 0.501113277,
+        "chainAgeSec": 132,
+        "mcPage": 276.5574992454352,
+        "mcChain": 276.5574992454352,
+        "mcDex": 276.45,
+        "page": 1e-9,
+        "chain": 1e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 30.501113277,
-        "chainVSol": 30.501113277,
-        "priceSol": 2.8900835945580736e-8,
-        "chainPrice": 2.8900835945580736e-8,
+        "dexAgeSec": 37,
+        "pageV0": 4.708328124,
+        "chainV0": 4.708328124,
+        "pageVSol": 4.708328125,
+        "chainVSol": 4.708328125,
+        "priceSol": 4.2853877623837494e-9,
+        "chainPrice": 4.2853877623837494e-9,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -537,160 +503,25 @@
         }
       },
       {
-        "mint": "5rGgCZYC6qTzgXqost8fX2HJRMEET9fMuzR7v4m67MyE",
-        "name": "jobcat",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 240,
-        "mcPage": 2041.033391070405,
-        "mcChain": 2041.033391070405,
-        "mcDex": 2036.47,
-        "page": 1.843060111,
-        "chain": 1.843060111,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 31.843060111,
-        "chainVSol": 31.843060111,
-        "priceSol": 3.1499859419251566e-8,
-        "chainPrice": 3.1499859419251566e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "FfdUcRHvnGgQAXpvEt61nQQYrxp5Vix44MTQCQcwpump",
-        "name": "Sudy",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 156,
-        "mcPage": 1819.826027071612,
-        "mcChain": 1819.826027071612,
-        "mcDex": 1815.75,
-        "page": 0.068009395,
-        "chain": 0.068009395,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 30.068009395,
-        "chainVSol": 30.068009395,
-        "priceSol": 2.808590210774924e-8,
-        "chainPrice": 2.808590210774924e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "CTAJofRjQBCcZGc98sT55pWNPkTEhLtvPbgy8qTGpump",
-        "name": "QDAY",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 193,
-        "mcPage": 1811.6029868820317,
-        "mcChain": 1811.6029868820317,
-        "mcDex": 1821.81,
-        "page": 7.6e-8,
-        "chain": 7.6e-8,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 30.000000076,
-        "chainVSol": 30.000000076,
-        "priceSol": 2.7958993547064306e-8,
-        "chainPrice": 2.7958993547064306e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "CNo9Hz5w33hGmBs7yoQojksMvcBkDbLaPTMcCEYEpump",
-        "name": "Warren",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 193,
-        "mcPage": 1811.6029834399862,
-        "mcChain": 1811.6029834399862,
-        "mcDex": 1821.81,
-        "page": 1.9e-8,
-        "chain": 1.9e-8,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 30.000000019,
-        "chainVSol": 30.000000019,
-        "priceSol": 2.795899349394222e-8,
-        "chainPrice": 2.795899349394222e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "GRyktjgabAbByZQWWipx7U4eDqJ6XFjharxKBSsTFb9i",
-        "name": "UNC",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 128,
-        "mcPage": 1811.6029827153448,
-        "mcChain": 1811.6029827153448,
-        "mcDex": 1821.81,
-        "page": 7e-9,
-        "chain": 7e-9,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 12,
-        "pageV0": 30,
-        "chainV0": 30,
-        "pageVSol": 30.000000007,
-        "chainVSol": 30.000000007,
-        "priceSol": 2.795899348275862e-8,
-        "chainPrice": 2.795899348275862e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "72bau7X79mSykfFQnVxzN3XniL1sKboQmPqwSgnXpump",
+        "mint": "69BpsWkg7PAH6LPJZztZqwQnfpbpYmoFgdDUW3LSpump",
         "name": "uinhim",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 279,
-        "mcPage": 374.3681471774132,
-        "mcChain": 374.3681471774132,
-        "mcDex": 376.48,
+        "chainAgeSec": 132,
+        "mcPage": 2249.7244400517584,
+        "mcChain": 2249.7244400517584,
+        "mcDex": 2248.85,
         "page": 2e-9,
         "chain": 2e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 9,
-        "pageV0": 6.20452954,
-        "chainV0": 6.20452954,
-        "pageVSol": 6.204529542,
-        "chainVSol": 6.204529542,
-        "priceSol": 5.777732034530646e-9,
-        "chainPrice": 5.777732034530646e-9,
+        "dexAgeSec": 37,
+        "pageV0": 37.376747497,
+        "chainV0": 37.376747497,
+        "pageVSol": 37.376747499,
+        "chainVSol": 37.376747499,
+        "priceSol": 3.486053211515857e-8,
+        "chainPrice": 3.486053211515857e-8,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -699,79 +530,25 @@
         }
       },
       {
-        "mint": "8yAkuYL3kkdL9JPG3sNxmrbTQymHatSqes6Y5Dugpump",
-        "name": "dogbaton",
+        "mint": "21an4YCZgJJf2o5WKx6Qdr4x2Uy6vjMmcNKcqwMSAtfk",
+        "name": "TTP",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 192,
-        "mcPage": 5331.6368059777315,
-        "mcChain": 5331.6368059777315,
-        "mcDex": 5361.67,
-        "page": 1e-9,
-        "chain": 1e-9,
+        "chainAgeSec": 156,
+        "mcPage": 1810.6762438826433,
+        "mcChain": 1810.6762438826433,
+        "mcDex": 1807.45,
+        "page": 0.052681809,
+        "chain": 0.052681809,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 9,
-        "pageV0": 87.755549252,
-        "chainV0": 87.755549252,
-        "pageVSol": 87.755549253,
-        "chainVSol": 87.755549253,
-        "priceSol": 8.22846948989541e-8,
-        "chainPrice": 8.22846948989541e-8,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "8PVJJZSpUi2vjuSa3yUNHJGKr4D8K3bUYxbGSkgTpump",
-        "name": "LOCKIN",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 115,
-        "mcPage": 462.20197322276124,
-        "mcChain": 462.20197322276124,
-        "mcDex": 464.81,
-        "page": 0.010054765,
-        "chain": 0.010054765,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 7,
-        "pageV0": 6.571589285000001,
-        "chainV0": 6.571589285000001,
-        "pageVSol": 6.58164405,
-        "chainVSol": 6.58164405,
-        "priceSol": 7.133296909063373e-9,
-        "chainPrice": 7.133296909063373e-9,
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        }
-      },
-      {
-        "mint": "9Yw99fs1aQW9sEtgaT7apHxGB4qXcbxiB1Xhkxphpump",
-        "name": "TDC",
-        "source": "backfill",
-        "liqSrc": "chain",
-        "chainAgeSec": 252,
-        "mcPage": 1811.602984104242,
-        "mcChain": 1811.602984104242,
-        "mcDex": 1807.55,
-        "page": 3e-8,
-        "chain": 3e-8,
-        "diff": 0,
-        "relErr": 0,
-        "dexAgeSec": 7,
+        "dexAgeSec": 35,
         "pageV0": 30,
         "chainV0": 30,
-        "pageVSol": 30.00000003,
-        "chainVSol": 30.00000003,
-        "priceSol": 2.7958993504193874e-8,
-        "chainPrice": 2.7958993504193874e-8,
+        "pageVSol": 30.052681809,
+        "chainVSol": 30.052681809,
+        "priceSol": 2.805727502723551e-8,
+        "chainPrice": 2.805727502723551e-8,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -780,25 +557,106 @@
         }
       },
       {
-        "mint": "Fb5d4RZQhwRYnTabaT4z2P7FMoeeUrtMv3Zsd9yEpump",
-        "name": "Grand",
+        "mint": "68Me1jZiv5eP8eNqwFbJvL7GkTjbDCQmtD1yFhMssU3W",
+        "name": "BabySwan",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 192,
-        "mcPage": 1855.5802992706883,
-        "mcChain": 1855.5802992706883,
-        "mcDex": 1866.03,
+        "chainAgeSec": 273,
+        "mcPage": 1420065.3652303843,
+        "mcChain": 1420065.3652303843,
+        "mcDex": null,
+        "page": 1.7e-8,
+        "chain": 1.7e-8,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 23610.910930365,
+        "chainV0": 23610.910930365,
+        "pageVSol": 23610.910930382,
+        "chainVSol": 23610.910930382,
+        "priceSol": 0.00002200457682235042,
+        "chainPrice": 0.00002200457682235042,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "FSxzN2YbFcYgVXvfZ8Lu9dsZpDrsG8x99kiYCPfEpump",
+        "name": "song",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 26,
+        "mcPage": 9.494851954091986,
+        "mcChain": 9.494851954091986,
+        "mcDex": 9.48,
+        "page": 5e-9,
+        "chain": 5e-9,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 0.191832497,
+        "chainV0": 0.191832497,
+        "pageVSol": 0.191832502,
+        "chainVSol": 0.191832502,
+        "priceSol": 1.4712717059102794e-10,
+        "chainPrice": 1.4712717059102794e-10,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "2CfVYdmiixVs1RXGSJi5gQaom7859fRbXWSiCYtUpump",
+        "name": "Pepe",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 270,
+        "mcPage": 868.7967517412566,
+        "mcChain": 868.7967517412566,
+        "mcDex": 867.25,
+        "page": 6e-9,
+        "chain": 6e-9,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 14.094944437999999,
+        "chainV0": 14.094944437999999,
+        "pageVSol": 14.094944444,
+        "chainVSol": 14.094944444,
+        "priceSol": 1.3462411896509748e-8,
+        "chainPrice": 1.3462411896509748e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "Ab9XV3qMU9K7uG4pUc6pRrUtyu9degcuA7FFGWwgpump",
+        "name": "SXSN",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 132,
+        "mcPage": 2432.4175993435824,
+        "mcChain": 2432.4175993435824,
+        "mcDex": 2431.48,
         "page": 1e-9,
         "chain": 1e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 7,
-        "pageV0": 30.561860082,
-        "chainV0": 30.561860082,
-        "pageVSol": 30.561860083,
-        "chainVSol": 30.561860083,
-        "priceSol": 2.863770814523788e-8,
-        "chainPrice": 2.863770814523788e-8,
+        "dexAgeSec": 35,
+        "pageV0": 40.410290107,
+        "chainV0": 40.410290107,
+        "pageVSol": 40.410290108,
+        "chainVSol": 40.410290108,
+        "priceSol": 3.769144804127346e-8,
+        "chainPrice": 3.769144804127346e-8,
         "init": {
           "sol": 0,
           "tok": 0,
@@ -807,126 +665,261 @@
         }
       },
       {
-        "mint": "D5iaEuDzjGgq7EDaZkq14DqV3UtDXWqNehR35a2Xpump",
-        "name": "beer",
+        "mint": "2QHcikYDdog8skDntjJC55c55nGfF4RLvFAai9kZpump",
+        "name": "PQPC",
         "source": "backfill",
         "liqSrc": "chain",
-        "chainAgeSec": 192,
-        "mcPage": 113.31461697702278,
-        "mcChain": 113.31461697702278,
-        "mcDex": 113.95,
-        "page": 0.007758775,
-        "chain": 0.007758775,
+        "chainAgeSec": 132,
+        "mcPage": 1281.8828270161976,
+        "mcChain": 1281.8828270161976,
+        "mcDex": 2916.04,
+        "page": 6e-9,
+        "chain": 6e-9,
         "diff": 0,
         "relErr": 0,
-        "dexAgeSec": 7,
-        "pageV0": 1.8847680109999998,
-        "chainV0": 1.8847680109999998,
-        "pageVSol": 1.892526786,
-        "chainVSol": 1.892526786,
-        "priceSol": 1.7488173003630338e-9,
-        "chainPrice": 1.7488173003630338e-9,
+        "dexAgeSec": 35,
+        "pageV0": 21.313400062,
+        "chainV0": 21.313400062,
+        "pageVSol": 21.313400068,
+        "chainVSol": 21.313400068,
+        "priceSol": 1.986337378191985e-8,
+        "chainPrice": 1.986337378191985e-8,
         "init": {
           "sol": 0,
           "tok": 0,
           "vSol": null,
           "vTok": null
+        }
+      },
+      {
+        "mint": "AVQttq5ttvkxXsZN8UN161JZ1AByBi3D8CYGKQnipump",
+        "name": "Ai",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 126,
+        "mcPage": 1.8816696624510265,
+        "mcChain": 1.8816696624510265,
+        "mcDex": 1.88,
+        "page": 0.007524494,
+        "chain": 0.007524494,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 0.039448693,
+        "chainV0": 0.039448693,
+        "pageVSol": 0.046973187,
+        "chainVSol": 0.046973187,
+        "priceSol": 2.9157351242752405e-11,
+        "chainPrice": 2.9157351242752405e-11,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "FZCCGL1niV22WJAfQvk2bLkoxPWyaAbVnrw7iUiepump",
+        "name": "COAL",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 7,
+        "mcPage": 0.48354421702863554,
+        "mcChain": 0.48354421702863554,
+        "mcDex": 0.48,
+        "page": 0.0024363,
+        "chain": 0.0024363,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 0.010070458,
+        "chainV0": 0.010070458,
+        "pageVSol": 0.012506758,
+        "chainVSol": 0.012506758,
+        "priceSol": 7.492743736400954e-12,
+        "chainPrice": 7.492743736400954e-12,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "baDxqJm72tgrpCEBiFkJ96C23fZgMVQEq5w9Fm3pump",
+        "name": "GROKSIE",
+        "source": "backfill",
+        "liqSrc": "chain",
+        "chainAgeSec": 131,
+        "mcPage": 1804.333644109105,
+        "mcChain": 1804.333644109105,
+        "mcDex": 1803.63,
+        "page": 2e-9,
+        "chain": 2e-9,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 35,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.000000002,
+        "chainVSol": 30.000000002,
+        "priceSol": 2.7958993478098787e-8,
+        "chainPrice": 2.7958993478098787e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        }
+      },
+      {
+        "mint": "zeuk4yJiSdQqG4wWJqHvEjEuesCL7WFr3Yihaoipump",
+        "name": "Google | Official Team",
+        "source": "live",
+        "liqSrc": "chain",
+        "chainAgeSec": 45,
+        "mcPage": 1828.0251862470823,
+        "mcChain": 1828.0251862470823,
+        "mcDex": 1827.32,
+        "page": 0.196313026,
+        "chain": 0.196313026,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 33,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.196313026,
+        "chainVSol": 30.196313026,
+        "priceSol": 2.832610500111695e-8,
+        "chainPrice": 2.832610500111695e-8,
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": 30,
+          "vTok": 1073000000
+        }
+      },
+      {
+        "mint": "5sZquEBBtBKWzMHPH6zj6td48T84UwvtHEVxBwMbpump",
+        "name": "The Ceiling",
+        "source": "live",
+        "liqSrc": "chain",
+        "chainAgeSec": 92,
+        "mcPage": 1804.333644109105,
+        "mcChain": 1804.333644109105,
+        "mcDex": 1803.63,
+        "page": 2e-9,
+        "chain": 2e-9,
+        "diff": 0,
+        "relErr": 0,
+        "dexAgeSec": 44,
+        "pageV0": 30,
+        "chainV0": 30,
+        "pageVSol": 30.000000002,
+        "chainVSol": 30.000000002,
+        "priceSol": 2.7958993478098787e-8,
+        "chainPrice": 2.7958993478098787e-8,
+        "init": {
+          "sol": 0.8,
+          "tok": 27870129.870129,
+          "vSol": 30.8,
+          "vTok": 1045129870.129871
         }
       }
     ]
   },
   "netBuy5": {
-    "compared": 106,
+    "compared": 92,
     "medianAbsErrSol": 0,
-    "within0_25Sol": 87,
+    "within0_25Sol": 88,
     "sample": [
       {
-        "mint": "ziCjAhwHh5we1xT2UMZ8chrJk5TReavZYpC1kRCpump",
-        "name": "DERP",
-        "page": 0,
-        "chain": -0.004516706999999999
-      },
-      {
-        "mint": "3exHArqFFsbYsvvbYcfpmGCjfKT6dSa1iwJ9uWXHpump",
-        "name": "lets pump",
+        "mint": "BBgVVHHbcWJbLc7LTthck7Hn9bMBoKxCwLowemhRpump",
+        "name": "THE KEY",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "AyfJAe7dxyurWSkvar4ZxYmAi5qxYFdh84nARUs8pump",
-        "name": "JUMP",
+        "mint": "97mFAPW85kBaJgYhWHQajpXyVjBHgRrvZbcgXajnpump",
+        "name": "TUESDOG",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "B26XzSH1pSJu98mWv5R7AYRP7j9821LgRRJmcod4pump",
-        "name": "PROMISED",
-        "page": 0,
-        "chain": -0.14070707800000004
-      },
-      {
-        "mint": "5rGgCZYC6qTzgXqost8fX2HJRMEET9fMuzR7v4m67MyE",
-        "name": "jobcat",
-        "page": 0,
-        "chain": 0.8489406
-      },
-      {
-        "mint": "FfdUcRHvnGgQAXpvEt61nQQYrxp5Vix44MTQCQcwpump",
-        "name": "Sudy",
-        "page": 0,
-        "chain": -0.00009921100000000183
-      },
-      {
-        "mint": "CTAJofRjQBCcZGc98sT55pWNPkTEhLtvPbgy8qTGpump",
-        "name": "QDAY",
+        "mint": "HEW3GFfbwKY8TH8Yqpvjve8pM1LRCfhTADr7t9z5pump",
+        "name": "kittylick",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "CNo9Hz5w33hGmBs7yoQojksMvcBkDbLaPTMcCEYEpump",
-        "name": "Warren",
-        "page": 0,
-        "chain": 0
-      },
-      {
-        "mint": "GRyktjgabAbByZQWWipx7U4eDqJ6XFjharxKBSsTFb9i",
-        "name": "UNC",
-        "page": 0,
-        "chain": 0
-      },
-      {
-        "mint": "72bau7X79mSykfFQnVxzN3XniL1sKboQmPqwSgnXpump",
+        "mint": "69BpsWkg7PAH6LPJZztZqwQnfpbpYmoFgdDUW3LSpump",
         "name": "uinhim",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "8yAkuYL3kkdL9JPG3sNxmrbTQymHatSqes6Y5Dugpump",
-        "name": "dogbaton",
+        "mint": "21an4YCZgJJf2o5WKx6Qdr4x2Uy6vjMmcNKcqwMSAtfk",
+        "name": "TTP",
+        "page": -0.022699488,
+        "chain": -0.022699487999999997
+      },
+      {
+        "mint": "68Me1jZiv5eP8eNqwFbJvL7GkTjbDCQmtD1yFhMssU3W",
+        "name": "BabySwan",
+        "page": 0,
+        "chain": -81.00918595099999
+      },
+      {
+        "mint": "FSxzN2YbFcYgVXvfZ8Lu9dsZpDrsG8x99kiYCPfEpump",
+        "name": "song",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "8PVJJZSpUi2vjuSa3yUNHJGKr4D8K3bUYxbGSkgTpump",
-        "name": "LOCKIN",
+        "mint": "2CfVYdmiixVs1RXGSJi5gQaom7859fRbXWSiCYtUpump",
+        "name": "Pepe",
+        "page": -0.010562994,
+        "chain": -0.010562994
+      },
+      {
+        "mint": "Ab9XV3qMU9K7uG4pUc6pRrUtyu9degcuA7FFGWwgpump",
+        "name": "SXSN",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "9Yw99fs1aQW9sEtgaT7apHxGB4qXcbxiB1Xhkxphpump",
-        "name": "TDC",
-        "page": 0,
-        "chain": -0.147220517
-      },
-      {
-        "mint": "Fb5d4RZQhwRYnTabaT4z2P7FMoeeUrtMv3Zsd9yEpump",
-        "name": "Grand",
+        "mint": "2QHcikYDdog8skDntjJC55c55nGfF4RLvFAai9kZpump",
+        "name": "PQPC",
         "page": 0,
         "chain": 0
       },
       {
-        "mint": "D5iaEuDzjGgq7EDaZkq14DqV3UtDXWqNehR35a2Xpump",
-        "name": "beer",
+        "mint": "AVQttq5ttvkxXsZN8UN161JZ1AByBi3D8CYGKQnipump",
+        "name": "Ai",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "FZCCGL1niV22WJAfQvk2bLkoxPWyaAbVnrw7iUiepump",
+        "name": "COAL",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "baDxqJm72tgrpCEBiFkJ96C23fZgMVQEq5w9Fm3pump",
+        "name": "GROKSIE",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "zeuk4yJiSdQqG4wWJqHvEjEuesCL7WFr3Yihaoipump",
+        "name": "Google | Official Team",
+        "page": 0,
+        "chain": 0
+      },
+      {
+        "mint": "5sZquEBBtBKWzMHPH6zj6td48T84UwvtHEVxBwMbpump",
+        "name": "The Ceiling",
         "page": 0,
         "chain": 0
       }
@@ -934,107 +927,106 @@
   },
   "dexscreener": {
     "compared": 90,
-    "mcMedianRelErr": 0.0056006172606649866,
+    "mcMedianRelErr": 0.0017831553397653194,
     "sample": [
       {
-        "mint": "ziCjAhwHh5we1xT2UMZ8chrJk5TReavZYpC1kRCpump",
-        "mcPage": 870.2265222844785,
-        "mcDex": 868.28,
+        "mint": "BBgVVHHbcWJbLc7LTthck7Hn9bMBoKxCwLowemhRpump",
+        "mcPage": 5423.179975178837,
+        "mcDex": 5421.08,
         "vol5Page": 0,
-        "vol5Dex": 0.29,
+        "vol5Dex": 0,
         "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 44
+      },
+      {
+        "mint": "97mFAPW85kBaJgYhWHQajpXyVjBHgRrvZbcgXajnpump",
+        "mcPage": 1235.2145875382582,
+        "mcDex": 1234.74,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 37
+      },
+      {
+        "mint": "HEW3GFfbwKY8TH8Yqpvjve8pM1LRCfhTADr7t9z5pump",
+        "mcPage": 276.5574992454352,
+        "mcDex": 276.45,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 37
+      },
+      {
+        "mint": "69BpsWkg7PAH6LPJZztZqwQnfpbpYmoFgdDUW3LSpump",
+        "mcPage": 2249.7244400517584,
+        "mcDex": 2248.85,
+        "vol5Page": 0,
+        "vol5Dex": 0,
+        "txPage": 0,
+        "txDex": 0,
+        "dexAgeSec": 37
+      },
+      {
+        "mint": "21an4YCZgJJf2o5WKx6Qdr4x2Uy6vjMmcNKcqwMSAtfk",
+        "mcPage": 1810.6762438826433,
+        "mcDex": 1807.45,
+        "vol5Page": 1.46491145808,
+        "vol5Dex": 1.46,
+        "txPage": 1,
         "txDex": 1,
-        "dexAgeSec": 12
+        "dexAgeSec": 35
       },
       {
-        "mint": "3exHArqFFsbYsvvbYcfpmGCjfKT6dSa1iwJ9uWXHpump",
-        "mcPage": 43.70080331690844,
-        "mcDex": 674.45,
+        "mint": "68Me1jZiv5eP8eNqwFbJvL7GkTjbDCQmtD1yFhMssU3W",
+        "mcPage": 1420065.3652303843,
         "vol5Page": 0,
         "vol5Dex": 0,
-        "txPage": 0,
-        "txDex": 0,
-        "dexAgeSec": 12
-      },
-      {
-        "mint": "AyfJAe7dxyurWSkvar4ZxYmAi5qxYFdh84nARUs8pump",
-        "mcPage": 319.73303096135953,
-        "mcDex": 321.53,
-        "vol5Page": 0,
-        "vol5Dex": 0,
-        "txPage": 0,
-        "txDex": 0,
-        "dexAgeSec": 12
-      },
-      {
-        "mint": "B26XzSH1pSJu98mWv5R7AYRP7j9821LgRRJmcod4pump",
-        "mcPage": 1872.629665093904,
-        "mcDex": 1868.44,
-        "vol5Page": 0,
-        "vol5Dex": 9.16,
-        "txPage": 0,
-        "txDex": 2,
-        "dexAgeSec": 12
-      },
-      {
-        "mint": "5rGgCZYC6qTzgXqost8fX2HJRMEET9fMuzR7v4m67MyE",
-        "mcPage": 2041.033391070405,
-        "mcDex": 2036.47,
-        "vol5Page": 0,
-        "vol5Dex": 72.81,
-        "txPage": 0,
-        "txDex": 2,
-        "dexAgeSec": 12
-      },
-      {
-        "mint": "FfdUcRHvnGgQAXpvEt61nQQYrxp5Vix44MTQCQcwpump",
-        "mcPage": 1819.826027071612,
-        "mcDex": 1815.75,
-        "vol5Page": 0,
-        "vol5Dex": 0,
-        "txPage": 0,
+        "txPage": 1,
         "txDex": 1,
-        "dexAgeSec": 12
+        "dexAgeSec": 35
       },
       {
-        "mint": "CTAJofRjQBCcZGc98sT55pWNPkTEhLtvPbgy8qTGpump",
-        "mcPage": 1811.6029868820317,
-        "mcDex": 1821.81,
+        "mint": "FSxzN2YbFcYgVXvfZ8Lu9dsZpDrsG8x99kiYCPfEpump",
+        "mcPage": 9.494851954091986,
+        "mcDex": 9.48,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 12
+        "dexAgeSec": 35
       },
       {
-        "mint": "CNo9Hz5w33hGmBs7yoQojksMvcBkDbLaPTMcCEYEpump",
-        "mcPage": 1811.6029834399862,
-        "mcDex": 1821.81,
+        "mint": "2CfVYdmiixVs1RXGSJi5gQaom7859fRbXWSiCYtUpump",
+        "mcPage": 868.7967517412566,
+        "mcDex": 867.25,
+        "vol5Page": 0.68168281779,
+        "vol5Dex": 0.68,
+        "txPage": 1,
+        "txDex": 1,
+        "dexAgeSec": 35
+      },
+      {
+        "mint": "Ab9XV3qMU9K7uG4pUc6pRrUtyu9degcuA7FFGWwgpump",
+        "mcPage": 2432.4175993435824,
+        "mcDex": 2431.48,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 12
+        "dexAgeSec": 35
       },
       {
-        "mint": "GRyktjgabAbByZQWWipx7U4eDqJ6XFjharxKBSsTFb9i",
-        "mcPage": 1811.6029827153448,
-        "mcDex": 1821.81,
+        "mint": "2QHcikYDdog8skDntjJC55c55nGfF4RLvFAai9kZpump",
+        "mcPage": 1281.8828270161976,
+        "mcDex": 2916.04,
         "vol5Page": 0,
         "vol5Dex": 0,
         "txPage": 0,
         "txDex": 0,
-        "dexAgeSec": 12
-      },
-      {
-        "mint": "72bau7X79mSykfFQnVxzN3XniL1sKboQmPqwSgnXpump",
-        "mcPage": 374.3681471774132,
-        "mcDex": 376.48,
-        "vol5Page": 0,
-        "vol5Dex": 0,
-        "txPage": 0,
-        "txDex": 0,
-        "dexAgeSec": 9
+        "dexAgeSec": 35
       }
     ]
   },
@@ -1059,21 +1051,21 @@
         "m": "getMultipleAccounts",
         "n": 5,
         "status": 200,
-        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":477414617},\"value\":[{\"data\":[\"F7f4N2DYrGCxibd8YqY"
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":477421569},\"value\":[{\"data\":[\"F7f4N2DYrGCYLLfc8pw"
       },
       {
         "u": "solana-rpc.publicnode.",
         "m": "getAccountInfo",
         "n": 1,
         "status": 200,
-        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":477414618},\"value\":{\"data\":[\"F7f4N2DYrGCxibd8YqYD"
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":{\"context\":{\"apiVersion\":\"4.5.0-rc.1\",\"slot\":477421570},\"value\":{\"data\":[\"F7f4N2DYrGCYLLfc8pwD"
       },
       {
         "u": "solana-rpc.publicnode.",
         "m": "getSignaturesForAddress",
         "n": 1,
         "status": 200,
-        "body": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796395893,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\""
+        "body": "{\"jsonrpc\":\"2.0\",\"result\":[{\"blockTime\":1796397054,\"confirmationStatus\":\"finalized\",\"err\":null,\"memo\":null,\"signature\":\""
       },
       {
         "u": "api.mainnet-beta.solan",
@@ -1112,56 +1104,16 @@
       }
     ],
     "errorKinds": {
-      "console: Failed to load resource: the server responded with a status of 404 (Not Found)": 1,
-      "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebS": 23,
+      "console: WebSocket connection to 'wss://pumpportal.fun/api/data' failed: Error during WebS": 21,
+      "console: Access to fetch at 'URL' from origin 'URL' has been blocked by CORS policy: No 'A": 2,
+      "console: Failed to load resource: net::ERR_FAILED": 2,
       "console: Failed to load resource: the server responded with a status of 403 ()": 7
     },
     "ppPools": {},
     "ppOtherSample": [],
     "missingDecoded": [
       {
-        "sig": "4c9HsH89rrqo9Sod",
-        "ix": [
-          "GetAccountDataSize",
-          "InitializeImmutableOwner",
-          "InitializeAccount3",
-          "RouteV2",
-          "TransferChecked",
-          "CreateV2"
-        ],
-        "events": [],
-        "create": null,
-        "programs": [
-          "11111111111111111111111111111111",
-          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
-          "7UkjsRbLRbEbSZpVZTYQxDnByNe9ycgv5QxNGPp3TgYP",
-          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-          "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
-          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
-        ]
-      },
-      {
-        "sig": "3oSX6ci1gyVR7qyQ",
-        "ix": [
-          "GetAccountDataSize",
-          "InitializeImmutableOwner",
-          "InitializeAccount3",
-          "Route",
-          "SwapV2",
-          "TransferChecked"
-        ],
-        "events": [],
-        "create": null,
-        "programs": [
-          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
-          "11111111111111111111111111111111",
-          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-          "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
-          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
-        ]
-      },
-      {
-        "sig": "21SPZtfnLeM5zNzQ",
+        "sig": "iVcFzQGcFH6AEtdB",
         "ix": [
           "CreatePool",
           "InitializeMint2",
@@ -1185,8 +1137,8 @@
     ],
     "curveOdd": [
       {
-        "mint": "ziCjAhwHh5we1xT2UMZ8chrJk5TReavZYpC1kRCpump",
-        "name": "DERP",
+        "mint": "BBgVVHHbcWJbLc7LTthck7Hn9bMBoKxCwLowemhRpump",
+        "name": "THE KEY",
         "init": {
           "sol": 0,
           "tok": 0,
@@ -1195,40 +1147,19 @@
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1027366859.540913,
-          "vSol": 13.798007397,
-          "realTok": 747466859.540913,
-          "realSol": 0.005848856,
-          "complete": false,
-          "len": 206,
-          "hex": "17b7f83760d8ac60b189b77c62a6030065e26c3603000000b1f1a430d1a70200183f5900000000000080c6a47e8d03000017d3520dd50602f443375974a13ca02dbbe08c2d61491d3bae6815a9f80426f40100000000000000000000000000000000000000000000000000000000000000000000000000000000000000ef34000000000000ffc2d803000000000000ac23fc0600000000000000000000000000",
-          "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
-        }
-      },
-      {
-        "mint": "3exHArqFFsbYsvvbYcfpmGCjfKT6dSa1iwJ9uWXHpump",
-        "name": "lets pump",
-        "init": {
-          "sol": 0,
-          "tok": 0,
-          "vSol": null,
-          "vTok": null
-        },
-        "phase": "curve",
-        "chain": {
-          "vTok": 1079550694.407521,
-          "vSol": 0.728099893,
-          "realTok": 799650694.407521,
+          "vTok": 1016991829.14268,
+          "vSol": 85.462612888,
+          "realTok": 737091829.14268,
           "realSol": 1e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac60613da87bd8d5030035ec652b0000000061a5952f47d7020001000000000000000080c6a47e8d030000bbaa1c37a8642ae2314802554ee6d2e749d18c1910be9174c9c6bd3f92f0f8110100c6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d610000000000000000000000000000000000005c290100000000000000b9d2ff0000000000000000000000000000",
+          "hex": "17b7f83760d8ac60982cb7dcf29c030098fbf7e5130000009894a490619e020001000000000000000080c6a47e8d03000050121f1616655d79334116d4447dc97e8695fc1c5e78b19837f673e33fc2c36e0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000e433580000000000fa4e1701000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "AyfJAe7dxyurWSkvar4ZxYmAi5qxYFdh84nARUs8pump",
-        "name": "JUMP",
+        "mint": "97mFAPW85kBaJgYhWHQajpXyVjBHgRrvZbcgXajnpump",
+        "name": "TUESDOG",
         "init": {
           "sol": 0,
           "tok": 0,
@@ -1237,18 +1168,39 @@
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1077202538.336268,
-          "vSol": 5.315490895,
-          "realTok": 797302538.336268,
+          "vTok": 1075091925.576558,
+          "vSol": 20.577504136,
+          "realTok": 795191925.576558,
           "realSol": 1e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac600c10a6c2b5d303004ff4d33c010000000c78937624d5020001000000000000000080c6a47e8d030000f231e39ef5b44c575fab3213aabd21691f4589cd0f95ccdda735d7fe6268bc0d0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
+          "hex": "17b7f83760d8ac606e2b5358cad1030088cb83ca040000006e93400c39d3020001000000000000000080c6a47e8d030000244833d27fb84352990094bc1eb8e385894885696d353013bf6c22ea700bfd5f0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "72bau7X79mSykfFQnVxzN3XniL1sKboQmPqwSgnXpump",
+        "mint": "HEW3GFfbwKY8TH8Yqpvjve8pM1LRCfhTADr7t9z5pump",
+        "name": "kittylick",
+        "init": {
+          "sol": 0,
+          "tok": 0,
+          "vSol": null,
+          "vTok": null
+        },
+        "phase": "curve",
+        "chain": {
+          "vTok": 1098693603.955454,
+          "vSol": 4.708328125,
+          "realTok": 818793603.955454,
+          "realSol": 1e-9,
+          "complete": false,
+          "len": 206,
+          "hex": "17b7f83760d8ac60fe12fb8941e70300bd62a31801000000fe7ae83db0e8020001000000000000000080c6a47e8d03000071952cd1bb3249ffabf8d3a370514e7dcc983ee83b2c9895e28aabc2f36d1e730100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ac23fc0600000000000000000000000000",
+          "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+        }
+      },
+      {
+        "mint": "69BpsWkg7PAH6LPJZztZqwQnfpbpYmoFgdDUW3LSpump",
         "name": "uinhim",
         "init": {
           "sol": 0,
@@ -1258,19 +1210,19 @@
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1073869384.201032,
-          "vSol": 6.204529542,
-          "realTok": 793969384.201032,
+          "vTok": 1072179488.698834,
+          "vSol": 37.376747499,
+          "realTok": 792279488.698834,
           "realSol": 2e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac6048332eb3add00300869bd17101000000489b1b671cd2020002000000000000000080c6a47e8d03000018db12e4ea9bc1aec52b578b51c49531659a4324fde34345273be336438ba81701000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000b7f81a00000000000000ac23fc0600000000000000000000000000",
+          "hex": "17b7f83760d8ac60d2318f3d24cf0300ebe7d3b308000000d2997cf192d0020002000000000000000080c6a47e8d0300008b29ce0101b2b4d8047d6a04db15bfd81721921ffc20fb60faa184f547cdb5220100000000000000000000000000000000000000000000000000000000000000000000000000000000000000665504000000000019b90d00000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "8yAkuYL3kkdL9JPG3sNxmrbTQymHatSqes6Y5Dugpump",
-        "name": "dogbaton",
+        "mint": "68Me1jZiv5eP8eNqwFbJvL7GkTjbDCQmtD1yFhMssU3W",
+        "name": "BabySwan",
         "init": {
           "sol": 0,
           "tok": 0,
@@ -1279,19 +1231,19 @@
         },
         "phase": "curve",
         "chain": {
-          "vTok": 1066486900.884352,
-          "vSol": 87.755549253,
-          "realTok": 786586900.884352,
-          "realSol": 1e-9,
+          "vTok": 1073000000,
+          "vSol": 23610.910930382,
+          "realTok": 793100000,
+          "realSol": 1.7e-8,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac608083e2d4f6c90300456aa36e1400000080ebcf8865cb020001000000000000000080c6a47e8d0300007e42fd58ac97acf42150e4d00faea10d9ca3c75f21af34dd3822e141a501866301000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f8c1400000000003d124100000000000000ac23fc0600000000000000000000000000",
+          "hex": "17b7f83760d8ac600010d847e3cf0300ce75f557791500000078c5fb51d1020011000000000000000080c6a47e8d0300001127bd664fe4714569f379edd9eaf61880557d95c82e508a13068d448ebbc0f80000188b74a571844664ea82f4d38a2b8dd9fc84f6334c14d2e3e769c983407be10f1e0000000000000000018ee8e1390b000000000000000000000001bd75f5577915000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       },
       {
-        "mint": "8PVJJZSpUi2vjuSa3yUNHJGKr4D8K3bUYxbGSkgTpump",
-        "name": "LOCKIN",
+        "mint": "FSxzN2YbFcYgVXvfZ8Lu9dsZpDrsG8x99kiYCPfEpump",
+        "name": "song",
         "init": {
           "sol": 0,
           "tok": 0,
@@ -1300,13 +1252,13 @@
         },
         "phase": "curve",
         "chain": {
-          "vTok": 922665092.159215,
-          "vSol": 6.58164405,
-          "realTok": 642765092.159215,
-          "realSol": 0.010054765,
+          "vTok": 1303855033.90968,
+          "vSol": 0.191832502,
+          "realTok": 1023955033.90968,
+          "realSol": 5e-9,
           "complete": false,
           "len": 206,
-          "hex": "17b7f83760d8ac60ef9610b52847030012eb4b8801000000effefd68974802006d6c9900000000000080c6a47e8d030000e02fe2ba2a8f3d5b2057636f5e5eafea928cddb5235563f4fbfe26b6fcbfd3fa01000000000000000000000000000000000000000000000000000000000000000000000000000000000000003f2b10000000000098333300000000000000ac23fc0600000000000000000000000000",
+          "hex": "17b7f83760d8ac60b0812268d9a10400b6216f0b00000000b0e90f1c48a3030005000000000000000080c6a47e8d030000cac3d822dd3b6f986ae34211e79b16536c006088c9a6517839981cf152b931c90100000000000000000000000000000000000000000000000000000000000000000000000000000000000000ce443d00000000006204c200000000000000ac23fc0600000000000000000000000000",
           "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
         }
       }
@@ -1316,12 +1268,12 @@
         "creates": {
           "status": "live",
           "url": "wss://solana-rpc.publicnode.com",
-          "upSince": 1796395514615,
-          "lastMsgAt": 1796396007884,
+          "upSince": 1796397068234,
+          "lastMsgAt": 1796397500891,
           "subs": 1,
           "wanted": 1,
-          "notes": 272,
-          "kb": 2375,
+          "notes": 232,
+          "kb": 1981,
           "reconnects": 0,
           "noAck": 0,
           "stale": 0,
@@ -1331,12 +1283,12 @@
         "creates2": {
           "status": "live",
           "url": "wss://solana-rpc.publicnode.com",
-          "upSince": 1796395515954,
-          "lastMsgAt": 1796396007881,
+          "upSince": 1796397069520,
+          "lastMsgAt": 1796397500892,
           "subs": 1,
           "wanted": 1,
-          "notes": 270,
-          "kb": 2357,
+          "notes": 232,
+          "kb": 1981,
           "reconnects": 0,
           "noAck": 0,
           "stale": 0,
@@ -1346,12 +1298,12 @@
         "curves": {
           "status": "live",
           "url": "wss://solana-rpc.publicnode.com",
-          "upSince": 1796395514957,
-          "lastMsgAt": 1796396008009,
+          "upSince": 1796397068565,
+          "lastMsgAt": 1796397500933,
           "subs": 1,
           "wanted": 1,
-          "notes": 38085,
-          "kb": 23657,
+          "notes": 27948,
+          "kb": 17359,
           "reconnects": 0,
           "noAck": 0,
           "stale": 0,
@@ -1359,71 +1311,63 @@
           "lastError": null
         },
         "trades": {
-          "conns": 2,
+          "shards": 2,
           "live": 2,
-          "upSince": 1796395871755,
-          "kb": 4,
-          "notes": 3,
-          "tx": 0,
-          "dupes": 0,
-          "reconnects": 72,
-          "noAck": 1,
+          "subs": 257,
+          "wanted": 258,
+          "kb": 136468,
+          "notes": 18717,
+          "reconnects": 0,
+          "noAck": 0,
+          "stale": 0,
           "rejected": 0,
-          "lagRestarts": 0,
-          "missRestarts": 0,
-          "maxSlot": null,
-          "each": [
-            {
-              "status": "live",
-              "got": 0,
-              "reconnects": 35
-            },
-            {
-              "status": "live",
-              "got": 0,
-              "reconnects": 37
-            }
-          ]
+          "moved": 0,
+          "rejectMoves": 0,
+          "missMoves": 1,
+          "rescued": 0,
+          "lastError": null
         }
       },
       "liveTrades": true,
-      "liveCreates": 253,
-      "curvesLiveSince": 1796395514957,
+      "liveCreates": 225,
+      "curvesLiveSince": 1796397068565,
       "tradeStream": {
-        "since": 1796395871755,
         "parked": 0,
-        "live": 0,
-        "filled": 1691,
-        "complete": 0
+        "live": 11752,
+        "filled": 401,
+        "curveOk": 7703,
+        "tail": 3,
+        "complete": 0.9996106929665196
       },
       "fill": {
         "status": "live",
-        "queued": 195,
-        "done": 36,
-        "failed": 7,
-        "txs": 1741,
-        "added": 1691
+        "queued": 1,
+        "done": 228,
+        "failed": 0,
+        "txs": 473,
+        "added": 401
       },
       "checks": {
-        "live": 0,
+        "live": 11752,
+        "curveOk": 7703,
         "breaks": 0,
-        "tail": 9668,
-        "repairs": 8910,
-        "gaps": 3
+        "tail": 3,
+        "repairs": 230,
+        "gaps": 0
       },
-      "trades": 1891,
+      "trades": 12321,
       "funding": {
         "status": "live",
-        "known": 2,
-        "queued": 116,
-        "done": 3,
+        "known": 248,
+        "queued": 217,
+        "done": 301,
         "errors": 0,
-        "calls": 8,
-        "funders": 1
+        "calls": 630,
+        "funders": 85
       },
       "limits": {
         "publicnode": {
-          "sent": 1947,
+          "sent": 1465,
           "limited": 0,
           "coolingMs": 0,
           "backoffMs": 0,
@@ -1431,7 +1375,7 @@
         },
         "gecko": {
           "sent": 28,
-          "limited": 0,
+          "limited": 2,
           "coolingMs": 0,
           "backoffMs": 0,
           "shared": true
@@ -1443,280 +1387,758 @@
       "ppPools": {},
       "ppOtherSample": [],
       "chain": "live",
-      "chainCreates": 256,
-      "chainRecovered": 1,
+      "chainCreates": 228,
+      "chainRecovered": 3,
       "curves": "live",
-      "curveReads": 169,
+      "curveReads": 109,
       "curveErrors": 0,
       "backfill": "done",
-      "backfilled": 68,
+      "backfilled": 37,
       "dex": "live",
-      "dexAt": 1796396007292,
+      "dexAt": 1796397470312,
       "gt": "live",
-      "gtAt": 1796396007859,
-      "solUsd": 64.795,
-      "coins": 322,
-      "startedAt": 1796395514000,
+      "gtAt": 1796397482877,
+      "solUsd": 64.535,
+      "coins": 265,
+      "startedAt": 1796397067573,
       "retainMin": 120
     }
   },
   "stream": {
     "trades": {
-      "conns": 2,
+      "shards": 2,
       "live": 2,
-      "upSince": 1796395871755,
-      "kb": 4,
-      "notes": 3,
-      "tx": 0,
-      "dupes": 0,
-      "reconnects": 72,
-      "noAck": 1,
+      "subs": 257,
+      "wanted": 258,
+      "kb": 136468,
+      "notes": 18717,
+      "reconnects": 0,
+      "noAck": 0,
+      "stale": 0,
       "rejected": 0,
-      "lagRestarts": 0,
-      "missRestarts": 0,
-      "maxSlot": null,
-      "each": [
-        {
-          "status": "live",
-          "got": 0,
-          "reconnects": 35
-        },
-        {
-          "status": "live",
-          "got": 0,
-          "reconnects": 37
-        }
-      ]
+      "moved": 0,
+      "rejectMoves": 0,
+      "missMoves": 1,
+      "rescued": 0,
+      "lastError": null
     },
     "tradeStream": {
-      "since": 1796395871755,
       "parked": 0,
-      "live": 0,
-      "filled": 1691,
-      "complete": 0
+      "live": 11752,
+      "filled": 401,
+      "curveOk": 7703,
+      "tail": 3,
+      "complete": 0.9996106929665196
     },
     "checks": {
-      "live": 0,
+      "live": 11752,
+      "curveOk": 7703,
       "breaks": 0,
-      "tail": 9668,
-      "repairs": 8910,
-      "gaps": 3
+      "tail": 3,
+      "repairs": 230,
+      "gaps": 0
     },
     "fill": {
       "status": "live",
-      "queued": 195,
-      "done": 36,
-      "failed": 7,
-      "txs": 1741,
-      "added": 1691
+      "queued": 1,
+      "done": 228,
+      "failed": 0,
+      "txs": 473,
+      "added": 401
     },
-    "notesPerSec": 0.006065838612297881,
-    "txPerSec": 0,
-    "kbPerSec": 0.008087784816397174,
+    "notesPerSec": 43.070359529463744,
+    "txPerSec": null,
+    "kbPerSec": 314.03140590195324,
     "pumpChain": {
       "sigs": 1000,
-      "failed": 775,
-      "perSec": 1000
+      "failed": 648,
+      "perSec": 500
     }
   },
   "tradeVsChain": {
-    "coins": 0,
-    "chainTx": 0,
-    "missing": 0,
-    "complete": null,
-    "perCoin": [],
-    "missDetail": []
+    "coins": 30,
+    "chainTx": 3847,
+    "missing": 18,
+    "complete": 0.9953210293735378,
+    "perCoin": [
+      {
+        "mint": "6b7WJjtfuPcRs1WSfLAmAS3m48gdnnmewdhJq1a7ewH3",
+        "name": "Puff The Magic Dragon",
+        "chainTx": 131,
+        "missing": 5,
+        "hold": false,
+        "txs5": 599,
+        "vol5": 0,
+        "org5": 0,
+        "orgPct": null,
+        "volSrc": "live"
+      },
+      {
+        "mint": "iVQaSm6RvQDkeh8UkJZQyTT52ZyfcnVP8YAQoSCpump",
+        "name": "WRAPPED TRUMP",
+        "chainTx": 386,
+        "missing": 0,
+        "hold": false,
+        "txs5": 390,
+        "vol5": 0,
+        "org5": 0,
+        "orgPct": null,
+        "volSrc": "live"
+      },
+      {
+        "mint": "BR3LGgEqvuQLtBZLqLmSPgwweGTUsB2w7rw56mM5neFB",
+        "name": "Puffcoin",
+        "chainTx": 0,
+        "missing": 0,
+        "hold": false,
+        "txs5": 389,
+        "vol5": 0,
+        "org5": 0,
+        "orgPct": null,
+        "volSrc": "live"
+      },
+      {
+        "mint": "7Q8sphzWyfPk8DuamNxeEYytrq5hXgHguMwLr3C4pump",
+        "name": "Legend Of Ponk",
+        "chainTx": 239,
+        "missing": 10,
+        "hold": false,
+        "txs5": 355,
+        "vol5": 11378.977753993116,
+        "org5": 7883.789051793915,
+        "orgPct": 0.6928380758128587,
+        "volSrc": "live"
+      },
+      {
+        "mint": "FoGppow9kPeLphT2Q3v9y9c2XUdsKMmp9PymK35Zpump",
+        "name": "🐸 Moon Frog",
+        "chainTx": 297,
+        "missing": 0,
+        "hold": false,
+        "txs5": 351,
+        "vol5": 6800.308555839617,
+        "org5": 1559.0498171756858,
+        "orgPct": 0.22926162899430286,
+        "volSrc": "live"
+      },
+      {
+        "mint": "J4dQnMY9ng43NvYovVAQBEEmMAyg9NtT8jNFoj3zVKrG",
+        "name": "Puffcoin",
+        "chainTx": 167,
+        "missing": 1,
+        "hold": false,
+        "txs5": 349,
+        "vol5": 0,
+        "org5": 0,
+        "orgPct": null,
+        "volSrc": "live"
+      },
+      {
+        "mint": "u9sCDBNUNBM66kDoNaMvUgMVhKdu1sU6ZiAsjmJpump",
+        "name": "Missed a Spot",
+        "chainTx": 240,
+        "missing": 0,
+        "hold": false,
+        "txs5": 308,
+        "vol5": 8221.93382079755,
+        "org5": 3819.994322384668,
+        "orgPct": 0.46461020067102876,
+        "volSrc": "live"
+      },
+      {
+        "mint": "BBrMBZZMdb9qGvqF3pZh8HXamtzzopQ3j37x54Q9pump",
+        "name": "song coin",
+        "chainTx": 275,
+        "missing": 0,
+        "hold": false,
+        "txs5": 280,
+        "vol5": 1191.1359604858892,
+        "org5": 55.99365367707498,
+        "orgPct": 0.047008616593385365,
+        "volSrc": "live"
+      },
+      {
+        "mint": "FLZ6MocYbTJaRPraucjsSDHUZ3iGd3jPaMMv5WQGpump",
+        "name": "GOLD EGG",
+        "chainTx": 224,
+        "missing": 1,
+        "hold": false,
+        "txs5": 227,
+        "vol5": 483.5663249513149,
+        "org5": 93.03846850401999,
+        "orgPct": 0.19240063607280147,
+        "volSrc": "live"
+      },
+      {
+        "mint": "8ZANGJqHiHw1tjXXBpMLL6RYQ4dshStMNCjfemWApump",
+        "name": "John Stockman",
+        "chainTx": 9,
+        "missing": 0,
+        "hold": false,
+        "txs5": 226,
+        "vol5": 7016.647096423557,
+        "org5": 4597.892078427629,
+        "orgPct": 0.6552833590236016,
+        "volSrc": "live"
+      },
+      {
+        "mint": "5uUeNzBpkiQnKpQAKG5nzctHbUm8F2LHyYBr8cRvpump",
+        "name": "FreakHouse",
+        "chainTx": 179,
+        "missing": 0,
+        "hold": false,
+        "txs5": 217,
+        "vol5": 492.40509656828,
+        "org5": 2.6337288501,
+        "orgPct": 0.005348703472923519,
+        "volSrc": "live"
+      },
+      {
+        "mint": "FXpU2NmA1yDHzWKUZFwVVc6tCKc8VynB7jpmLADXpump",
+        "name": "69%",
+        "chainTx": 158,
+        "missing": 0,
+        "hold": false,
+        "txs5": 160,
+        "vol5": 636.29893979065,
+        "org5": 583.6838687051701,
+        "orgPct": 0.9173107673214244,
+        "volSrc": "live"
+      },
+      {
+        "mint": "HFZ4S6Us3YNSdsXQDzxRrC5ynLz4jJedX6jyyVjspump",
+        "name": "LUCKY777",
+        "chainTx": 140,
+        "missing": 0,
+        "hold": false,
+        "txs5": 143,
+        "vol5": 999.4559981044195,
+        "org5": 92.61183491147499,
+        "orgPct": 0.09266224334750477,
+        "volSrc": "live"
+      },
+      {
+        "mint": "72keP49UpUxgAUXWrp7oMCibHeE9YF538higeQJ7pump",
+        "name": "song coin",
+        "chainTx": 111,
+        "missing": 0,
+        "hold": false,
+        "txs5": 142,
+        "vol5": 425.6816693501751,
+        "org5": 5.904541992864999,
+        "orgPct": 0.013870792232793545,
+        "volSrc": "live"
+      },
+      {
+        "mint": "C2S4uE8HFD1m4tWBQXnQiZMh7hjM91vh2aHs64VSpump",
+        "name": "Cloaked Fox",
+        "chainTx": 133,
+        "missing": 0,
+        "hold": false,
+        "txs5": 136,
+        "vol5": 232.57651919092,
+        "org5": 19.102044165709998,
+        "orgPct": 0.08213229878992771,
+        "volSrc": "live"
+      },
+      {
+        "mint": "3UznY44cAZUCew2BjvU6oKSu23SisgL7p7yskB7npump",
+        "name": "FRONTAL LOBSTER",
+        "chainTx": 90,
+        "missing": 0,
+        "hold": false,
+        "txs5": 136,
+        "vol5": 464.68145332225475,
+        "org5": 52.58112864409,
+        "orgPct": 0.11315521260459085,
+        "volSrc": "live"
+      },
+      {
+        "mint": "Bsw8ZkswT2Y7wn9ynSAM5XCcjW4DLHRY63Y9DVqJpump",
+        "name": "🐈‍⬛ Fomo Cat 🐈‍⬛",
+        "chainTx": 99,
+        "missing": 0,
+        "hold": false,
+        "txs5": 133,
+        "vol5": 1649.752614953855,
+        "org5": 733.07918386334,
+        "orgPct": 0.4443570370602775,
+        "volSrc": "live"
+      },
+      {
+        "mint": "38LVwhcuE3ydypU2V8Msj4Tkbhcr5HaA5H7vakU1pump",
+        "name": "FreakHouse",
+        "chainTx": 128,
+        "missing": 0,
+        "hold": false,
+        "txs5": 123,
+        "vol5": 482.1272271060249,
+        "org5": 33.845509755464995,
+        "orgPct": 0.0702003700529902,
+        "volSrc": "live"
+      },
+      {
+        "mint": "FK7rETTSLso3CcWzFvu3bFuJqzffhfz9KrL3Ruypump",
+        "name": "En-VID-eeyah",
+        "chainTx": 0,
+        "missing": 0,
+        "hold": false,
+        "txs5": 98,
+        "vol5": 5090.947284000414,
+        "org5": 2899.954964596874,
+        "orgPct": 0.5696297374185575,
+        "volSrc": "live"
+      },
+      {
+        "mint": "D8XS6XAhw7Tkf42jnSwZDH2pzivHNhDfi4C49p2Gpump",
+        "name": "GOLD EGG",
+        "chainTx": 94,
+        "missing": 0,
+        "hold": false,
+        "txs5": 97,
+        "vol5": 195.43934496965502,
+        "org5": 25.736866477299998,
+        "orgPct": 0.13168723258510737,
+        "volSrc": "live"
+      },
+      {
+        "mint": "FxA5M3NBFhiAgyoWTZTdnXgG7KWvstJse3adkbUPpump",
+        "name": "Check Engine Cat",
+        "chainTx": 92,
+        "missing": 0,
+        "hold": false,
+        "txs5": 95,
+        "vol5": 208.38786427179008,
+        "org5": 50.094392647795004,
+        "orgPct": 0.2403901629437468,
+        "volSrc": "live"
+      },
+      {
+        "mint": "Gvcv4Pbr7oXyB1taR5hcXVn5q8MrHfogKirEfgqWpump",
+        "name": "SHIT AINT FOR THE WEAK",
+        "chainTx": 91,
+        "missing": 1,
+        "hold": false,
+        "txs5": 93,
+        "vol5": 2571.221043977595,
+        "org5": 22.723290618955,
+        "orgPct": 0.00883754847611344,
+        "volSrc": "live"
+      },
+      {
+        "mint": "GJguGz3JCJ8ALznCS2jo6KAJrQQDDGJJ4NhXApKTpump",
+        "name": "CATECOIN",
+        "chainTx": 88,
+        "missing": 0,
+        "hold": false,
+        "txs5": 91,
+        "vol5": 282.40744318376505,
+        "org5": 5.636902699005,
+        "orgPct": 0.01996017752031067,
+        "volSrc": "live"
+      },
+      {
+        "mint": "HhXowoph4YL82fuY1G8LUCiSpQWcSBajeCfa7bUdpump",
+        "name": "Cloaked Fox",
+        "chainTx": 122,
+        "missing": 0,
+        "hold": false,
+        "txs5": 90,
+        "vol5": 224.58680204331495,
+        "org5": 0.53244937332,
+        "orgPct": 0.0023707954718430384,
+        "volSrc": "live"
+      },
+      {
+        "mint": "9vuyiedmpChrKTYTcQjUZR1LKUUeRxB1H577XBBQpump",
+        "name": "CATECOIN",
+        "chainTx": 79,
+        "missing": 0,
+        "hold": false,
+        "txs5": 83,
+        "vol5": 1127.2787679123956,
+        "org5": 213.135876336635,
+        "orgPct": 0.18907113520051544,
+        "volSrc": "live"
+      },
+      {
+        "mint": "DJ6Hwr8BxjfFq7qkac2kbm4gYJE6VvD5E7QgGy65pump",
+        "name": "POIS",
+        "chainTx": 46,
+        "missing": 0,
+        "hold": false,
+        "txs5": 80,
+        "vol5": 0,
+        "org5": 0,
+        "orgPct": null,
+        "volSrc": "live"
+      },
+      {
+        "mint": "9G4JLATccvJdiHRQhvmFUg5HxXwW2wpwmfPS25nLpump",
+        "name": "Bebeh ",
+        "chainTx": 71,
+        "missing": 0,
+        "hold": false,
+        "txs5": 77,
+        "vol5": 98.01906819375496,
+        "org5": 40.17172731043,
+        "orgPct": 0.40983584164483455,
+        "volSrc": "live"
+      },
+      {
+        "mint": "9VXKSASpMqbf4t1tiqAaitPT9Rf3UZ71UhVR9wspump",
+        "name": "YOU FEEL SO HOLY",
+        "chainTx": 70,
+        "missing": 0,
+        "hold": false,
+        "txs5": 76,
+        "vol5": 2131.885428983899,
+        "org5": 1446.2696830197656,
+        "orgPct": 0.6783993470554782,
+        "volSrc": "live"
+      },
+      {
+        "mint": "5YYJbs3JW78Jo4RFwVwexnBXTAhiQi57HTdeoSNrpump",
+        "name": "uinhim",
+        "chainTx": 55,
+        "missing": 0,
+        "hold": false,
+        "txs5": 75,
+        "vol5": 308.73521128796,
+        "org5": 220.61954073290005,
+        "orgPct": 0.7145914449230939,
+        "volSrc": "live"
+      },
+      {
+        "mint": "6zZ88LrWkAnbDaZGmWan91fqZsTGsMuS1jLkCXtjpump",
+        "name": "MANYWORLDS",
+        "chainTx": 33,
+        "missing": 0,
+        "hold": false,
+        "txs5": 73,
+        "vol5": 2062.1943459803047,
+        "org5": 799.0180985173299,
+        "orgPct": 0.3874601344314621,
+        "volSrc": "live"
+      }
+    ],
+    "missDetail": [
+      {
+        "sig": "44qAFn6frTTsuojasuQs",
+        "err": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      {
+        "sig": "4rsgWv1qXKVrpc9tyvHg",
+        "err": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      {
+        "sig": "WY2yhHjSHJLiZ61ZmPTK",
+        "coin": "Legend Of Ponk",
+        "slot": 477420499,
+        "ix": [],
+        "events": [],
+        "dataDiscs": [
+          "0500000000000000"
+        ],
+        "truncated": false,
+        "top": [
+          "ComputeBudget111111111111111111111111111111",
+          "DaYGrxN749W9FymEKFBvwMA26wW5vb2UuXEofTwFbR3Y"
+        ]
+      },
+      {
+        "sig": "5Qqw66vEnZ7XLM4Z7vPr",
+        "coin": "Legend Of Ponk",
+        "slot": 477420499,
+        "ix": [],
+        "events": [],
+        "dataDiscs": [
+          "0500000000000000"
+        ],
+        "truncated": false,
+        "top": [
+          "ComputeBudget111111111111111111111111111111",
+          "DaYGrxN749W9FymEKFBvwMA26wW5vb2UuXEofTwFbR3Y"
+        ]
+      },
+      {
+        "sig": "3VW4JpFd1hNgH6itbhSg",
+        "err": "Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: \"maxSupportedTransactionVersion\": 1"
+      },
+      {
+        "sig": "3RCtoUaiS4GgGtmTeQb5",
+        "coin": "GOLD EGG",
+        "slot": 477420888,
+        "ix": [
+          "SweepCreatorFee",
+          "SweepCreatorFee",
+          "CollectCreatorFeeV2",
+          "CollectCoinCreatorFee"
+        ],
+        "events": [],
+        "dataDiscs": [
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "7a027f010ebf0caf",
+          "e8f5c2eeeada3a59"
+        ],
+        "truncated": false,
+        "top": [
+          "ComputeBudget111111111111111111111111111111",
+          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        ]
+      },
+      {
+        "sig": "5vySQpR36ponF5QvH52h",
+        "coin": "SHIT AINT FOR THE WEAK",
+        "slot": 477420840,
+        "ix": [
+          "SweepCreatorFee",
+          "SweepCreatorFee",
+          "SweepCreatorFee",
+          "SweepCreatorFee",
+          "SweepCreatorFee",
+          "SweepCreatorFee"
+        ],
+        "events": [],
+        "dataDiscs": [
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "742b4dbd117a482b",
+          "7a027f010ebf0caf"
+        ],
+        "truncated": false,
+        "top": [
+          "ComputeBudget111111111111111111111111111111",
+          "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+        ]
+      }
+    ]
   },
   "realVolume": {
-    "curveCoins": 320,
+    "curveCoins": 258,
     "states": {
-      "value": 282,
-      "window": 13,
-      "approx": 25
+      "value": 256,
+      "approx": 1,
+      "pending": 1
     },
-    "totalSol5": 119.29574975999995,
-    "organicSol5": 0.014450227000000001,
-    "organicShare": 0.0001211294369587439,
+    "totalSol5": 1635.4799276390002,
+    "organicSol5": 625.0213276849998,
+    "organicShare": 0.382163863415486,
     "excludedByRuleSol": {
-      "dev": 119.28129953299994,
+      "dev": 271.005728044,
+      "launchBundle": 234.003670378,
+      "botChurn": 207.85407338999994,
+      "sharedRing": 203.86511348900004,
+      "atomicMulti": 49.11785045900001,
+      "fastRoundTrip": 24.572641021,
+      "roundTrip": 13.044988357000003,
+      "zeroRisk": 5.420846453,
+      "devFunded": 1.564444438,
+      "dust": 0.009243925,
       "atomic": 0,
-      "atomicMulti": 0,
-      "launchBundle": 0,
-      "devFunded": 0,
       "fundCluster": 0,
-      "sharedRing": 0,
       "sandwich": 0,
-      "fastRoundTrip": 0,
-      "repeatPairs": 0,
-      "zeroRisk": 0,
-      "roundTrip": 0,
-      "botChurn": 0,
-      "dust": 0
+      "repeatPairs": 0
     },
     "top": [
       {
-        "name": "Leansol",
-        "ageMin": 2,
-        "vol5": 642,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:9.91"
-        ]
-      },
-      {
-        "name": "Ash Candle",
-        "ageMin": 1,
-        "vol5": 591,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:9.12"
-        ]
-      },
-      {
-        "name": "Official Alon Cohen",
+        "name": "Legend Of Ponk",
         "ageMin": 4,
-        "vol5": 589,
-        "org5": 0,
-        "pct": 0,
+        "vol5": 11379,
+        "org5": 7884,
+        "pct": 69,
         "chg": null,
         "rules": [
-          "dev:9.09"
+          "launchBundle:44.27",
+          "dev:4.22",
+          "fastRoundTrip:2.96"
         ]
       },
       {
-        "name": "The Black Swan",
-        "ageMin": 5,
-        "vol5": 480,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:7.41"
-        ]
-      },
-      {
-        "name": "The Black Swan",
+        "name": "Missed a Spot",
         "ageMin": 4,
-        "vol5": 385,
-        "org5": 0,
-        "pct": 0,
+        "vol5": 8222,
+        "org5": 3820,
+        "pct": 46,
         "chg": null,
         "rules": [
-          "dev:5.94"
+          "launchBundle:49.47",
+          "atomicMulti:13.02",
+          "dev:3.30"
         ]
       },
       {
-        "name": "Anti Inu",
-        "ageMin": 4,
-        "vol5": 384,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:5.93"
-        ]
-      },
-      {
-        "name": "just a staple",
-        "ageMin": 4,
-        "vol5": 324,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:5.00"
-        ]
-      },
-      {
-        "name": "He Tryna Ignore It",
-        "ageMin": 0,
-        "vol5": 324,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:5.00"
-        ]
-      },
-      {
-        "name": "lsol",
+        "name": "John Stockman",
         "ageMin": 3,
-        "vol5": 320,
-        "org5": 0,
-        "pct": 0,
+        "vol5": 7017,
+        "org5": 4598,
+        "pct": 66,
         "chg": null,
         "rules": [
-          "dev:4.94"
+          "launchBundle:20.95",
+          "botChurn:6.38",
+          "fastRoundTrip:4.73"
         ]
       },
       {
-        "name": "Liquid Solana",
+        "name": "🐸 Moon Frog",
+        "ageMin": 3,
+        "vol5": 6800,
+        "org5": 1559,
+        "pct": 23,
+        "chg": null,
+        "rules": [
+          "sharedRing:74.74",
+          "dev:5.83",
+          "botChurn:0.65"
+        ]
+      },
+      {
+        "name": "En-VID-eeyah",
+        "ageMin": 1,
+        "vol5": 5091,
+        "org5": 2900,
+        "pct": 57,
+        "chg": null,
+        "rules": [
+          "dev:22.68",
+          "launchBundle:7.85",
+          "zeroRisk:2.43"
+        ]
+      },
+      {
+        "name": "The After Party",
         "ageMin": 2,
-        "vol5": 320,
-        "org5": 0,
-        "pct": 0,
+        "vol5": 3485,
+        "org5": 2528,
+        "pct": 73,
         "chg": null,
         "rules": [
-          "dev:4.94"
+          "dev:11.65",
+          "fastRoundTrip:1.79",
+          "launchBundle:0.99"
         ]
       },
       {
-        "name": "1 sol is only 60$ fuck",
+        "name": "GROK",
+        "ageMin": 3,
+        "vol5": 3468,
+        "org5": 40,
+        "pct": 1,
+        "chg": null,
+        "rules": [
+          "botChurn:47.47",
+          "dev:5.65"
+        ]
+      },
+      {
+        "name": "The Quantum Pokeball",
+        "ageMin": 5,
+        "vol5": 2796,
+        "org5": 1750,
+        "pct": 63,
+        "chg": null,
+        "rules": [
+          "launchBundle:7.50",
+          "dev:7.19",
+          "fastRoundTrip:1.53"
+        ]
+      },
+      {
+        "name": "SHIT AINT FOR THE WEAK",
         "ageMin": 4,
-        "vol5": 255,
+        "vol5": 2571,
+        "org5": 23,
+        "pct": 1,
+        "chg": null,
+        "rules": [
+          "sharedRing:33.04",
+          "dev:6.45"
+        ]
+      },
+      {
+        "name": "FIGHT",
+        "ageMin": 4,
+        "vol5": 2513,
         "org5": 0,
         "pct": 0,
         "chg": null,
         "rules": [
-          "dev:3.94"
+          "sharedRing:10.77",
+          "atomicMulti:9.55",
+          "dev:9.32"
         ]
       },
       {
-        "name": "Warren Currency",
-        "ageMin": 5,
-        "vol5": 224,
+        "name": "FIGHT",
+        "ageMin": 3,
+        "vol5": 2305,
+        "org5": 2,
+        "pct": 0,
+        "chg": null,
+        "rules": [
+          "sharedRing:12.77",
+          "launchBundle:8.25",
+          "dev:8.04"
+        ]
+      },
+      {
+        "name": "FIGHT",
+        "ageMin": 1,
+        "vol5": 2237,
         "org5": 0,
         "pct": 0,
         "chg": null,
         "rules": [
-          "dev:3.46"
+          "sharedRing:14.21",
+          "dev:6.94",
+          "launchBundle:6.88"
         ]
       },
       {
-        "name": "Aqua Splash",
+        "name": "MOONBYTE",
+        "ageMin": 4,
+        "vol5": 2190,
+        "org5": 625,
+        "pct": 29,
+        "chg": null,
+        "rules": [
+          "dev:21.26",
+          "launchBundle:2.54",
+          "fastRoundTrip:0.43"
+        ]
+      },
+      {
+        "name": "NO CENCEPTION OF EXITING",
+        "ageMin": 1,
+        "vol5": 2166,
+        "org5": 56,
+        "pct": 3,
+        "chg": null,
+        "rules": [
+          "botChurn:28.27",
+          "dev:4.43"
+        ]
+      },
+      {
+        "name": "YOU FEEL SO HOLY",
         "ageMin": 2,
-        "vol5": 224,
-        "org5": 0,
-        "pct": 0,
+        "vol5": 2132,
+        "org5": 1446,
+        "pct": 68,
         "chg": null,
         "rules": [
-          "dev:3.46"
-        ]
-      },
-      {
-        "name": "Hannukat",
-        "ageMin": 5,
-        "vol5": 194,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:3.00"
-        ]
-      },
-      {
-        "name": "Inu",
-        "ageMin": 2,
-        "vol5": 194,
-        "org5": 0,
-        "pct": 0,
-        "chg": null,
-        "rules": [
-          "dev:3.00"
+          "dev:5.53",
+          "botChurn:4.95",
+          "roundTrip:0.14"
         ]
       }
     ]
@@ -1724,21 +2146,21 @@
   "timeline": [
     {
       "minute": 1,
-      "coins": 93,
-      "curve": 92,
-      "amm": 1,
-      "withDex": 78,
+      "coins": 77,
+      "curve": 75,
+      "amm": 2,
+      "withDex": 50,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395572454,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397126834,
             "subs": 1,
             "wanted": 1,
-            "notes": 26,
-            "kb": 239,
+            "notes": 41,
+            "kb": 349,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1748,12 +2170,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395572456,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397126838,
             "subs": 1,
             "wanted": 1,
-            "notes": 24,
-            "kb": 221,
+            "notes": 41,
+            "kb": 349,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1763,12 +2185,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395574375,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397127896,
             "subs": 1,
             "wanted": 1,
-            "notes": 5902,
-            "kb": 3668,
+            "notes": 4250,
+            "kb": 2641,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1776,67 +2198,59 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
-            "live": 2,
-            "upSince": 1796395558729,
-            "kb": 0,
-            "notes": 2,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 8,
+            "shards": 1,
+            "live": 1,
+            "subs": 75,
+            "wanted": 75,
+            "kb": 16222,
+            "notes": 873,
+            "reconnects": 0,
             "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 4
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 4
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 0,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 25,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 40,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395558729,
           "parked": 0,
-          "live": 0,
-          "filled": 154,
-          "complete": 0
+          "live": 675,
+          "filled": 90,
+          "curveOk": 341,
+          "tail": 0,
+          "complete": 1
         },
         "fill": {
           "status": "live",
-          "queued": 17,
-          "done": 8,
+          "queued": 2,
+          "done": 37,
           "failed": 0,
-          "txs": 175,
-          "added": 154
+          "txs": 112,
+          "added": 90
         },
         "checks": {
-          "live": 0,
+          "live": 675,
+          "curveOk": 341,
           "breaks": 0,
-          "tail": 544,
-          "repairs": 342,
-          "gaps": 1
+          "tail": 0,
+          "repairs": 40,
+          "gaps": 0
         },
-        "trades": 175,
+        "trades": 798,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 19,
-          "done": 3,
+          "known": 19,
+          "queued": 80,
+          "done": 22,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 47,
+          "funders": 6
         },
         "limits": {
           "publicnode": {
@@ -1848,9 +2262,9 @@
           },
           "gecko": {
             "sent": 6,
-            "limited": 0,
-            "coolingMs": 0,
-            "backoffMs": 0,
+            "limited": 1,
+            "coolingMs": 20109,
+            "backoffMs": 30000,
             "shared": true
           }
         },
@@ -1860,40 +2274,40 @@
         "ppPools": {},
         "ppOtherSample": [],
         "chain": "live",
-        "chainCreates": 25,
+        "chainCreates": 38,
         "chainRecovered": 0,
         "curves": "live",
-        "curveReads": 66,
+        "curveReads": 36,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395573214,
-        "gt": "live",
-        "gtAt": 1796395564297,
-        "solUsd": 64.805,
-        "coins": 93,
-        "startedAt": 1796395514000,
+        "dexAt": 1796397127218,
+        "gt": "error: Failed to fetch",
+        "gtAt": null,
+        "solUsd": 64.5,
+        "coins": 77,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     },
     {
       "minute": 2,
-      "coins": 132,
-      "curve": 131,
-      "amm": 1,
-      "withDex": 111,
+      "coins": 123,
+      "curve": 121,
+      "amm": 2,
+      "withDex": 95,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395634364,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397183078,
             "subs": 1,
             "wanted": 1,
-            "notes": 71,
-            "kb": 639,
+            "notes": 88,
+            "kb": 743,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1903,12 +2317,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395634363,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397183084,
             "subs": 1,
             "wanted": 1,
-            "notes": 69,
-            "kb": 621,
+            "notes": 88,
+            "kb": 743,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1918,12 +2332,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395634427,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397188010,
             "subs": 1,
             "wanted": 1,
-            "notes": 11002,
-            "kb": 6835,
+            "notes": 8232,
+            "kb": 5115,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -1931,79 +2345,71 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
-            "live": 2,
-            "upSince": 1796395558729,
-            "kb": 1,
-            "notes": 2,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 16,
+            "shards": 1,
+            "live": 1,
+            "subs": 121,
+            "wanted": 121,
+            "kb": 24648,
+            "notes": 2088,
+            "reconnects": 0,
             "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 8
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 8
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 0,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 64,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 86,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395558729,
           "parked": 0,
-          "live": 0,
-          "filled": 379,
-          "complete": 0
+          "live": 1858,
+          "filled": 154,
+          "curveOk": 1055,
+          "tail": 0,
+          "complete": 1
         },
         "fill": {
           "status": "live",
-          "queued": 49,
-          "done": 12,
+          "queued": 0,
+          "done": 86,
           "failed": 0,
-          "txs": 401,
-          "added": 379
+          "txs": 173,
+          "added": 154
         },
         "checks": {
-          "live": 0,
+          "live": 1858,
+          "curveOk": 1055,
           "breaks": 0,
-          "tail": 1644,
-          "repairs": 1188,
-          "gaps": 1
+          "tail": 0,
+          "repairs": 86,
+          "gaps": 0
         },
-        "trades": 432,
+        "trades": 2088,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 34,
-          "done": 3,
+          "known": 49,
+          "queued": 89,
+          "done": 61,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 142,
+          "funders": 28
         },
         "limits": {
           "publicnode": {
-            "sent": 453,
+            "sent": 430,
             "limited": 0,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": false
           },
           "gecko": {
-            "sent": 9,
-            "limited": 0,
+            "sent": 8,
+            "limited": 1,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": true
@@ -2015,40 +2421,40 @@
         "ppPools": {},
         "ppOtherSample": [],
         "chain": "live",
-        "chainCreates": 63,
+        "chainCreates": 85,
         "chainRecovered": 0,
         "curves": "live",
-        "curveReads": 66,
+        "curveReads": 36,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395632384,
+        "dexAt": 1796397187413,
         "gt": "live",
-        "gtAt": 1796395624942,
-        "solUsd": 64.635,
-        "coins": 132,
-        "startedAt": 1796395514000,
+        "gtAt": 1796397168426,
+        "solUsd": 64.49,
+        "coins": 123,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     },
     {
       "minute": 3,
-      "coins": 164,
+      "coins": 165,
       "curve": 163,
-      "amm": 1,
+      "amm": 2,
       "withDex": 143,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395689356,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397259428,
             "subs": 1,
             "wanted": 1,
-            "notes": 105,
-            "kb": 943,
+            "notes": 132,
+            "kb": 1093,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2058,12 +2464,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395689361,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397259424,
             "subs": 1,
             "wanted": 1,
-            "notes": 103,
-            "kb": 925,
+            "notes": 132,
+            "kb": 1093,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2073,12 +2479,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395694539,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397259853,
             "subs": 1,
             "wanted": 1,
-            "notes": 15796,
-            "kb": 9814,
+            "notes": 13498,
+            "kb": 8387,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2086,71 +2492,63 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
+            "shards": 2,
             "live": 2,
-            "upSince": 1796395558729,
-            "kb": 2,
-            "notes": 2,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 26,
+            "subs": 162,
+            "wanted": 163,
+            "kb": 45718,
+            "notes": 4647,
+            "reconnects": 0,
             "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 13
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 13
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 0,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 96,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 127,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395558729,
-          "parked": 0,
-          "live": 0,
-          "filled": 607,
-          "complete": 0
+          "parked": 5,
+          "live": 4168,
+          "filled": 237,
+          "curveOk": 2515,
+          "tail": 0,
+          "complete": 1
         },
         "fill": {
           "status": "live",
-          "queued": 83,
-          "done": 14,
-          "failed": 1,
-          "txs": 629,
-          "added": 607
+          "queued": 3,
+          "done": 123,
+          "failed": 0,
+          "txs": 259,
+          "added": 237
         },
         "checks": {
-          "live": 0,
+          "live": 4168,
+          "curveOk": 2515,
           "breaks": 0,
-          "tail": 3199,
-          "repairs": 2633,
-          "gaps": 1
+          "tail": 0,
+          "repairs": 127,
+          "gaps": 0
         },
-        "trades": 688,
+        "trades": 4511,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 47,
-          "done": 3,
+          "known": 96,
+          "queued": 119,
+          "done": 116,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 249,
+          "funders": 44
         },
         "limits": {
           "publicnode": {
-            "sent": 693,
+            "sent": 674,
             "limited": 0,
             "coolingMs": 0,
             "backoffMs": 0,
@@ -2158,7 +2556,7 @@
           },
           "gecko": {
             "sent": 12,
-            "limited": 0,
+            "limited": 1,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": true
@@ -2170,40 +2568,40 @@
         "ppPools": {},
         "ppOtherSample": [],
         "chain": "live",
-        "chainCreates": 96,
-        "chainRecovered": 0,
+        "chainCreates": 123,
+        "chainRecovered": 1,
         "curves": "live",
-        "curveReads": 66,
+        "curveReads": 36,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395692682,
+        "dexAt": 1796397258174,
         "gt": "live",
-        "gtAt": 1796395685105,
-        "solUsd": 64.56,
-        "coins": 164,
-        "startedAt": 1796395514000,
+        "gtAt": 1796397248681,
+        "solUsd": 64.595,
+        "coins": 165,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     },
     {
       "minute": 4,
-      "coins": 205,
-      "curve": 204,
-      "amm": 1,
-      "withDex": 180,
+      "coins": 196,
+      "curve": 193,
+      "amm": 3,
+      "withDex": 174,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395765818,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397308255,
             "subs": 1,
             "wanted": 1,
-            "notes": 148,
-            "kb": 1314,
+            "notes": 162,
+            "kb": 1331,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2213,12 +2611,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395765819,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397308252,
             "subs": 1,
             "wanted": 1,
-            "notes": 146,
-            "kb": 1295,
+            "notes": 162,
+            "kb": 1331,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2228,12 +2626,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395766883,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397320114,
             "subs": 1,
             "wanted": 1,
-            "notes": 21410,
-            "kb": 13302,
+            "notes": 17175,
+            "kb": 10671,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2241,79 +2639,71 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
+            "shards": 2,
             "live": 2,
-            "upSince": 1796395558729,
-            "kb": 2,
-            "notes": 2,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 37,
+            "subs": 193,
+            "wanted": 193,
+            "kb": 61530,
+            "notes": 6682,
+            "reconnects": 0,
             "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 18
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 19
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 0,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 137,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 157,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395558729,
-          "parked": 0,
-          "live": 0,
-          "filled": 878,
-          "complete": 0
+          "parked": 3,
+          "live": 6185,
+          "filled": 309,
+          "curveOk": 3702,
+          "tail": 0,
+          "complete": 1
         },
         "fill": {
           "status": "live",
-          "queued": 109,
-          "done": 19,
-          "failed": 2,
-          "txs": 900,
-          "added": 878
+          "queued": 0,
+          "done": 159,
+          "failed": 0,
+          "txs": 348,
+          "added": 309
         },
         "checks": {
-          "live": 0,
+          "live": 6185,
+          "curveOk": 3702,
           "breaks": 0,
-          "tail": 5407,
-          "repairs": 4730,
-          "gaps": 1
+          "tail": 0,
+          "repairs": 159,
+          "gaps": 0
         },
-        "trades": 993,
+        "trades": 6614,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 69,
-          "done": 3,
+          "known": 119,
+          "queued": 172,
+          "done": 146,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 321,
+          "funders": 58
         },
         "limits": {
           "publicnode": {
-            "sent": 983,
+            "sent": 882,
             "limited": 0,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": false
           },
           "gecko": {
-            "sent": 16,
-            "limited": 0,
+            "sent": 15,
+            "limited": 1,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": true
@@ -2325,40 +2715,40 @@
         "ppPools": {},
         "ppOtherSample": [],
         "chain": "live",
-        "chainCreates": 135,
-        "chainRecovered": 0,
+        "chainCreates": 160,
+        "chainRecovered": 2,
         "curves": "live",
-        "curveReads": 66,
+        "curveReads": 36,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395766699,
+        "dexAt": 1796397318431,
         "gt": "live",
-        "gtAt": 1796395765321,
-        "solUsd": 64.67,
-        "coins": 205,
-        "startedAt": 1796395514000,
+        "gtAt": 1796397309408,
+        "solUsd": 64.56,
+        "coins": 196,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     },
     {
       "minute": 5,
-      "coins": 243,
-      "curve": 241,
-      "amm": 2,
-      "withDex": 217,
+      "coins": 219,
+      "curve": 214,
+      "amm": 5,
+      "withDex": 196,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395825406,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397378690,
             "subs": 1,
             "wanted": 1,
-            "notes": 188,
-            "kb": 1668,
+            "notes": 187,
+            "kb": 1555,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2368,12 +2758,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395825406,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397378690,
             "subs": 1,
             "wanted": 1,
-            "notes": 186,
-            "kb": 1650,
+            "notes": 187,
+            "kb": 1555,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2383,12 +2773,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395827038,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397380357,
             "subs": 1,
             "wanted": 1,
-            "notes": 26088,
-            "kb": 16209,
+            "notes": 20684,
+            "kb": 12850,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2396,79 +2786,71 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
+            "shards": 2,
             "live": 2,
-            "upSince": 1796395558729,
-            "kb": 2,
-            "notes": 2,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 46,
+            "subs": 214,
+            "wanted": 214,
+            "kb": 85422,
+            "notes": 14648,
+            "reconnects": 0,
             "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 23
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 23
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 1,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 175,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 180,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395558729,
-          "parked": 0,
-          "live": 0,
-          "filled": 1099,
-          "complete": 0
+          "parked": 1,
+          "live": 7985,
+          "filled": 338,
+          "curveOk": 4875,
+          "tail": 3,
+          "complete": 0.9993849938499385
         },
         "fill": {
           "status": "live",
-          "queued": 144,
-          "done": 23,
-          "failed": 3,
-          "txs": 1122,
-          "added": 1099
+          "queued": 1,
+          "done": 183,
+          "failed": 0,
+          "txs": 399,
+          "added": 338
         },
         "checks": {
-          "live": 0,
+          "live": 7985,
+          "curveOk": 4875,
           "breaks": 0,
-          "tail": 7283,
-          "repairs": 6516,
-          "gaps": 1
+          "tail": 3,
+          "repairs": 185,
+          "gaps": 0
         },
-        "trades": 1247,
+        "trades": 8460,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 81,
-          "done": 3,
+          "known": 156,
+          "queued": 203,
+          "done": 190,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 422,
+          "funders": 73
         },
         "limits": {
           "publicnode": {
-            "sent": 1223,
+            "sent": 1073,
             "limited": 0,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": false
           },
           "gecko": {
-            "sent": 19,
-            "limited": 0,
+            "sent": 20,
+            "limited": 1,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": true
@@ -2480,40 +2862,40 @@
         "ppPools": {},
         "ppOtherSample": [],
         "chain": "live",
-        "chainCreates": 174,
-        "chainRecovered": 0,
+        "chainCreates": 182,
+        "chainRecovered": 2,
         "curves": "live",
-        "curveReads": 75,
+        "curveReads": 55,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395824667,
+        "dexAt": 1796397365010,
         "gt": "live",
-        "gtAt": 1796395825542,
-        "solUsd": 64.5,
-        "coins": 243,
-        "startedAt": 1796395514000,
+        "gtAt": 1796397370483,
+        "solUsd": 64.255,
+        "coins": 219,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     },
     {
       "minute": 6,
-      "coins": 273,
-      "curve": 271,
-      "amm": 2,
-      "withDex": 249,
+      "coins": 241,
+      "curve": 234,
+      "amm": 7,
+      "withDex": 215,
       "status": {
         "live": {
           "creates": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395885441,
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397433703,
             "subs": 1,
             "wanted": 1,
-            "notes": 218,
-            "kb": 1907,
+            "notes": 208,
+            "kb": 1758,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2523,12 +2905,12 @@
           "creates2": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395885445,
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397433704,
             "subs": 1,
             "wanted": 1,
-            "notes": 216,
-            "kb": 1889,
+            "notes": 208,
+            "kb": 1758,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2538,12 +2920,12 @@
           "curves": {
             "status": "live",
             "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395887294,
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397440565,
             "subs": 1,
             "wanted": 1,
-            "notes": 29999,
-            "kb": 18638,
+            "notes": 24536,
+            "kb": 15241,
             "reconnects": 0,
             "noAck": 0,
             "stale": 0,
@@ -2551,67 +2933,206 @@
             "lastError": null
           },
           "trades": {
-            "conns": 2,
+            "shards": 2,
             "live": 2,
-            "upSince": 1796395871755,
-            "kb": 2,
-            "notes": 3,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 53,
-            "noAck": 1,
+            "subs": 234,
+            "wanted": 234,
+            "kb": 115195,
+            "notes": 16681,
+            "reconnects": 0,
+            "noAck": 0,
+            "stale": 0,
             "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 25
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 28
-              }
-            ]
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 1,
+            "rescued": 0,
+            "lastError": null
           }
         },
         "liveTrades": true,
-        "liveCreates": 204,
-        "curvesLiveSince": 1796395514957,
+        "liveCreates": 201,
+        "curvesLiveSince": 1796397068565,
         "tradeStream": {
-          "since": 1796395871755,
-          "parked": 0,
-          "live": 0,
-          "filled": 1285,
-          "complete": 0
+          "parked": 1,
+          "live": 9871,
+          "filled": 367,
+          "curveOk": 6286,
+          "tail": 3,
+          "complete": 0.9995229766258547
         },
         "fill": {
           "status": "live",
-          "queued": 163,
-          "done": 29,
-          "failed": 7,
-          "txs": 1326,
-          "added": 1285
+          "queued": 0,
+          "done": 206,
+          "failed": 0,
+          "txs": 433,
+          "added": 367
         },
         "checks": {
-          "live": 0,
+          "live": 9871,
+          "curveOk": 6286,
           "breaks": 0,
-          "tail": 8118,
-          "repairs": 7365,
-          "gaps": 3
+          "tail": 3,
+          "repairs": 207,
+          "gaps": 0
         },
-        "trades": 1453,
+        "trades": 10390,
         "funding": {
           "status": "live",
-          "known": 2,
-          "queued": 106,
-          "done": 3,
+          "known": 203,
+          "queued": 211,
+          "done": 246,
           "errors": 0,
-          "calls": 8,
-          "funders": 1
+          "calls": 525,
+          "funders": 82
+        },
+        "limits": {
+          "publicnode": {
+            "sent": 1258,
+            "limited": 0,
+            "coolingMs": 0,
+            "backoffMs": 0,
+            "shared": false
+          },
+          "gecko": {
+            "sent": 26,
+            "limited": 2,
+            "coolingMs": 21921,
+            "backoffMs": 30000,
+            "shared": true
+          }
+        },
+        "curveFixed": 0,
+        "pumpportal": "reconnecting",
+        "ppLastMsgAt": null,
+        "ppPools": {},
+        "ppOtherSample": [],
+        "chain": "live",
+        "chainCreates": 205,
+        "chainRecovered": 3,
+        "curves": "live",
+        "curveReads": 71,
+        "curveErrors": 0,
+        "backfill": "done",
+        "backfilled": 37,
+        "dex": "live",
+        "dexAt": 1796397428483,
+        "gt": "error: Failed to fetch",
+        "gtAt": 1796397422065,
+        "solUsd": 64.45,
+        "coins": 241,
+        "startedAt": 1796397067573,
+        "retainMin": 120
+      }
+    },
+    {
+      "minute": 7,
+      "coins": 264,
+      "curve": 257,
+      "amm": 7,
+      "withDex": 240,
+      "status": {
+        "live": {
+          "creates": {
+            "status": "live",
+            "url": "wss://solana-rpc.publicnode.com",
+            "upSince": 1796397068234,
+            "lastMsgAt": 1796397498492,
+            "subs": 1,
+            "wanted": 1,
+            "notes": 231,
+            "kb": 1973,
+            "reconnects": 0,
+            "noAck": 0,
+            "stale": 0,
+            "rejected": 0,
+            "lastError": null
+          },
+          "creates2": {
+            "status": "live",
+            "url": "wss://solana-rpc.publicnode.com",
+            "upSince": 1796397069520,
+            "lastMsgAt": 1796397498492,
+            "subs": 1,
+            "wanted": 1,
+            "notes": 231,
+            "kb": 1973,
+            "reconnects": 0,
+            "noAck": 0,
+            "stale": 0,
+            "rejected": 0,
+            "lastError": null
+          },
+          "curves": {
+            "status": "live",
+            "url": "wss://solana-rpc.publicnode.com",
+            "upSince": 1796397068565,
+            "lastMsgAt": 1796397500754,
+            "subs": 1,
+            "wanted": 1,
+            "notes": 27944,
+            "kb": 17357,
+            "reconnects": 0,
+            "noAck": 0,
+            "stale": 0,
+            "rejected": 0,
+            "lastError": null
+          },
+          "trades": {
+            "shards": 2,
+            "live": 2,
+            "subs": 257,
+            "wanted": 257,
+            "kb": 136425,
+            "notes": 18714,
+            "reconnects": 0,
+            "noAck": 0,
+            "stale": 0,
+            "rejected": 0,
+            "moved": 0,
+            "rejectMoves": 0,
+            "missMoves": 1,
+            "rescued": 0,
+            "lastError": null
+          }
+        },
+        "liveTrades": true,
+        "liveCreates": 224,
+        "curvesLiveSince": 1796397068565,
+        "tradeStream": {
+          "parked": 0,
+          "live": 11749,
+          "filled": 401,
+          "curveOk": 7701,
+          "tail": 3,
+          "complete": 0.9996105919003115
+        },
+        "fill": {
+          "status": "live",
+          "queued": 1,
+          "done": 228,
+          "failed": 0,
+          "txs": 473,
+          "added": 401
+        },
+        "checks": {
+          "live": 11749,
+          "curveOk": 7701,
+          "breaks": 0,
+          "tail": 3,
+          "repairs": 230,
+          "gaps": 0
+        },
+        "trades": 12317,
+        "funding": {
+          "status": "live",
+          "known": 248,
+          "queued": 217,
+          "done": 301,
+          "errors": 0,
+          "calls": 629,
+          "funders": 85
         },
         "limits": {
           "publicnode": {
@@ -2622,163 +3143,8 @@
             "shared": false
           },
           "gecko": {
-            "sent": 22,
-            "limited": 0,
-            "coolingMs": 0,
-            "backoffMs": 0,
-            "shared": true
-          }
-        },
-        "curveFixed": 0,
-        "pumpportal": "reconnecting",
-        "ppLastMsgAt": null,
-        "ppPools": {},
-        "ppOtherSample": [],
-        "chain": "live",
-        "chainCreates": 204,
-        "chainRecovered": 1,
-        "curves": "live",
-        "curveReads": 123,
-        "curveErrors": 0,
-        "backfill": "done",
-        "backfilled": 68,
-        "dex": "live",
-        "dexAt": 1796395884934,
-        "gt": "live",
-        "gtAt": 1796395886577,
-        "solUsd": 64.525,
-        "coins": 273,
-        "startedAt": 1796395514000,
-        "retainMin": 120
-      }
-    },
-    {
-      "minute": 7,
-      "coins": 294,
-      "curve": 292,
-      "amm": 2,
-      "withDex": 282,
-      "status": {
-        "live": {
-          "creates": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796395938241,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 241,
-            "kb": 2108,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "creates2": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796395938242,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 239,
-            "kb": 2089,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "curves": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796395947513,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 33786,
-            "kb": 20990,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "trades": {
-            "conns": 2,
-            "live": 2,
-            "upSince": 1796395871755,
-            "kb": 3,
-            "notes": 3,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 62,
-            "noAck": 1,
-            "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 30
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 32
-              }
-            ]
-          }
-        },
-        "liveTrades": true,
-        "liveCreates": 225,
-        "curvesLiveSince": 1796395514957,
-        "tradeStream": {
-          "since": 1796395871755,
-          "parked": 0,
-          "live": 0,
-          "filled": 1486,
-          "complete": 0
-        },
-        "fill": {
-          "status": "live",
-          "queued": 181,
-          "done": 33,
-          "failed": 7,
-          "txs": 1535,
-          "added": 1486
-        },
-        "checks": {
-          "live": 0,
-          "breaks": 0,
-          "tail": 8651,
-          "repairs": 7894,
-          "gaps": 3
-        },
-        "trades": 1668,
-        "funding": {
-          "status": "live",
-          "known": 2,
-          "queued": 112,
-          "done": 3,
-          "errors": 0,
-          "calls": 8,
-          "funders": 1
-        },
-        "limits": {
-          "publicnode": {
-            "sent": 1705,
-            "limited": 0,
-            "coolingMs": 0,
-            "backoffMs": 0,
-            "shared": false
-          },
-          "gecko": {
-            "sent": 24,
-            "limited": 0,
+            "sent": 28,
+            "limited": 2,
             "coolingMs": 0,
             "backoffMs": 0,
             "shared": true
@@ -2791,174 +3157,19 @@
         "ppOtherSample": [],
         "chain": "live",
         "chainCreates": 228,
-        "chainRecovered": 1,
+        "chainRecovered": 3,
         "curves": "live",
-        "curveReads": 143,
+        "curveReads": 109,
         "curveErrors": 0,
         "backfill": "done",
-        "backfilled": 68,
+        "backfilled": 37,
         "dex": "live",
-        "dexAt": 1796395945238,
+        "dexAt": 1796397470312,
         "gt": "live",
-        "gtAt": 1796395927259,
-        "solUsd": 64.92,
-        "coins": 294,
-        "startedAt": 1796395514000,
-        "retainMin": 120
-      }
-    },
-    {
-      "minute": 8,
-      "coins": 321,
-      "curve": 319,
-      "amm": 2,
-      "withDex": 303,
-      "status": {
-        "live": {
-          "creates": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514615,
-            "lastMsgAt": 1796396006691,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 271,
-            "kb": 2365,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "creates2": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395515954,
-            "lastMsgAt": 1796396006691,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 269,
-            "kb": 2347,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "curves": {
-            "status": "live",
-            "url": "wss://solana-rpc.publicnode.com",
-            "upSince": 1796395514957,
-            "lastMsgAt": 1796396007513,
-            "subs": 1,
-            "wanted": 1,
-            "notes": 38051,
-            "kb": 23636,
-            "reconnects": 0,
-            "noAck": 0,
-            "stale": 0,
-            "rejected": 0,
-            "lastError": null
-          },
-          "trades": {
-            "conns": 2,
-            "live": 1,
-            "upSince": 1796395871755,
-            "kb": 4,
-            "notes": 3,
-            "tx": 0,
-            "dupes": 0,
-            "reconnects": 72,
-            "noAck": 1,
-            "rejected": 0,
-            "lagRestarts": 0,
-            "missRestarts": 0,
-            "maxSlot": null,
-            "each": [
-              {
-                "status": "connecting",
-                "got": 0,
-                "reconnects": 35
-              },
-              {
-                "status": "live",
-                "got": 0,
-                "reconnects": 37
-              }
-            ]
-          }
-        },
-        "liveTrades": true,
-        "liveCreates": 252,
-        "curvesLiveSince": 1796395514957,
-        "tradeStream": {
-          "since": 1796395871755,
-          "parked": 0,
-          "live": 0,
-          "filled": 1691,
-          "complete": 0
-        },
-        "fill": {
-          "status": "live",
-          "queued": 195,
-          "done": 36,
-          "failed": 7,
-          "txs": 1741,
-          "added": 1691
-        },
-        "checks": {
-          "live": 0,
-          "breaks": 0,
-          "tail": 9668,
-          "repairs": 8910,
-          "gaps": 3
-        },
-        "trades": 1890,
-        "funding": {
-          "status": "live",
-          "known": 2,
-          "queued": 116,
-          "done": 3,
-          "errors": 0,
-          "calls": 8,
-          "funders": 1
-        },
-        "limits": {
-          "publicnode": {
-            "sent": 1946,
-            "limited": 0,
-            "coolingMs": 0,
-            "backoffMs": 0,
-            "shared": false
-          },
-          "gecko": {
-            "sent": 27,
-            "limited": 0,
-            "coolingMs": 0,
-            "backoffMs": 0,
-            "shared": true
-          }
-        },
-        "curveFixed": 0,
-        "pumpportal": "reconnecting",
-        "ppLastMsgAt": null,
-        "ppPools": {},
-        "ppOtherSample": [],
-        "chain": "live",
-        "chainCreates": 256,
-        "chainRecovered": 1,
-        "curves": "live",
-        "curveReads": 168,
-        "curveErrors": 0,
-        "backfill": "done",
-        "backfilled": 68,
-        "dex": "live",
-        "dexAt": 1796396007292,
-        "gt": "live",
-        "gtAt": 1796395987640,
-        "solUsd": 64.795,
-        "coins": 321,
-        "startedAt": 1796395514000,
+        "gtAt": 1796397482877,
+        "solUsd": 64.535,
+        "coins": 264,
+        "startedAt": 1796397067573,
         "retainMin": 120
       }
     }
