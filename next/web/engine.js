@@ -37,7 +37,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   let namesSavedAt = Date.now();
   let feed = null;
   // تغطية الصفقات من بث البرنامج: متى يكتمل سجل كل عملة، والفائت يُجلب، ونسبة الاكتمال
-  const sync = new StreamCoverage({ tracker, fill, onMiss: () => feed?.noteMiss() });
+  const sync = new StreamCoverage({ tracker, fill, onMiss: () => feed?.noteMiss(), streamSlot: () => feed?.maxSlot ?? null, readCurves: (coins) => curves.readMany(coins) });
   const cover = (coin) => sync.cover(coin);
 
   if (live && globalThis.WebSocket) {

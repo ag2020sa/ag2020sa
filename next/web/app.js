@@ -36,13 +36,23 @@ import { createEngine } from './engine.js';
     window: ['قريباً', 'سجل صفقاتها مكتمل منذ أقل من 5 دقائق؛ يظهر عند اكتمال نافذة كاملة'],
     amm: ['—', 'بعد التخرج: صفقات PumpSwap غير مغطاة'],
   };
-  // الفوليوم الحقيقي 5د: بعد استبعاد الصفقات المشبوهة، ونسبته من الفوليوم الكلي
+  // الفوليوم الحقيقي 5د: بعد استبعاد الصفقات المشبوهة، وتغيّره عن الـ5 دقائق السابقة (▲/▼)، ونسبته من الفوليوم الكلي
+  function orgChg(m) {
+    const c = m.orgChg;
+    if (c === 'new') return ` <span class="num orgc up" title="لم يكن فيه فوليوم حقيقي في الـ5 دقائق السابقة">▲ جديد</span>`;
+    if (!isNum(c)) return '';
+    const v = Math.round(c * 100);
+    const cls = v > 0 ? 'up' : v < 0 ? 'down' : 'mute';
+    const txt = Math.abs(v) >= 1000 ? (v / 100).toFixed(0) + '×' : Math.abs(v) + '%';
+    return ` <span class="num orgc ${cls}" title="التغيّر عن الـ5 دقائق السابقة (${isNum(m.orgPrev5) ? '$' + Math.round(m.orgPrev5).toLocaleString('en-US') : '—'})">${v > 0 ? '▲' : v < 0 ? '▼' : '='}${txt}</span>`;
+  }
   function orgCell(r) {
     const m = r.m;
     if (isNum(m.orgVol5)) {
       const p = isNum(m.orgPct) ? Math.round(m.orgPct * 100) : null;
       const cls = p == null ? '' : p >= 80 ? 'up' : p < 50 ? 'down' : 'warn';
-      return `${usd(m.orgVol5)}${p == null ? '' : ` <span class="num orgp ${cls}" title="نسبة الفوليوم غير المصنف كمشبوه">${p}%</span>`}`;
+      const ap = m.orgApprox ? '<span class="mute" title="تُجلب صفقات فاتت البث؛ الرقم تقريبي حتى يكتمل">≈</span>' : '';
+      return `${ap}${usd(m.orgVol5)}${orgChg(m)}${p == null ? '' : ` <span class="num orgp ${cls}" title="نسبة الفوليوم غير المصنف كمشبوه من الفوليوم الكلي">${p}%</span>`}`;
     }
     const w = ORG_WHY[m.orgWhy] || ['—', ''];
     return `<span class="mute" title="${esc(w[1])}">${w[0]}</span>`;
@@ -95,7 +105,7 @@ import { createEngine } from './engine.js';
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
     { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: volCell((r) => usd(r.m.vol5)) },
-    { id: 'org', ar: 'الفوليوم الحقيقي 5د', en: getKey() ? 'Real Volume' : 'يحتاج مفتاح Helius', key: (r) => r.m.orgVol5, cell: orgCell },
+    { id: 'org', ar: 'الفوليوم الحقيقي 5د', en: 'Real Volume · ▲▼ عن السابقة', key: (r) => r.m.orgVol5, cell: orgCell },
     { id: 'acc', ar: 'التسارع', en: 'V5 / V prev5', key: (r) => r.m.acc === 'new' ? Infinity : r.m.acc, cell: (r) => acc(r.m.acc) },
     { id: 'net', ar: 'صافي الشراء 5د', en: 'Net Buy', key: (r) => r.m.netBuy, cell: (r) => r.m.netBuy == null ? NA : `<span class="${r.m.netBuy > 0 ? 'up' : r.m.netBuy < 0 ? 'down' : ''}">${usd(r.m.netBuy)}</span>` },
     { id: 'nbr', ar: 'نسبة صافي الشراء', en: 'Net Buy Ratio', key: (r) => r.m.netBuyRatio, cell: (r) => pct(r.m.netBuyRatio, true) },
@@ -188,7 +198,7 @@ import { createEngine } from './engine.js';
     $('#status').innerHTML = [
       `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
-      `<button type="button" class="pill keybtn" title="بث واحد مجاني لكل صفقات pump.fun من العقدة العامة (${tr.live ?? 0} من ${tr.conns ?? 0} اتصال حي). النسبة = الصفقات التي وصلت من البث مباشرة (${ts.live ?? 0}) من كل الصفقات المعروفة (${(ts.live || 0) + (ts.filled || 0)})؛ أي صفقة تفوته تُكتشف من تسلسل احتياطي المنحنى وتُجلب من البلوكتشين تلقائياً. اضغط لمفتاح Helius الاختياري"><i class="dot ${trDot}"></i>الصفقات ${pct}</button>`,
+      `<button type="button" class="pill keybtn" title="بث واحد مجاني لكل صفقات pump.fun من العقدة العامة (${tr.live ?? 0} من ${tr.conns ?? 0} اتصال حي). النسبة = الصفقات التي وصلت من البث مباشرة (${ts.live ?? 0}) من كل الصفقات المعروفة (${(ts.live || 0) + (ts.filled || 0)})؛ أي صفقة تفوته تُكتشف من تسلسل احتياطي المنحنى وتُجلب من البلوكتشين تلقائياً. إعادات الاتصال ${tr.reconnects ?? 0} · جلب في الانتظار ${s.fill?.queued ?? 0} · انقطاعات كاملة ${s.checks?.gaps ?? 0}. اضغط لمفتاح Helius الاختياري"><i class="dot ${trDot}"></i>الصفقات ${pct}</button>`,
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
