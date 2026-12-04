@@ -80,7 +80,7 @@ export class TradeFill {
     if (job.includeSig && !coin.devSeen && !list.some((s) => s.signature === job.includeSig)) list.unshift({ signature: job.includeSig });
     for (const s of list) {
       if (coin.seenSigs?.has(s.signature)) continue;
-      const tx = await this.rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+      const tx = await this.rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
       if (!tx) throw new Error('tx not available yet');
       this.txs++;
       for (const ev of decodeLogs(tx.meta?.logMessages)) {
