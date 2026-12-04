@@ -1,0 +1,235 @@
+{
+  "seconds": 150.4,
+  "activeCurves": 50,
+  "cap": {
+    "sent": 50,
+    "acked": 36,
+    "errors": 0,
+    "firstNoAck": 8,
+    "lastAckIdx": 48
+  },
+  "delivery": [
+    {
+      "conn": "CAP",
+      "commitment": "processed",
+      "subs": 50,
+      "acked": 36,
+      "expected": 1028,
+      "got": 401,
+      "coinsWithAll": 5,
+      "coinsWithNone": 20,
+      "coinsActive": 31,
+      "pct": 39
+    }
+  ],
+  "conns": [
+    {
+      "name": "CUR",
+      "opened": true,
+      "closes": [],
+      "sent": 1,
+      "acked": 1,
+      "err": 0,
+      "notes": 10486,
+      "kb": 6512.1,
+      "ackMedMs": 35,
+      "ackMaxMs": 35
+    },
+    {
+      "name": "CAP",
+      "opened": true,
+      "closes": [],
+      "sent": 50,
+      "acked": 36,
+      "err": 0,
+      "notes": 7510,
+      "kb": 18458.1,
+      "ackMedMs": 42,
+      "ackMaxMs": 5463
+    },
+    {
+      "name": "P0",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.4,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P1",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.5,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P2",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.6,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P3",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.7,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P4",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.8,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P5",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 84.9,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P6",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 85.1,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P7",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 85.2,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P8",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 85.3,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    },
+    {
+      "name": "P9",
+      "opened": true,
+      "closes": [
+        {
+          "atSec": 85.4,
+          "code": 1013
+        }
+      ],
+      "sent": 0,
+      "acked": 0,
+      "err": 0,
+      "notes": 0,
+      "kb": 0.1,
+      "ackMedMs": null,
+      "ackMaxMs": null
+    }
+  ],
+  "log": [
+    "20.1s active curves after 20s 50",
+    "24.4s subscribed 0 curves on 10 conns",
+    "84.4s P0 closed 1013",
+    "84.5s P1 closed 1013",
+    "84.6s P2 closed 1013",
+    "84.7s P3 closed 1013",
+    "84.8s P4 closed 1013",
+    "84.9s P5 closed 1013",
+    "85.1s P6 closed 1013",
+    "85.2s P7 closed 1013",
+    "85.3s P8 closed 1013",
+    "85.4s P9 closed 1013"
+  ]
+}
