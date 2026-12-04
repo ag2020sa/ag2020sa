@@ -46,15 +46,16 @@
         pnEmit('curves', { context: { slot }, value: { pubkey: FX.kneepads.expect.curve, account: { data: [curveB64(rs), 'base64'] } } });
         if (n % 10 === 0) { window.__simStats.skipped++; return; } // كل عاشر صفقة تفوت البث: تُكتشف بتسلسل الاحتياطي وتُجلب
         window.__simStats.sent++;
-        pnEmit('prog', { context: { slot }, value: { signature: 'SIMTRADE' + n, err: null, logs: logs(tradeB64(amt, buy, rs)) } });
-        pnEmit('prog', { context: { slot }, value: { signature: 'SIMFAIL' + n, err: { InstructionError: [0, 'x'] }, logs: [] } });
+        const kind = 'coin:' + FX.kneepads.expect.curve;
+        pnEmit(kind, { context: { slot }, value: { signature: 'SIMTRADE' + n, err: null, logs: logs(tradeB64(amt, buy, rs)) } });
+        pnEmit(kind, { context: { slot }, value: { signature: 'SIMFAIL' + n, err: { InstructionError: [0, 'x'] }, logs: [] } });
       }, 700);
     }, 4000);
   }
   class FakeWS {
     constructor(url) {
       this.url = url; this.readyState = 0; this.subs = new Map();
-      if (String(url).includes('publicnode') && FX) { this.pn = true; pn.push(this); setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
+      if ((String(url).includes('publicnode') || String(url).includes('helius')) && FX) { this.pn = true; pn.push(this); setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
       // بقية مزودات البث غير محاكاة: اتصال صامت (لا تأكيد للاشتراكات) فتعمل الصفحة بمصادرها الاحتياطية
       if (!String(url).includes('pumpportal')) { setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
       setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.loop(); }, 60);
@@ -63,10 +64,11 @@
       if (!this.pn) return;
       let m; try { m = JSON.parse(raw); } catch { return; }
       const mention = m.params?.[0]?.mentions?.[0];
-      const kind = m.method === 'programSubscribe' ? 'curves' : m.method === 'logsSubscribe' && mention === PUMP ? 'prog' : m.method === 'logsSubscribe' && mention === MINT_AUTH ? 'creates' : null;
+      const kind = m.method === 'programSubscribe' ? 'curves' : m.method === 'logsSubscribe' && mention === PUMP ? 'prog'
+        : m.method === 'logsSubscribe' && mention === MINT_AUTH ? 'creates' : m.method === 'logsSubscribe' && mention ? 'coin:' + mention : null;
       if (!kind) return;
       const sid = ++subSeq; this.subs.set(sid, kind);
-      setTimeout(() => { this.emit({ jsonrpc: '2.0', id: m.id, result: sid }); if (kind === 'prog') startSim(); }, 30);
+      setTimeout(() => { this.emit({ jsonrpc: '2.0', id: m.id, result: sid }); if (kind === 'creates') startSim(); }, 30);
     }
     close() { this.readyState = 3; const i = pn.indexOf(this); if (i >= 0) pn.splice(i, 1); }
     emit(o) { this.onmessage && this.onmessage({ data: JSON.stringify(o) }); }

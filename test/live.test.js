@@ -109,57 +109,68 @@ test('المتتبع: قراءة حساب أقدم لا تكتب فوق احتي
   assert.equal(tr.coinByCurve('C'), coin);
 });
 
-test('بث الصفقات: اشتراك واحد على البرنامج كله على اتصالين، والمكرر يُحذف، والفاشلة تُتجاهل، والإطلاق يُلتقط منه', async () => {
+test('بث الصفقات: اشتراك لكل عملة، وتأكيده يُبلَغ، والانقطاع يُبلَغ بالعملات المتأثرة', async () => {
   FakeWS.all = [];
-  const created = [], txs = [], ups = [], gaps = [];
-  const feed = new LiveFeed({ WS: FakeWS, tradeConns: 2, onCreate: (c) => created.push(c), onTx: (evs, sig) => txs.push([sig, evs.length]),
-    onTradeUp: (t) => ups.push(t), onTradeGap: (from, last) => gaps.push(last) });
+  const acks = [], gaps = [], trades = [];
+  const feed = new LiveFeed({ WS: FakeWS, perShard: 2, maxShards: 2,
+    onTradeAck: (curve, mint) => acks.push(mint), onTradeGap: (metas) => gaps.push(metas.map((x) => x.mint)), onTrade: (mint, evs) => trades.push([mint, evs.length]) });
   feed.start();
-  await tick(2100); // الاتصال الثاني يبدأ بعد ثانيتين
-  const tws = FakeWS.all.filter((w) => w.sent.some((m) => m.method === 'logsSubscribe' && m.params[0].mentions?.[0] === PUMP));
-  assert.equal(tws.length, 2);
-  for (const w of tws) assert.deepEqual(w.sent.find((m) => m.method === 'logsSubscribe').params, [{ mentions: [PUMP] }, { commitment: 'confirmed' }]);
-  const ack = (w, id) => w.reply({ jsonrpc: '2.0', id: w.sent.find((m) => m.method === 'logsSubscribe').id, result: id });
-  ack(tws[0], 70); ack(tws[1], 71);
-  assert.equal(ups.length, 1); // حي مرة واحدة (أول اتصال)
-  const note = (w, sub, sig, logs, err = null) => w.reply({ jsonrpc: '2.0', method: 'logsNotification', params: { subscription: sub, result: { context: { slot: 500 }, value: { signature: sig, err, logs } } } });
-  const createLogs = logsOf(fx.kneepads.create, fx.kneepads.trade);
-  note(tws[0], 70, fx.kneepads.createSig, createLogs);
-  note(tws[1], 71, fx.kneepads.createSig, createLogs); // نفس المعاملة من الاتصال الآخر
-  note(tws[0], 70, 'FAILED', [], { x: 1 });
-  note(tws[1], 71, 'T2', logsOf(fx.kneepads.trade));
-  assert.equal(created.length, 1);
-  assert.equal(created[0].mint, fx.kneepads.expect.mint);
-  assert.deepEqual(txs, [[fx.kneepads.createSig, 2], ['T2', 1]]);
-  const st = feed.status().trades;
-  assert.equal(st.conns, 2); assert.equal(st.live, 2); assert.equal(st.dupes, 1); assert.equal(st.tx, 2);
-  // انقطاع اتصال واحد: لا فجوة (الآخر يغطي). انقطاع الاثنين: فجوة واحدة تبدأ من آخر رسالة
-  tws[0].onclose?.();
-  assert.equal(gaps.length, 0);
-  tws[1].onclose?.();
+  for (const i of [1, 2, 3, 4, 5]) feed.watchTrades('Curve' + i, 'Mint' + i);
+  assert.equal(feed.shards.length, 2);
+  assert.equal(feed.isWatched('Curve5'), false); // الحد الأقصى للاشتراكات
+  await tick();
+  const sh0 = feed.shards[0].ws;
+  const reqs = sh0.sent.filter((m) => m.method === 'logsSubscribe');
+  assert.equal(reqs.length, 2);
+  reqs.forEach((r, i) => sh0.reply({ jsonrpc: '2.0', id: r.id, result: 50 + i }));
+  assert.equal(acks.length, 2);
+  assert.equal(feed.tradeLive(reqs[0].params[0].mentions[0]), true);
+  sh0.reply({ jsonrpc: '2.0', method: 'logsNotification', params: { subscription: 50, result: { context: { slot: 9 }, value: { signature: 'T1', err: null, logs: logsOf(fx.kneepads.trade) } } } });
+  sh0.reply({ jsonrpc: '2.0', method: 'logsNotification', params: { subscription: 50, result: { context: { slot: 9 }, value: { signature: 'T2', err: { x: 1 }, logs: [] } } } }); // فاشلة: تُتجاهل
+  assert.equal(trades.length, 1);
+  assert.equal(feed.slotFor(reqs[0].params[0].mentions[0]), 9);
+  sh0.onclose?.();
   assert.equal(gaps.length, 1);
-  assert.ok(gaps[0] > 0);
+  assert.equal(gaps[0].length, 2);
+  feed.unwatchTrades('Curve1');
+  assert.equal(feed.isWatched('Curve1'), false);
   feed.stop();
 });
 
-test('بث الصفقات: الاتصال الذي يوصل أقل بوضوح من الآخر يُعاد اتصاله', async () => {
+test('بث الصفقات: الاشتراك المرفوض ينتقل لاتصال آخر بدل أن يبقى معلقاً بلا صفقات', async () => {
+  FakeWS.all = [];
+  const feed = new LiveFeed({ WS: FakeWS, perShard: 2, maxShards: 2 });
+  feed.start();
+  feed.watchTrades('CurveA', 'MintA'); feed.watchTrades('CurveB', 'MintB'); feed.watchTrades('CurveC', 'MintC');
+  await tick();
+  const s0 = feed.shards[0], ws0 = s0.ws;
+  const rA = ws0.sent.find((m) => m.method === 'logsSubscribe' && m.params[0].mentions[0] === 'CurveA');
+  ws0.reply({ jsonrpc: '2.0', id: rA.id, error: { code: -32000, message: 'limit' } });
+  assert.notEqual(feed.shardOf.get('CurveA'), s0); // نُقل
+  assert.equal(feed.isWatched('CurveA'), true);
+  assert.equal(feed.status().trades.rejectMoves, 1);
+  feed.stop();
+});
+
+test('بث الصفقات: عملة فاتتها صفقتان يُعاد اشتراكها على اتصال آخر، واتصال معطل 20 ثانية تُنقل عملاته', async () => {
   FakeWS.all = [];
   let now = 1_000_000;
-  const feed = new LiveFeed({ WS: FakeWS, tradeConns: 2, now: () => now });
+  const feed = new LiveFeed({ WS: FakeWS, perShard: 3, maxShards: 2, now: () => now });
   feed.start();
-  await tick(2100);
-  const tws = FakeWS.all.filter((w) => w.sent.some((m) => m.method === 'logsSubscribe' && m.params[0].mentions?.[0] === PUMP));
-  tws.forEach((w, i) => w.reply({ jsonrpc: '2.0', id: w.sent.find((m) => m.method === 'logsSubscribe').id, result: 80 + i }));
-  feed.win.at = now; for (const c of feed.tch) c.upSince = now - 1000;
-  for (let k = 0; k < 300; k++) {
-    const v = { context: { slot: 1 }, value: { signature: 'S' + k, err: null, logs: [] } };
-    tws[0].reply({ jsonrpc: '2.0', method: 'logsNotification', params: { subscription: 80, result: v } });
-    if (k % 2) tws[1].reply({ jsonrpc: '2.0', method: 'logsNotification', params: { subscription: 81, result: v } }); // نصف المعاملات فقط
-  }
-  now += 31_000;
-  feed.checkLag();
-  assert.equal(feed.lagRestarts, 1);
-  assert.equal(feed.tch[1].status, 'lag');
-  assert.notEqual(feed.tch[0].status, 'lag');
+  for (const i of [1, 2, 3, 4]) feed.watchTrades('C' + i, 'M' + i); // 3 على الأول وواحدة على الثاني
+  await tick();
+  const [s0, s1] = feed.shards;
+  for (const sh of [s0, s1]) for (const r of sh.ws.sent.filter((m) => m.method === 'logsSubscribe')) sh.ws.reply({ jsonrpc: '2.0', id: r.id, result: r.id + 100 });
+  s0.lastMsgAt = Date.now();
+  feed.noteMiss('C1'); assert.equal(feed.shardOf.get('C1'), s0);
+  now += 1000; feed.noteMiss('C1');
+  assert.equal(feed.shardOf.get('C1'), s1); // أُعيد على الاتصال الآخر
+  assert.equal(feed.status().trades.missMoves, 1);
+  // الاتصال الأول ينقطع ولا يعود 20 ثانية: عملاته تُنقل للثاني (بقدر سعته)
+  s0.restart('test'); s0.retry = () => {}; // لا يعيد الاتصال
+  s0.downSince = now - 21_000;
+  feed.rescue();
+  assert.ok(feed.status().trades.rescued >= 1);
+  assert.ok([...feed.shardOf.values()].filter((x) => x === s1).length <= 3);
   feed.stop();
 });

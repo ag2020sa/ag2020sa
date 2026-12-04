@@ -19,60 +19,99 @@ import { StreamCoverage } from '../src/core/coverage.js';
 // العقدة العامة فقط: api.mainnet-beta.solana.com ترفض طلبات المتصفح (403) فكانت تضيف أخطاء بلا فائدة
 const RPCS = ['https://solana-rpc.publicnode.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
-// بث الصفقات: اشتراك واحد على برنامج pump.fun كله (مثل ما تعمل المشاريع: بث للبرنامج لا لكل عملة)، مجاني من العقدة العامة.
-// كل معاملة لكل العملات تصل بحدثها الكامل، فلا سقف لعدد العملات ولا عملة تعلق على اشتراك معطوب.
-// وأي صفقة تفوته تُكتشف من تغيّر احتياطي منحناها (بث المنحنيات) وتُجلب من البلوكتشين تلقائياً.
+const IDLE_UNWATCH_MS = 10 * 60_000; // عملة بلا أي نشاط 10 دقائق: نوقف بث صفقاتها، ويعود تلقائياً عند أول تغيّر في منحناها
+// بث صفقات كل عملة يحتاج مزوداً موثوقاً. قياسات 4 ديسمبر على بيانات حقيقية:
+//  - بث برنامج pump.fun كله من العقدة العامة: يُقبل ولا يصل منه شيء (صفر في 8 دقائق)، وحجمه ~ألف معاملة/ث أغلبها فاشلة.
+//  - الاشتراك لكل عملة على العقدة العامة: 39% فقط (20 من 31 عملة نشطة لم يصلها شيء رغم تأكيد الاشتراك).
+// لذلك يعمل البث لكل عملة بمفتاح Helius المجاني (يُحفظ في متصفح المستخدم فقط)، مع إصلاح ذاتي وفحص اكتمال.
+const heliusWs = (key) => `wss://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(key)}`;
 
 export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, live = true, tradeKey = '' } = {}) {
+  const TRADES = !!tradeKey;
   const tracker = new Tracker({ retainMs: retainMin * 60_000 });
-  tracker.tradesOn = true; // بث الصفقات مجاني للجميع (لا يحتاج مفتاحاً)
+  tracker.tradesOn = TRADES;
   const knownSigs = new Set();
-  // جلب ما فات: العقدة العامة أولاً (مجانية)، ومفتاح Helius (إن وُجد) احتياط فقط إذا رفضت
+  // جلب ما فات: العقدة العامة أولاً (مجانية)، وHelius احتياط فقط إذا رفضت (يستهلك من رصيد المفتاح)
   const fill = new TradeFill({ tracker, rpcUrls: tradeKey ? [rpcUrls[0], `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(tradeKey)}`] : rpcUrls });
   // مصدر تمويل المحافظ المؤثرة (لكشف العناقيد): من العقدة العامة المجانية فقط، بمعدل محدود، ومحفوظ في المتصفح
-  const funding = new FundingResolver({ rpcUrls: [rpcUrls[0]] });
-  tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w);
+  const funding = TRADES ? new FundingResolver({ rpcUrls: [rpcUrls[0]] }) : null;
+  if (funding) { tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w); }
   // سجل الرموز محفوظ في المتصفح: يكشف النسخ المقلدة حتى لو ظهرت الأصلية في جلسة سابقة
   try { tracker.names = new NameRegistry({ store: globalThis.localStorage }); } catch {}
   let namesSavedAt = Date.now();
   let feed = null;
-  // تغطية الصفقات من بث البرنامج: متى يكتمل سجل كل عملة، والفائت يُجلب، ونسبة الاكتمال
-  const sync = new StreamCoverage({ tracker, fill, onMiss: () => feed?.noteMiss(), streamSlot: () => feed?.maxSlot ?? null, readCurves: (coins) => curves.readMany(coins) });
-  const cover = (coin) => sync.cover(coin);
+  let curves = null;
+  // تغطية صفقات كل عملة: متى يكتمل سجلها، والفائت يُجلب في الخلفية، والانقطاع يُحسم بالاحتياطي، ونسبة الاكتمال
+  const sync = new StreamCoverage({ tracker, fill,
+    live: (coin) => !!feed?.tradeLive(coin.curve), slotFor: (coin) => feed?.slotFor(coin.curve) ?? null,
+    onMiss: (coin) => feed?.noteMiss(coin.curve), readCurves: (coins) => curves.readMany(coins) });
+
+  function watch(coin) {
+    if (!coin) return coin;
+    sync.added(coin);
+    if (feed && TRADES && coin.curve && coin.phase === 'curve') feed.watchTrades(coin.curve, coin.mint);
+    return coin;
+  }
 
   if (live && globalThis.WebSocket) {
     feed = new LiveFeed({
-      urls: wsUrls, trades: true, tradeConns: 2,
-      onCreate: (c) => { knownSigs.add(c.sig); cover(tracker.addCreate(c, 'live')); },
+      urls: wsUrls, trades: TRADES, tradeUrls: TRADES ? [heliusWs(tradeKey)] : null,
+      perShard: 150, maxShards: 3, // الخطة المجانية: 5 اتصالات متزامنة (3 للصفقات)
+      onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'live')); },
       onCurve: (curve, a, slot) => {
         const coin = tracker.coinByCurve(curve);
         if (!coin) return;
         tracker.applyChain(coin.mint, a, slot, 'acct');
+        if (coin.phase === 'curve' && TRADES && !feed.isWatched(curve)) watch(coin); // عادت للنشاط: يعود بثها ويُحسم ما فاتها عند تأكيده
         sync.curve(coin, a, slot);
       },
-      onTx: (evs, sig, slot) => sync.tx(evs, sig, slot),
-      onTradeUp: (t) => sync.up(t),
-      onTradeGap: (from, lastMsgAt) => sync.gap(lastMsgAt),
-      onUp: (name, t) => { if (name === 'curves') tracker.curvesLiveSince = t; },
-      onGap: (name) => { if (name === 'curves') tracker.curvesLiveSince = null; },
+      onTrade: (mint, evs, sig, slot) => {
+        const coin = tracker.coins.get(mint);
+        if (coin) tracker.markSig(coin, sig); // معاملة على منحناها بلا صفقة لها: لا نعيد جلبها
+        sync.tx(evs, sig, slot);
+      },
+      onTradeAck: (curve, mint, at) => { const coin = tracker.coins.get(mint); if (coin) sync.up(coin, at); },
+      onTradeGap: (metas, from, to) => { for (const m of metas) { const c = tracker.coins.get(m.mint); if (c) sync.gap(c, to, true); } },
+      onUp: (name, t) => {
+        if (name !== 'curves') return;
+        tracker.curvesLiveSince = t;
+        // عاد بث المنحنيات: العملات المتوقف بثها (خمول) نقرأ منحنياتها؛ ما تغيّر أثناء الانقطاع يعود بثه ويُحسم
+        const idle = [...tracker.coins.values()].filter((c) => c.phase === 'curve' && c.gapCheck && !feed.isWatched(c.curve));
+        if (idle.length && curves) curves.readMany(idle).then((m) => {
+          for (const c of idle) {
+            const a2 = m.get(c.mint);
+            if (a2 && c.gapCheck?.sol != null && Math.round(a2.realSol * 1e9) === c.gapCheck.sol) c.covHold = false;
+            else watch(c);
+          }
+        }, () => {});
+      },
+      onGap: (name) => {
+        if (name !== 'curves') return;
+        tracker.curvesLiveSince = null;
+        // بدون بث المنحنيات لا نعرف إن عادت عملة متوقف بثها للنشاط → «تقريبية» حتى يعود ونقرأ منحناها
+        for (const c of tracker.coins.values()) if (c.tradeCov != null && !feed.isWatched(c.curve)) { sync.gap(c, Date.now(), false); c.covHold = true; }
+      },
     });
+    tracker.onMigrate = (coin) => feed.unwatchTrades(coin.curve);
+    tracker.onRemove = (coin) => feed.unwatchTrades(coin.curve);
   }
 
   const pp = new PumpPortalFeed({
-    onCreate: (c) => { if (c.sig) knownSigs.add(c.sig); cover(tracker.addCreate({ ...c, t: Date.now() }, 'pp')); },
+    onCreate: (c) => { if (c.sig) knownSigs.add(c.sig); watch(tracker.addCreate({ ...c, t: Date.now() }, 'pp')); },
     onMigrate: (m) => tracker.migrate(m.mint, Date.now(), m.pool),
   });
   const chain = new ChainCreates({
     rpcUrls, intervalMs: 4000, graceMs: 1500, // احتياط إذا انقطع البث: يلتقط أي إطلاق فات خلال ثوانٍ
     isKnownSig: (s) => knownSigs.has(s),
-    onCreate: (c) => { knownSigs.add(c.sig); cover(tracker.addCreate(c, 'chain')); },
+    onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'chain')); },
   });
   const markets = new Markets({ tracker });
-  const backfill = new Backfill({ tracker, onAdd: (coin) => cover(coin) });
-  const curves = new CurveWatcher({ tracker, rpcUrls });
+  const backfill = new Backfill({ tracker, onAdd: (coin) => watch(coin) });
+  curves = new CurveWatcher({ tracker, rpcUrls });
 
   /** المحافظ الأهم لفحص التمويل: المطور، ثم المحافظ التي تصنع أكبر حصة من فوليوم كل عملة نشطة. */
   function wantFunding(now) {
+    if (!funding) return;
     for (const c of tracker.coins.values()) {
       if (c.phase !== 'curve' || !c.trades.length) continue;
       const vol = new Map(); let tot = 0;
@@ -84,9 +123,19 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     }
   }
 
-  /** صيانة دورية: محافظ فحص التمويل، وحفظ سجل الرموز، وتنظيف الصفقات المنتظرة لعملات لم تصل. */
+  /** صيانة دورية: بث صفقات كل عملة نشطة (والخاملة 10 دقائق يتوقف بثها)، ومحافظ فحص التمويل، وحفظ سجل الرموز. */
   function maintain() {
     const now = Date.now();
+    if (feed && TRADES) {
+      for (const c of tracker.coins.values()) {
+        if (c.phase !== 'curve' || !c.curve) continue;
+        const idle = now - tracker.lastActivity(c) > IDLE_UNWATCH_MS;
+        const watched = feed.isWatched(c.curve);
+        // إيقاف بث الخاملة فقط وبث المنحنيات حي (يرجعها فور أي نشاط)؛ نحفظ احتياطيها لنحسم عند عودتها
+        if (watched && idle && tracker.curvesLiveSince != null) { feed.unwatchTrades(c.curve); sync.gap(c, now, false); }
+        else if (!watched && !idle) watch(c); // لم يُشترك بعد (سعة ممتلئة أو رفض مؤقت): نعيد المحاولة
+      }
+    }
     wantFunding(now);
     sync.prune(now);
     if (now - namesSavedAt > 30_000) { namesSavedAt = now; tracker.names.save(); }
@@ -105,9 +154,9 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   }
 
   const status = () => ({
-    live: feed ? feed.status() : null, liveTrades: !!feed, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
+    live: feed ? feed.status() : null, liveTrades: !!feed && TRADES, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
     tradeStream: sync.info(fill.added),
-    fill: fill.info(), checks: { ...sync.checks }, trades: tracker.stats.trades, funding: funding.info(),
+    fill: fill.info(), checks: { ...sync.checks }, trades: tracker.stats.trades, funding: funding ? funding.info() : null,
     limits: { publicnode: LIMITS.publicnode.info(), gecko: LIMITS.gecko.info() }, curveFixed: tracker.stats.curveFixed || 0,
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
@@ -127,7 +176,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     },
     detail: (mint) => {
       const c = tracker.coins.get(mint);
-      return c ? { ...tracker.row(c), uri: c.uri, curve: c.curve, sig: c.sig, solUsd: tracker.solUsd, tradesKnown: c.tot.n, watched: sync.since != null && c.tradeCov != null } : null;
+      return c ? { ...tracker.row(c), uri: c.uri, curve: c.curve, sig: c.sig, solUsd: tracker.solUsd, tradesKnown: c.tot.n, watched: !!feed?.tradeLive(c.curve) } : null;
     },
   };
 }

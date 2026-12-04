@@ -1,4 +1,4 @@
-// تغطية صفقات العملات من بث البرنامج الواحد (كل معاملات pump.fun لكل العملات):
+// تغطية صفقات كل عملة من اشتراك بثها (اشتراك لكل عملة):
 //  - متى يصبح سجل صفقات العملة كاملاً (منذ إطلاقها، أو من لحظة معينة)، فلا تُحسب مؤشرات من سجل ناقص.
 //  - الصفقة التي تصل قبل حدث إطلاق عملتها (قنّاصة نفس البلوك) تنتظر قليلاً ثم تُضاف.
 //  - فحص الاكتمال بتسلسل الاحتياطي: كل حدث صفقة يحمل احتياطي SOL الحقيقي بعده، والفرق بين صفقتين متتاليتين
@@ -6,8 +6,9 @@
 //  - وآخر صفقات العملة (التي لا تليها صفقة تكشفها): من تغيّر احتياطي منحناها في بث المنحنيات المستقل.
 //  - نسبة الاكتمال = الصفقات التي وصلت من البث ÷ كل الصفقات المعروفة (البث + المجلوبة).
 //  - الصفقة الفائتة المفردة تُجلب في الخلفية والعملة تبقى معروضة (لا نخفي بياناتها لأجل صفقة واحدة).
-//  - عند انقطاع البث كله: نحفظ آخر احتياطي معروف لكل عملة. بعد العودة، أول صفقة لها (أو قراءة منحناها) تحسم:
-//    احتياطي «قبل» يطابق المحفوظ = لم يفتها شيء؛ وإلا تُجلب صفقات الانقطاع فقط. وحتى الحسم تُعرض «تقريبية».
+//  - عند انقطاع اشتراك عملة (اتصاله انقطع، أو أُوقف لخمولها): نحفظ آخر احتياطي معروف لها. بعد عودة الاشتراك،
+//    أول صفقة (أو قراءة منحناها) تحسم: احتياطي «قبل» يطابق المحفوظ = لم يفتها شيء؛ وإلا تُجلب صفقات الانقطاع فقط.
+//    وحتى الحسم تُعرض «تقريبية».
 
 export const COVER = {
   BIRTH_SLACK_MS: 3000, // البث حي قبل رصد الإطلاق بثلاث ثوانٍ على الأقل → السجل كامل منذ الإطلاق بدون جلب
@@ -17,13 +18,16 @@ export const COVER = {
 };
 
 export class StreamCoverage {
-  constructor({ tracker, fill, now = () => Date.now(), setTimer = (f, ms) => setTimeout(f, ms), onMiss = () => {}, streamSlot = () => null, readCurves = null, cfg = COVER }) {
-    Object.assign(this, { tracker, fill, now, setTimer, onMiss, streamSlot, readCurves, cfg });
-    this.since = null;   // منذ متى البث حي بلا انقطاع (null = منقطع أو لم يبدأ)
-    this.gapFrom = null; // بداية آخر انقطاع لم يُرمَّم بعد
+  /**
+   * live(coin): هل اشتراك صفقات العملة مؤكد وحي الآن. slotFor(coin): أعلى بلوك وصل على اتصالها.
+   * readCurves(coins): قراءة فورية لاحتياطي منحنياتها → Map(mint → حالة).
+   */
+  constructor({ tracker, fill, now = () => Date.now(), setTimer = (f, ms) => setTimeout(f, ms), onMiss = () => {}, live = () => false, slotFor = () => null, readCurves = null, cfg = COVER }) {
+    Object.assign(this, { tracker, fill, now, setTimer, onMiss, live, slotFor, readCurves, cfg });
     this.parked = new Map(); this.parkedN = 0;
-    // live: صفقات وصلت من البث، breaks: فجوات اكتُشفت بتسلسل الاحتياطي، tail: آخر صفقات فاتت (من بث المنحنيات)
-    this.checks = { live: 0, breaks: 0, tail: 0, repairs: 0, gaps: 0 };
+    // live: صفقات وصلت من البث، breaks: فجوات اكتُشفت بتسلسل الاحتياطي، tail: آخر صفقات فاتت (من بث المنحنيات)،
+    // curveOk: تغيّرات احتياطي وصلت صفقتها من البث (مع tail = نسبة الاكتمال)
+    this.checks = { live: 0, curveOk: 0, breaks: 0, tail: 0, repairs: 0, gaps: 0 };
   }
 
   // ── صفقات لعملات لم يصل إطلاقها بعد ──
@@ -74,36 +78,42 @@ export class StreamCoverage {
     });
   }
 
-  /** بداية تغطية عملة: منذ إطلاقها إذا كان البث حياً قبله، وإلا من الآن مع جلب ما فات. */
-  cover(coin) {
-    if (!coin || coin.phase !== 'curve') return coin;
-    this.unpark(coin);
-    if (this.since == null || coin.tradeCov != null) return coin;
-    if (coin.fresh && coin.sig && this.since <= coin.createdAt - this.cfg.BIRTH_SLACK_MS) {
-      coin.tradeCov = coin.createdAt - 1;
-      // بداية تسلسل الاحتياطي من حالة الإطلاق (صفقة المطور) حتى تُكشف أي فجوة من أول صفقة بعدها
-      if (coin.chainSol == null && coin.chain?.realSol != null) coin.chainSol = Math.round(coin.chain.realSol * 1e9);
-    } else this.repair(coin, this.now());
-    return coin;
-  }
+  /** عملة جديدة في المتتبع: صفقاتها التي سبقت إطلاقها تُضاف. */
+  added(coin) { if (coin) this.unpark(coin); return coin; }
 
-  /** البث صار حياً: أول مرة نغطي كل العملات، وبعد انقطاع نرمم ما فات. */
-  up(t = this.now()) {
-    this.since = t;
-    if (this.gapFrom != null) this.recover(t);
-    else for (const c of this.tracker.coins.values()) this.cover(c);
-  }
-
-  /** انقطع البث (كل اتصالاته): لا نعتمد على أي سجل حتى نرمم. */
-  gap(t = this.now()) {
-    this.since = null;
-    if (this.gapFrom == null) this.gapFrom = t;
-    this.checks.gaps++;
-    for (const c of this.tracker.coins.values()) {
-      if (c.tradeCov == null) continue;
-      if (!c.gapCheck) c.gapCheck = { sol: c.chainSol ?? null, sig: c.chainSig || c.lastSig || null };
-      c.covHold = true;
+  /**
+   * اشتراك صفقات العملة تأكد (أول مرة، أو بعد انقطاع/خمول): أول مرة نجلب ما سبق التأكيد (منذ الإطلاق للعملة
+   * المرصودة لحظتها)؛ وبعد انقطاع نحسم هل فاتها شيء.
+   */
+  up(coin, t = this.now()) {
+    if (!coin || coin.phase !== 'curve') return;
+    if (coin.gapCheck) {
+      const g = coin.gapCheck;
+      // بث المنحنيات حي منذ قبل الانقطاع → آخر احتياطي عندنا حديث، فنحسم فوراً؛ وإلا نقرأ المنحنى الآن
+      const steady = this.tracker.curvesLiveSince != null && this.tracker.curvesLiveSince <= g.at;
+      if (steady) { this.decide(coin, coin.acctSol ?? coin.chain?.realSol ?? null, t); return; }
+      if (!this.readCurves) { this.gapRepair(coin, t); return; }
+      Promise.resolve().then(() => this.readCurves([coin])).then(
+        (m) => { if (coin.gapCheck) this.decide(coin, m.get(coin.mint)?.realSol ?? null, t); },
+        () => { if (coin.gapCheck) this.gapRepair(coin, t); },
+      );
+      return;
     }
+    if (coin.tradeCov == null) this.repair(coin, t);
+  }
+
+  /**
+   * انقطع اشتراك العملة (اتصاله انقطع → hold: «تقريبية» حتى الحسم؛ أو أُوقف لخمولها → بلا تعليم).
+   * نحفظ آخر احتياطي معروف لنحسم عند عودته.
+   */
+  gap(coin, t = this.now(), hold = true) {
+    if (!coin || coin.tradeCov == null) return;
+    if (hold) this.checks.gaps++;
+    if (!coin.gapCheck) {
+      const sol = coin.chainSol ?? (coin.chain?.realSol != null ? Math.round(coin.chain.realSol * 1e9) : null);
+      coin.gapCheck = { sol, sig: coin.chainSig || coin.lastSig || null, at: t };
+    }
+    if (hold) coin.covHold = true;
   }
 
   /** جلب صفقات الانقطاع لعملة (من آخر صفقة قبله)، وهي «تقريبية» حتى يكتمل. */
@@ -112,36 +122,12 @@ export class StreamCoverage {
     this.repair(coin, t, g?.sig || null, true);
   }
 
-  /** حسم عملة بعد الانقطاع باحتياطي معروف الآن (من بث المنحنيات أو قراءة مباشرة): مطابق لما قبل الانقطاع = لم يفتها شيء. */
+  /** حسم عملة بعد الانقطاع باحتياطي معروف الآن: مطابق لما قبل الانقطاع = لم يفتها شيء. */
   decide(coin, realSol, t = this.now()) {
     const g = coin.gapCheck;
     if (!g) return;
     if (realSol != null && g.sol != null && Math.round(realSol * 1e9) === g.sol) { delete coin.gapCheck; coin.covHold = false; return; }
     this.gapRepair(coin, t);
-  }
-
-  /** بعد الانقطاع: نحسم كل عملة بأرخص طريقة؛ الجلب فقط للعملات التي تداولت أثناءه فعلاً. */
-  recover(t = this.now()) {
-    const from = this.gapFrom;
-    // بث المنحنيات كان حياً طوال الانقطاع → آخر احتياطي عندنا حديث، فنحسم فوراً؛ وإلا نقرأ المنحنيات الآن
-    const steady = this.tracker.curvesLiveSince != null && from != null && this.tracker.curvesLiveSince <= from;
-    const unknown = [];
-    for (const c of this.tracker.coins.values()) {
-      if (c.phase !== 'curve') continue;
-      if (c.tradeCov == null) { this.cover(c); continue; }
-      if (!c.gapCheck) { c.covHold = false; continue; }
-      if (steady) {
-        const changed = (c.chain?.at || 0) >= from - 3000; // هامش: صفقة مؤكدة متأخرة عن تغيّر منحناها
-        if (!changed) { delete c.gapCheck; c.covHold = false; } else this.decide(c, c.acctSol, t);
-      } else unknown.push(c);
-    }
-    this.gapFrom = null;
-    if (!unknown.length) return;
-    if (!this.readCurves) { for (const c of unknown) this.gapRepair(c, t); return; }
-    Promise.resolve().then(() => this.readCurves(unknown)).then(
-      (m) => { for (const c of unknown) if (c.gapCheck) this.decide(c, m.get(c.mint)?.realSol ?? null, t); },
-      () => { for (const c of unknown) if (c.gapCheck) this.gapRepair(c, t); },
-    );
   }
 
   /**
@@ -152,15 +138,16 @@ export class StreamCoverage {
     if (!coin) return;
     const prev = coin.acctSol; coin.acctSol = a.realSol;
     if (coin.phase !== 'curve' || slot == null || prev == null || Math.abs(a.realSol - prev) <= 1e-9) return;
-    if (this.since == null || coin.tradeCov == null || coin.covHold) return;
+    if (!this.live(coin) || coin.tradeCov == null || coin.covHold) return;
     const target = Math.round(a.realSol * 1e9);
     const check = (tries) => {
       if (coin.phase !== 'curve' || !this.tracker.coins.has(coin.mint)) return;
-      if (coin.lastSlot >= slot || coin.chainSol === target) return; // وصلت (أو وصل ما بعدها)
-      if (coin.covHold || this.since == null) return; // انقطاع أو ترميم جارٍ: يعالجه recover/repair
-      const ss = this.streamSlot();
+      if (coin.lastSlot >= slot || coin.chainSol === target) { this.checks.curveOk++; return; } // وصلت (أو وصل ما بعدها)
+      if (coin.covHold || !this.live(coin)) return; // انقطاع أو ترميم جارٍ: يُحسم عند عودة الاشتراك
+      const ss = this.slotFor(coin);
       if (ss != null && ss < slot + 3 && tries < 6) { this.setTimer(() => check(tries + 1), 5000); return; } // البث لم يصل لهذا البلوك بعد
       this.checks.tail++;
+      this.onMiss(coin);
       this.repair(coin, this.now(), null, false);
     };
     this.setTimer(() => check(0), this.cfg.MISS_CHECK_MS);
@@ -175,15 +162,15 @@ export class StreamCoverage {
     const lam = (x) => Math.round(x * 1e9);
     const before = ev.isBuy ? lam(ev.realSol) - lam(ev.sol) : lam(ev.realSol) + lam(ev.sol);
     const prevSig = coin.chainSig;
-    // أول صفقة بعد انقطاع البث تحسم: احتياطيها «قبل» = آخر احتياطي قبل الانقطاع → لم يفتها شيء
-    if (coin.gapCheck && this.since != null) {
+    // أول صفقة بعد عودة الاشتراك تحسم: احتياطيها «قبل» = آخر احتياطي قبل الانقطاع → لم يفتها شيء
+    if (coin.gapCheck && this.live(coin)) {
       const g = coin.gapCheck;
       if (g.sol != null && Math.abs(before - g.sol) <= 2) { delete coin.gapCheck; coin.covHold = false; }
       else this.gapRepair(coin);
       coin.chainSol = lam(ev.realSol); coin.chainSlot = slot; coin.chainSig = sig;
       return;
     }
-    if (coin.chainSol != null && Math.abs(before - coin.chainSol) > 2 && coin.tradeCov != null && !coin.covHold && this.since != null) {
+    if (coin.chainSol != null && Math.abs(before - coin.chainSol) > 2 && coin.tradeCov != null && !coin.covHold && this.live(coin)) {
       this.checks.breaks++;
       this.onMiss(coin);
       this.repair(coin, this.now(), prevSig, false); // في الخلفية: العملة تبقى معروضة
@@ -205,9 +192,9 @@ export class StreamCoverage {
     }
   }
 
-  /** filled = صفقات أضافها الجلب من البلوكتشين (فاتت البث أو كانت قبل بدايته). */
+  /** complete = تغيّرات احتياطي المنحنيات (لعملات مشترَك فيها) التي وصلت صفقتها من البث مباشرة. */
   info(filled = 0) {
-    const { live } = this.checks;
-    return { since: this.since, parked: this.parkedN, live, filled, complete: live + filled ? live / (live + filled) : null };
+    const { live, curveOk, tail } = this.checks;
+    return { parked: this.parkedN, live, filled, curveOk, tail, complete: curveOk + tail ? curveOk / (curveOk + tail) : null };
   }
 }
