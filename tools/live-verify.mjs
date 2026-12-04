@@ -266,7 +266,7 @@ async function main() {
     for (const x of miss.slice(0, 2)) {
       if (missDetail.length >= 14) break;
       try {
-        const tx = await rpc('getTransaction', [x.signature, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+        const tx = await rpc('getTransaction', [x.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
         const logs = tx?.meta?.logMessages || [];
         const evs = decodeLogs(logs);
         missDetail.push({ sig: x.signature.slice(0, 20), coin: r.name, slot: tx?.slot, ix: logs.filter((l) => /Instruction: /.test(l)).map((l) => l.replace(/^Program log: Instruction: /, '')).slice(0, 6),

@@ -36,7 +36,7 @@ export function curveFromPrice(priceSol) {
 export function docRelations({ mc, liq, vol5, buy5, sell5, prev5 }) {
   const net = buy5 != null && sell5 != null ? buy5 - sell5 : null;
   return {
-    volLiq: safeDiv(vol5, liq),                                   // أ. Volume 5m / Liquidity
+    volLiq: liq >= 1 ? safeDiv(vol5, liq) : null,                 // أ. Volume 5m / Liquidity (سيولة أقل من $1 = لا نسبة ذات معنى)
     liqMc: safeDiv(liq, mc),                                      // ب. Liquidity / Market Cap
     volMc: safeDiv(vol5, mc),                                     // ج. Volume 5m / Market Cap
     netBuy: net,                                                  // Net Buy
@@ -52,7 +52,7 @@ export function docCalculator({ mc, liq, buy5, sell5, prev5, susShare }) {
   return {
     vol5,
     adjVol: adj,
-    volLiq: safeDiv(vol5, liq),
+    volLiq: liq >= 1 ? safeDiv(vol5, liq) : null,
     adjVolLiq: safeDiv(adj, liq),
     liqMc: safeDiv(liq, mc),
     volMc: safeDiv(vol5, mc),
