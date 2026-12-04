@@ -11,6 +11,7 @@ import { Backfill } from '../src/sources/backfill.js';
 import { CurveWatcher } from '../src/sources/curves.js';
 import { LiveFeed } from '../src/sources/live.js';
 import { TradeFill } from '../src/sources/tradefill.js';
+import { FundingResolver } from '../src/sources/funding.js';
 
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
@@ -28,6 +29,9 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   // جلب ما فات: العقدة العامة أولاً (مجانية)، وHelius احتياط فقط إذا رفضت (يستهلك من رصيد المفتاح)
   const fill = new TradeFill({ tracker, rpcUrls: tradeKey ? [rpcUrls[0], `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(tradeKey)}`] : rpcUrls });
   const checks = { missed: 0, repairs: 0 };
+  // مصدر تمويل المحافظ المؤثرة (لكشف العناقيد): من العقدة العامة المجانية فقط، بمعدل محدود، ومحفوظ في المتصفح
+  const funding = TRADES ? new FundingResolver({ rpcUrls: [rpcUrls[0]] }) : null;
+  if (funding) { tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w); }
   let feed = null;
 
   function watch(coin) {
@@ -116,10 +120,25 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   const backfill = new Backfill({ tracker });
   const curves = new CurveWatcher({ tracker, rpcUrls });
 
+  /** المحافظ الأهم لفحص التمويل: المطور، ثم المحافظ التي تصنع أكبر حصة من فوليوم كل عملة نشطة. */
+  function wantFunding(now) {
+    if (!funding) return;
+    for (const c of tracker.coins.values()) {
+      if (c.phase !== 'curve' || !c.trades.length) continue;
+      const vol = new Map(); let tot = 0;
+      for (const tr of c.trades) if (tr.t > now - 300_000) { vol.set(tr.user, (vol.get(tr.user) || 0) + tr.sol); tot += tr.sol; }
+      if (tot < 1) continue; // عملة بفوليوم ضئيل: لا تؤثر
+      // الأولوية = حجم ما تصنعه المحفظة من الفوليوم (بالـ SOL)، والمطور أولاً لأنه مفتاح ربط المحافظ به
+      if (c.dev) funding.want(c.dev, tot + 1000);
+      for (const [u, v] of vol) if (v / tot >= 0.02) funding.want(u, v);
+    }
+  }
+
   /** صيانة دورية: بث صفقات كل عملة نشطة على المنحنى، وإيقافه للعملات الخامدة. */
   function maintain() {
     if (!feed) return;
     const now = Date.now();
+    wantFunding(now);
     for (const c of tracker.coins.values()) {
       if (c.phase !== 'curve' || !c.curve) continue;
       const idle = now - tracker.lastActivity(c) > IDLE_UNWATCH_MS;
@@ -142,7 +161,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
 
   const status = () => ({
     live: feed ? feed.status() : null, liveTrades: !!feed && TRADES, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
-    fill: fill.info(), checks: { ...checks }, trades: tracker.stats.trades,
+    fill: fill.info(), checks: { ...checks }, trades: tracker.stats.trades, funding: funding ? funding.info() : null,
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
     backfill: backfill.status, backfilled: backfill.added,

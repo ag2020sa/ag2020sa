@@ -31,6 +31,8 @@ export class Tracker {
       if (!coin.curve && c.curve) { coin.curve = c.curve; this.byCurve.set(c.curve, coin.mint); }
       if (!coin.name && c.name) coin.name = c.name;
       if (!coin.symbol && c.symbol) coin.symbol = c.symbol;
+      if (coin.createSlot == null && c.slot != null) coin.createSlot = c.slot;
+      if (!coin.dev && c.dev) coin.dev = c.dev;
     } else {
       coin = {
         mint: c.mint, name: c.name || '', symbol: c.symbol || '', uri: c.uri || '', dev: c.dev || null,
@@ -40,6 +42,7 @@ export class Tracker {
         phase: 'curve', graduatedAt: null, pair: c.curve || null, dexId: null,
         dex: null, gt: null, image: null, snaps: [],
         trades: [], tradeKeys: new Set(), seenSigs: new Set(), tot: { sol: 0, n: 0 }, tradeCov: null, covHold: false, lastSig: null, lastSlot: -1, devSeen: false,
+        createSlot: c.slot ?? null, launchWallets: new Set(), // محافظ اشترت في نفس بلوك الإطلاق (حزمة مع معاملة الإنشاء)
         fresh: source !== 'backfill', // رُصدت لحظة إطلاقها (وليست من قبل فتح الصفحة)
       };
       this.coins.set(c.mint, coin);
@@ -92,7 +95,9 @@ export class Tracker {
     const key = sig + ':' + (ev.order ?? 0);
     if (coin.tradeKeys.has(key)) return false;
     coin.tradeKeys.add(key);
-    const tr = { t, sol: ev.sol, tok: ev.tok, isBuy: ev.isBuy, user: ev.user, key, sig };
+    const tr = { t, sol: ev.sol, tok: ev.tok, isBuy: ev.isBuy, user: ev.user, key, sig, slot };
+    // حزمة الإطلاق: صفقة في نفس بلوك معاملة الإنشاء (أو داخلها) من محفظة غير المطور
+    if (ev.user !== coin.dev && (sig === coin.sig || (slot != null && coin.createSlot != null && slot <= coin.createSlot))) coin.launchWallets.add(ev.user);
     const arr = coin.trades;
     if (!arr.length || arr[arr.length - 1].t <= t) arr.push(tr);
     else { let i = arr.length - 1; while (i > 0 && arr[i - 1].t > t) i--; arr.splice(i, 0, tr); }
@@ -282,7 +287,8 @@ export class Tracker {
       m.uniqueBuyers5 = w.buyers.size; m.uniqueSellers5 = w.sellers.size;
       m.netBuy5Sol = w.buySol - w.sellSol;
       // الفوليوم الحقيقي: نفس النافذة ونفس الصفقات بعد استبعاد المشبوه (organic.js)
-      const o = organicWindow(coin.trades, now - WIN_MS, now);
+      const o = organicWindow(coin.trades, now - WIN_MS, now, undefined, { dev: coin.dev, launchWallets: coin.launchWallets, funderOf: this.funderOf });
+      if (this.fundKnown) { let k = 0; for (const tr of coin.trades) if (tr.t > now - WIN_MS && this.fundKnown(tr.user)) k += tr.sol; o.fundCheckedSol = k; }
       m.orgPct = o.sol > 0 ? o.orgSol / o.sol : null;
       if (sol) {
         m.orgVol5 = o.orgSol * sol;
