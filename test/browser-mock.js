@@ -8,14 +8,67 @@
   const mintOf = (i) => (i.toString(36) + 'Mint').padEnd(40, 'x') + 'pump';
   window.__sim = sim;
   function add(mint, vSol, opts = {}) { sim.set(mint, Object.assign({ vSol, vol: [], buys: [], sells: [], amm: false, liq: 0, hot: Math.random() < 0.4 }, opts)); }
+  // بث سولانا (العقدة العامة) محاكى ببيانات حقيقية من ملف الاختبار (window.__fx إن وُجد):
+  // يؤكد الاشتراكات، ثم يرسل إطلاق Kneepads وصفقات على "بث البرنامج كله" من الاتصالين (لاختبار حذف المكرر)،
+  // ومع كل صفقة تغيّر احتياطي منحناها على "بث المنحنيات" (لاختبار نسبة الاكتمال).
+  const PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P', MINT_AUTH = 'TSLvdd1pWpHVjahSpsvCXUbgwsL3JAcvokwaKt1eokM';
+  const pn = []; let subSeq = 100, slot = 476626827, simStarted = false;
+  const FX = window.__fx || null;
+  window.__pn = pn;
+  const curveB64 = (realSol) => {
+    const b = new Uint8Array(49); [23, 183, 248, 55, 96, 216, 172, 96].forEach((x, i) => (b[i] = x));
+    const v = new DataView(b.buffer); const vSol = 30 + realSol, vTok = (1073000000 * 30) / vSol;
+    v.setBigUint64(8, BigInt(Math.round(vTok * 1e6)), true); v.setBigUint64(16, BigInt(Math.round(vSol * 1e9)), true);
+    v.setBigUint64(24, BigInt(Math.round((vTok - 279900000) * 1e6)), true); v.setBigUint64(32, BigInt(Math.round(realSol * 1e9)), true);
+    v.setBigUint64(40, BigInt(1e15), true); b[48] = 0;
+    let s2 = ''; for (const x of b) s2 += String.fromCharCode(x); return btoa(s2);
+  };
+  const logs = (...datas) => [`Program ${PUMP} invoke [1]`, 'Program log: Instruction: Buy', ...datas.map((d) => `Program data: ${d}`), `Program ${PUMP} success`];
+  function pnEmit(kind, result) { for (const w of pn) for (const [sid, k] of w.subs) if (k === kind) w.emit({ jsonrpc: '2.0', method: kind === 'curves' ? 'programNotification' : 'logsNotification', params: { subscription: sid, result } }); }
+  // صفقة من حدث Kneepads الحقيقي بعد تعديل المبلغ والاتجاه والاحتياطي (مواضع الحقول في TradeEvent)
+  const tradeB64 = (sol, isBuy, realSol) => {
+    const b = Uint8Array.from(atob(FX.kneepads.trade), (c) => c.charCodeAt(0)); const v = new DataView(b.buffer);
+    v.setBigUint64(40, BigInt(Math.round(sol * 1e9)), true); b[56] = isBuy ? 1 : 0;
+    v.setBigUint64(97, BigInt(Math.round((30 + realSol) * 1e9)), true); v.setBigUint64(113, BigInt(Math.round(realSol * 1e9)), true);
+    let s2 = ''; for (const x of b) s2 += String.fromCharCode(x); return btoa(s2);
+  };
+  window.__simStats = { sent: 0, skipped: 0 };
+  function startSim() {
+    if (simStarted || !FX) return; simStarted = true;
+    let n = 0, rs = 9.905894006;
+    setTimeout(() => { // البث حي منذ 4 ثوانٍ قبل الإطلاق → السجل كامل منذ الإطلاق
+      const v = { signature: FX.kneepads.createSig, err: null, logs: logs(FX.kneepads.create, FX.kneepads.trade) };
+      pnEmit('creates', { context: { slot }, value: v }); pnEmit('prog', { context: { slot }, value: v });
+      setInterval(() => {
+        slot += 2; n++;
+        const buy = n % 2 === 1, amt = 0.5;
+        rs = buy ? rs + amt : rs - amt;
+        pnEmit('curves', { context: { slot }, value: { pubkey: FX.kneepads.expect.curve, account: { data: [curveB64(rs), 'base64'] } } });
+        if (n % 10 === 0) { window.__simStats.skipped++; return; } // كل عاشر صفقة تفوت البث: تُكتشف بتسلسل الاحتياطي وتُجلب
+        window.__simStats.sent++;
+        pnEmit('prog', { context: { slot }, value: { signature: 'SIMTRADE' + n, err: null, logs: logs(tradeB64(amt, buy, rs)) } });
+        pnEmit('prog', { context: { slot }, value: { signature: 'SIMFAIL' + n, err: { InstructionError: [0, 'x'] }, logs: [] } });
+      }, 700);
+    }, 4000);
+  }
   class FakeWS {
     constructor(url) {
-      this.url = url; this.readyState = 0;
-      // بث سولانا غير محاكى هنا: اتصال صامت (لا تأكيد للاشتراكات) فتعمل الصفحة بمصادرها الاحتياطية
+      this.url = url; this.readyState = 0; this.subs = new Map();
+      if (String(url).includes('publicnode') && FX) { this.pn = true; pn.push(this); setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
+      // بقية مزودات البث غير محاكاة: اتصال صامت (لا تأكيد للاشتراكات) فتعمل الصفحة بمصادرها الاحتياطية
       if (!String(url).includes('pumpportal')) { setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); }, 60); return; }
       setTimeout(() => { this.readyState = 1; this.onopen && this.onopen(); this.loop(); }, 60);
     }
-    send() {} close() {}
+    send(raw) {
+      if (!this.pn) return;
+      let m; try { m = JSON.parse(raw); } catch { return; }
+      const mention = m.params?.[0]?.mentions?.[0];
+      const kind = m.method === 'programSubscribe' ? 'curves' : m.method === 'logsSubscribe' && mention === PUMP ? 'prog' : m.method === 'logsSubscribe' && mention === MINT_AUTH ? 'creates' : null;
+      if (!kind) return;
+      const sid = ++subSeq; this.subs.set(sid, kind);
+      setTimeout(() => { this.emit({ jsonrpc: '2.0', id: m.id, result: sid }); if (kind === 'prog') startSim(); }, 30);
+    }
+    close() { this.readyState = 3; const i = pn.indexOf(this); if (i >= 0) pn.splice(i, 1); }
     emit(o) { this.onmessage && this.onmessage({ data: JSON.stringify(o) }); }
     loop() {
       const spawn = () => {

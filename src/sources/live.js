@@ -3,7 +3,9 @@
 //    خلال ~1 ثانية مع حدث الإنشاء وصفقة المطور من السجلات نفسها (بدون أي طلب إضافي).
 //  - قناة "المنحنيات": اشتراك برنامج pump.fun بفلتر حسابات منحنى الربط، فيصل احتياطي كل منحنى بعد كل تغيير
 //    (السيولة الحقيقية، السعر، اكتمال المنحنى) لكل العملات باشتراك واحد.
-//  - قناة "الصفقات" (اختيارية): اشتراك سجلات لكل عملة على حساب منحناها → كل صفقة بحدث TradeEvent كامل.
+//  - قناة "الصفقات": اشتراك سجلات واحد على برنامج pump.fun كله → كل معاملة لكل العملات (إطلاق، صفقة، تخرّج)
+//    بحدثها الكامل، بدون اشتراك لكل عملة (فلا سقف لعدد العملات ولا اشتراكات تُرفض أو تسكت).
+//    على اتصالين متطابقين، والتكرار يُحذف بالتوقيع: إذا انقطع أو تأخر أحدهما يغطي الآخر.
 //
 // المزود العام يربط كل اتصال بعقدة خلفية، وبعض العقد لا ترد على الاشتراكات. لذلك كل قناة تنتظر تأكيد
 // الاشتراك، وإن لم يصل خلال ثوانٍ تغلق الاتصال وتفتح غيره. أي انقطاع يُسجَّل كفجوة حتى لا تُحسب مؤشرات ناقصة.
@@ -78,8 +80,9 @@ class Channel {
   }
 
   down(reason) {
-    if (this.upSince != null) { this.reconnects++; this.onDown?.(this.upSince, Date.now()); }
+    const was = this.upSince;
     this.upSince = null; this.status = reason;
+    if (was != null) { this.reconnects++; this.onDown?.(was, Date.now()); }
   }
 
   retry() {
@@ -149,51 +152,43 @@ class Channel {
 }
 
 export class LiveFeed {
-  constructor({ urls = ['wss://solana-rpc.publicnode.com'], tradeUrls = null, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log = () => {},
-    WS = globalThis.WebSocket, ackMs = 5000, trades = true, perShard = 100, maxShards = 6 }) {
-    // tradeUrls: مزود مستقل لبث صفقات كل عملة (مثل Helius بمفتاح المستخدم)؛ الإطلاقات والمنحنيات تبقى على urls
-    Object.assign(this, { urls, tradeUrls: tradeUrls || urls, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log, WS, ackMs, trades, perShard, maxShards });
+  constructor({ urls = ['wss://solana-rpc.publicnode.com'], tradeUrls = null, onCreate, onCurve, onTx, onTradeUp, onTradeGap, onUp, onGap, log = () => {},
+    WS = globalThis.WebSocket, ackMs = 5000, trades = true, tradeConns = 2, tradeIdleMs = 6000, lagRatio = 0.85, now = () => Date.now() }) {
+    Object.assign(this, { urls, tradeUrls: tradeUrls || urls, onCreate, onCurve, onTx, onTradeUp, onTradeGap, onUp, onGap, log, WS, ackMs, trades, tradeConns, tradeIdleMs, lagRatio, now });
     this.seenSigs = new Set();
-    this.creates = 0; this.curveNotes = 0; this.tradeNotes = 0; this.moved = 0;
+    this.creates = 0; this.curveNotes = 0;
     // قناتا إطلاقات متطابقتان على اتصالين مستقلين: إذا أغلق المزود أحدهما لا تفوت أي عملة أثناء إعادة الاتصال
     this.ch = { creates: this.mk('creates', 60_000), creates2: this.mk('creates2', 60_000), curves: this.mk('curves', 20_000, 20_000) };
-    this.shards = [];
-    this.shardOf = new Map(); // curve -> shard
+    // بث الصفقات: اشتراك واحد على البرنامج كله، على عدة اتصالات متطابقة (pump.fun لا يسكت ثوانٍ: السكوت = اتصال معطوب)
+    this.tch = [];
+    if (trades) for (let i = 0; i < tradeConns; i++) this.tch.push(this.mk(i ? 'trades' + (i + 1) : 'trades', tradeIdleMs, ackMs, this.tradeUrls));
+    this.txSeen = new Set(); this.txSeenOld = new Set(); // توقيعات وصلت (من أي اتصال) لحذف التكرار
+    this.tx = 0; this.dupes = 0; this.lagRestarts = 0; this.missRestarts = 0; this.misses = [];
+    this.tradeUp = false; this.tradeUpSince = null;
+    this.win = { at: now(), uniq: 0 };
     this.started = false;
   }
 
   mk(name, idleMs, ackMs = this.ackMs, urls = this.urls) {
+    const isTrade = name.startsWith('trades');
     return new Channel({ name, urls, WS: this.WS, log: this.log, ackMs, idleMs,
-      onUp: (t) => this.onUp?.(name, t),
-      onDown: (from, to) => {
-        this.onGap?.(name, from, to);
-        if (name.startsWith('trades')) { const sh = this.shards.find((x) => x.name === name); if (sh) this.onTradeGap?.(sh.keys().map((k) => sh.meta(k)).filter(Boolean), from, to); }
-      },
-      onAck: (key, meta, at) => { if (meta?.curve) this.onTradeAck?.(meta.curve, meta.mint, at); },
-      onStuck: name.startsWith('trades') ? (key, meta) => this.moveStuck(name, meta) : null,
+      onUp: (t) => { this.onUp?.(name, t); if (isTrade) this.tradeState(); },
+      onDown: (from, to) => { this.onGap?.(name, from, to); if (isTrade) this.tradeState(); },
     });
   }
 
-  /** اشتراك صفقات لم يُؤكد بعد عدة محاولات على اتصاله: ننقله إلى اتصال آخر (أو اتصال جديد). */
-  moveStuck(fromName, meta) {
-    if (!meta?.curve) return;
-    const from = this.shardOf.get(meta.curve);
-    if (!from || from.name !== fromName) return;
-    from.remove('logs:' + meta.curve);
-    this.shardOf.delete(meta.curve);
-    this.moved++;
-    this.watchTrades(meta.curve, meta.mint, from);
-  }
-
-  /** صفقة فاتت عملة مغطاة (اكتُشفت من تغيّر احتياطيها): 3 خلال دقيقة على نفس الاتصال = اتصال معطوب → إعادة اتصال. */
-  noteMiss(curve) {
-    const sh = this.shardOf.get(curve);
-    if (!sh) return;
-    const now = Date.now();
-    if (now - sh.lastMsgAt < 30_000) return; // الاتصال يوصل صفقات: الفائت يُستكمل لعملته فقط بدون قطع البقية
-    sh.misses = (sh.misses || []).filter((t) => now - t < 60_000);
-    sh.misses.push(now);
-    if (sh.misses.length >= 3) { sh.misses = []; sh.restart('missed'); }
+  /**
+   * حالة بث الصفقات ككل: حي إذا كان أي اتصال حياً. الانتقال بين الحالتين يُبلّغ: بداية التغطية، أو فجوة
+   * تبدأ من آخر رسالة وصلت من أي اتصال (الاتصال قد يكون سكت ثوانٍ قبل اكتشاف انقطاعه).
+   */
+  tradeState() {
+    const live = this.tch.some((c) => c.upSince != null);
+    if (live && !this.tradeUp) { this.tradeUp = true; this.tradeUpSince = this.now(); this.onTradeUp?.(this.tradeUpSince); }
+    else if (!live && this.tradeUp) {
+      const from = this.tradeUpSince, last = Math.max(0, ...this.tch.map((c) => c.lastTxAt || 0));
+      this.tradeUp = false; this.tradeUpSince = null;
+      this.onTradeGap?.(from, last || this.now());
+    }
   }
 
   start() {
@@ -204,53 +199,60 @@ export class LiveFeed {
     this.ch.curves.add('program:curves', 'programSubscribe',
       [PUMP, { encoding: 'base64', commitment: 'processed', filters: [{ memcmp: { offset: 0, bytes: CURVE_DISC_B58 } }] }],
       (res) => this.handleCurve(res), 'programUnsubscribe');
+    for (const c of this.tch) c.add('logs:pump:confirmed', 'logsSubscribe', [{ mentions: [PUMP] }, { commitment: 'confirmed' }], (res) => this.handleTx(res, c), 'logsUnsubscribe');
     this.ch.creates.start(); this.ch.curves.start();
-    this.t2 = setTimeout(() => this.ch.creates2.start(), 1500); // بفارق زمني حتى لا يُغلقا معاً
+    this.timers = [setTimeout(() => this.ch.creates2.start(), 1500)]; // بفارق زمني حتى لا يُغلقا معاً
+    // اتصالات الصفقات بفارق زمني أيضاً، وفحص دوري: أي اتصال يوصل أقل بوضوح من غيره يُعاد (عقدة متأخرة أو تسقط رسائل)
+    this.tch.forEach((c, i) => this.timers.push(setTimeout(() => c.start(), i * 2000)));
+    this.lagTimer = setInterval(() => this.checkLag(), 5000);
   }
 
-  stop() { clearTimeout(this.t2); for (const c of [...Object.values(this.ch), ...this.shards]) c.stop(); }
+  stop() { (this.timers || []).forEach(clearTimeout); clearInterval(this.lagTimer); for (const c of [...Object.values(this.ch), ...this.tch]) c.stop(); }
 
-  /** بث صفقات عملة: اشتراك سجلات على حساب منحناها. الاشتراكات موزعة على عدة اتصالات (حد لكل اتصال). */
-  watchTrades(curve, mint, avoid = null) {
-    if (!this.trades || !this.started || this.shardOf.has(curve)) return this.shardOf.has(curve);
-    let sh = null;
-    for (const x of this.shards) if (x !== avoid && x.want.size < this.perShard && (!sh || x.want.size < sh.want.size)) sh = x;
-    if (!sh) {
-      if (this.shards.length >= this.maxShards) return false;
-      sh = this.mk('trades' + this.shards.length, 0, this.ackMs, this.tradeUrls);
-      this.shards.push(sh);
-      sh.start();
+  /** كل 30 ثانية: نسبة ما أوصله كل اتصال من مجموع المعاملات الفريدة؛ الأقل من الحد يُعاد اتصاله. */
+  checkLag() {
+    const now = this.now(), w = this.win;
+    if (now - w.at < 30_000) return;
+    if (w.uniq >= 200 && this.tch.filter((c) => c.upSince != null).length > 1) {
+      for (const c of this.tch) {
+        if (c.upSince == null || c.upSince > w.at) continue; // اتصال لم يكمل النافذة كلها
+        if ((c.wgot || 0) / w.uniq < this.lagRatio) { this.lagRestarts++; c.restart('lag'); }
+      }
     }
-    this.shardOf.set(curve, sh);
-    sh.add('logs:' + curve, 'logsSubscribe', [{ mentions: [curve] }, { commitment: 'processed' }], (res) => this.handleTrade(res, mint), 'logsUnsubscribe', { curve, mint });
-    return true;
+    for (const c of this.tch) c.wgot = 0;
+    this.win = { at: now, uniq: 0 };
   }
 
-  unwatchTrades(curve) {
-    const sh = this.shardOf.get(curve);
-    if (!sh) return;
-    sh.remove('logs:' + curve);
-    this.shardOf.delete(curve);
+  /** صفقة فاتت البث (اكتُشفت من تغيّر احتياطي منحنى): كثرتها خلال دقيقة = عقدة تسقط رسائل → نعيد أضعف اتصال. */
+  noteMiss() {
+    const now = this.now();
+    this.misses = this.misses.filter((t) => now - t < 60_000);
+    this.misses.push(now);
+    if (this.misses.length < 15 || now - (this.lastMissRestart || 0) < 60_000) return;
+    const live = this.tch.filter((c) => c.upSince != null).sort((a, b) => (a.wgot || 0) - (b.wgot || 0));
+    if (!live.length) return;
+    this.lastMissRestart = now; this.misses = []; this.missRestarts++;
+    live[0].restart('missed');
   }
-
-  isWatched(curve) { return this.shardOf.has(curve); }
-  /** هل اشتراك صفقات هذه العملة مؤكد وحي الآن؟ */
-  tradeLive(curve) { const sh = this.shardOf.get(curve); return !!sh && sh.upSince != null && sh.active.has('logs:' + curve); }
 
   handleCreate(res) {
     const v = res?.value;
     if (!v || v.err || !v.signature) return;
-    if (this.seenSigs.has(v.signature)) return;
-    const evs = decodeLogs(v.logs);
+    this.createFrom(decodeLogs(v.logs), v.signature, res.context?.slot ?? null);
+  }
+
+  /** إطلاق من سجلات معاملته (من قناة الإطلاقات أو من بث البرنامج كله؛ الأول يفوز). */
+  createFrom(evs, sig, slot) {
+    if (this.seenSigs.has(sig)) return;
     const c = evs.find((e) => e.type === 'CreateEvent');
     if (!c) return;
-    this.seenSigs.add(v.signature);
+    this.seenSigs.add(sig);
     if (this.seenSigs.size > 5000) this.seenSigs = new Set([...this.seenSigs].slice(-2000));
     const t = evs.find((e) => e.type === 'TradeEvent' && e.mint === c.mint && e.isBuy);
     this.creates++;
     this.onCreate?.({
-      mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig: v.signature,
-      t: Date.now(), mayhem: c.mayhem, slot: res.context?.slot ?? null, supply: c.supply,
+      mint: c.mint, name: c.name, symbol: c.symbol, uri: c.uri, dev: c.user, curve: c.curve, sig,
+      t: Date.now(), mayhem: c.mayhem, slot, supply: c.supply,
       initSol: t ? t.sol : 0, initTok: t ? t.tok : 0, vSol: t ? t.vSol : c.vSol, vTok: t ? t.vTok : c.vTok,
       realSol: t ? t.realSol : 0, realTok: t ? t.realTok : c.realTok, devTrade: t || null, ts: c.ts,
     });
@@ -265,19 +267,34 @@ export class LiveFeed {
     this.onCurve?.(v.pubkey, a, res.context?.slot ?? null);
   }
 
-  handleTrade(res, mint) {
+  /** معاملة من بث البرنامج كله: تُحذف المكررة (وصلت من الاتصال الآخر)، ثم الإطلاق أولاً، ثم كل أحداثها للمتتبع. */
+  handleTx(res, c) {
     const v = res?.value;
-    if (!v || v.err || !v.signature) return;
-    this.tradeNotes++;
+    if (!v?.signature) return;
+    c.wgot = (c.wgot || 0) + 1; c.got = (c.got || 0) + 1; c.lastTxAt = this.now();
+    if (this.txSeen.has(v.signature) || this.txSeenOld.has(v.signature)) { this.dupes++; return; }
+    this.txSeen.add(v.signature);
+    if (this.txSeen.size > 40_000) { this.txSeenOld = this.txSeen; this.txSeen = new Set(); }
+    this.win.uniq++;
+    if (v.err) return; // معاملة فاشلة: لا تغيّر شيئاً
     const evs = decodeLogs(v.logs);
-    this.onTrade?.(mint, evs, v.signature, res.context?.slot ?? null);
+    if (!evs.length) return;
+    this.tx++;
+    const slot = res.context?.slot ?? null;
+    if (evs.some((e) => e.type === 'CreateEvent')) this.createFrom(evs, v.signature, slot);
+    this.onTx?.(evs, v.signature, slot);
   }
 
   status() {
     const out = Object.fromEntries(Object.entries(this.ch).map(([k, c]) => [k, c.info()]));
-    const sh = this.shards.map((c) => c.info());
-    out.trades = { shards: sh.length, live: sh.filter((x) => x.status === 'live').length, subs: sh.reduce((a, x) => a + x.subs, 0), wanted: sh.reduce((a, x) => a + x.wanted, 0),
-      kb: sh.reduce((a, x) => a + x.kb, 0), notes: this.tradeNotes, reconnects: sh.reduce((a, x) => a + x.reconnects, 0), noAck: sh.reduce((a, x) => a + x.noAck, 0), stale: sh.reduce((a, x) => a + x.stale, 0), moved: this.moved };
+    const tc = this.tch.map((c) => c.info());
+    out.trades = {
+      conns: tc.length, live: tc.filter((x) => x.status === 'live').length, upSince: this.tradeUpSince,
+      kb: tc.reduce((a, x) => a + x.kb, 0), notes: tc.reduce((a, x) => a + x.notes, 0), tx: this.tx, dupes: this.dupes,
+      reconnects: tc.reduce((a, x) => a + x.reconnects, 0), noAck: tc.reduce((a, x) => a + x.noAck, 0), rejected: tc.reduce((a, x) => a + x.rejected, 0),
+      lagRestarts: this.lagRestarts, missRestarts: this.missRestarts,
+      each: this.tch.map((c) => ({ status: c.status, got: c.got || 0, reconnects: c.reconnects })),
+    };
     return out;
   }
 }

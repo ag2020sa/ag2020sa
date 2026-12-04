@@ -14,121 +14,65 @@ import { TradeFill } from '../src/sources/tradefill.js';
 import { FundingResolver } from '../src/sources/funding.js';
 import { NameRegistry } from '../src/core/score.js';
 import { LIMITS } from '../src/util/limiter.js';
+import { StreamCoverage } from '../src/core/coverage.js';
 
 // العقدة العامة فقط: api.mainnet-beta.solana.com ترفض طلبات المتصفح (403) فكانت تضيف أخطاء بلا فائدة
 const RPCS = ['https://solana-rpc.publicnode.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
-const IDLE_UNWATCH_MS = 10 * 60_000; // عملة بلا أي نشاط 10 دقائق: نوقف بث صفقاتها، ويعود تلقائياً عند أول تغيّر في منحناها
-// بث صفقات كل عملة يحتاج مزوداً موثوقاً: العقدة العامة المجانية لا توصلها كاملة (قياس 4 ديسمبر من جهاز المستخدم:
-// 10.6% فقط — اتصال يوصل ~97% وآخر يؤكد الاشتراك ولا يوصل شيئاً). لذلك يعمل البث بمفتاح Helius المجاني
-// الذي يلصقه المستخدم في الصفحة (يُحفظ في متصفحه فقط). بدونه: الفوليوم من DexScreener ولا يوجد فوليوم حقيقي.
-const heliusWs = (key) => `wss://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(key)}`;
+// بث الصفقات: اشتراك واحد على برنامج pump.fun كله (مثل ما تعمل المشاريع: بث للبرنامج لا لكل عملة)، مجاني من العقدة العامة.
+// كل معاملة لكل العملات تصل بحدثها الكامل، فلا سقف لعدد العملات ولا عملة تعلق على اشتراك معطوب.
+// وأي صفقة تفوته تُكتشف من تغيّر احتياطي منحناها (بث المنحنيات) وتُجلب من البلوكتشين تلقائياً.
 
 export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, live = true, tradeKey = '' } = {}) {
-  const TRADES = !!tradeKey;
   const tracker = new Tracker({ retainMs: retainMin * 60_000 });
-  tracker.tradesOn = TRADES;
+  tracker.tradesOn = true; // بث الصفقات مجاني للجميع (لا يحتاج مفتاحاً)
   const knownSigs = new Set();
-  // جلب ما فات: العقدة العامة أولاً (مجانية)، وHelius احتياط فقط إذا رفضت (يستهلك من رصيد المفتاح)
+  // جلب ما فات: العقدة العامة أولاً (مجانية)، ومفتاح Helius (إن وُجد) احتياط فقط إذا رفضت
   const fill = new TradeFill({ tracker, rpcUrls: tradeKey ? [rpcUrls[0], `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(tradeKey)}`] : rpcUrls });
-  const checks = { missed: 0, repairs: 0 };
   // مصدر تمويل المحافظ المؤثرة (لكشف العناقيد): من العقدة العامة المجانية فقط، بمعدل محدود، ومحفوظ في المتصفح
-  const funding = TRADES ? new FundingResolver({ rpcUrls: [rpcUrls[0]] }) : null;
-  if (funding) { tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w); }
+  const funding = new FundingResolver({ rpcUrls: [rpcUrls[0]] });
+  tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w);
   // سجل الرموز محفوظ في المتصفح: يكشف النسخ المقلدة حتى لو ظهرت الأصلية في جلسة سابقة
   try { tracker.names = new NameRegistry({ store: globalThis.localStorage }); } catch {}
   let namesSavedAt = Date.now();
   let feed = null;
-
-  function watch(coin) {
-    if (!feed || !coin?.curve || coin.phase !== 'curve') return;
-    feed.watchTrades(coin.curve, coin.mint);
-  }
-
-  /**
-   * بعد تأكيد بث صفقات عملة (أول مرة أو بعد انقطاع): نجلب من البلوكتشين كل صفقة بعد آخر صفقة معروفة،
-   * ولا نعتمد على سجل صفقاتها حتى يكتمل الجلب. العملة المرصودة لحظة إطلاقها يصبح سجلها كاملاً منذ الإطلاق.
-   */
-  function repair(coin, at) {
-    if (!tracker.coins.has(coin.mint)) return;
-    const birth = coin.fresh && !!coin.sig;
-    const until = coin.lastSig || (birth ? coin.sig : null);
-    if (!until) { if (coin.tradeCov == null || coin.covHold) coin.tradeCov = at; coin.covHold = false; return; }
-    const hadCov = coin.tradeCov != null;
-    coin.covHold = true;
-    checks.repairs++;
-    fill.request(coin.mint, {
-      until, includeSig: birth && !coin.devSeen ? coin.sig : null,
-      onDone: (ok) => {
-        if (ok) { if (!hadCov) coin.tradeCov = birth ? coin.createdAt - 1 : at; }
-        else coin.tradeCov = at; // تعذر الجلب: السجل كامل من لحظة تأكيد البث فقط
-        coin.covHold = false;
-      },
-    });
-  }
+  // تغطية الصفقات من بث البرنامج: متى يكتمل سجل كل عملة، والفائت يُجلب، ونسبة الاكتمال
+  const sync = new StreamCoverage({ tracker, fill, onMiss: () => feed?.noteMiss() });
+  const cover = (coin) => sync.cover(coin);
 
   if (live && globalThis.WebSocket) {
     feed = new LiveFeed({
-      urls: wsUrls, trades: TRADES, tradeUrls: TRADES ? [heliusWs(tradeKey)] : null,
-      perShard: 150, maxShards: 3, // الخطة المجانية: 5 اتصالات متزامنة (3 للصفقات)
-      onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'live')); },
+      urls: wsUrls, trades: true, tradeConns: 2,
+      onCreate: (c) => { knownSigs.add(c.sig); cover(tracker.addCreate(c, 'live')); },
       onCurve: (curve, a, slot) => {
         const coin = tracker.coinByCurve(curve);
         if (!coin) return;
-        const prev = coin.chain?.realSol;
         tracker.applyChain(coin.mint, a, slot, 'acct');
-        if (coin.phase !== 'curve') return;
-        if (!feed.isWatched(curve)) { if (coin.tradeCov != null) coin.covHold = true; watch(coin); return; } // عادت للنشاط
-        // فحص سلامة: أي تغيّر في احتياطي عملة مغطاة يجب أن تصلنا صفقته؛ إن لم تصل خلال ثوانٍ نجلبها
-        if (coin.tradeCov != null && !coin.covHold && slot != null && prev != null && Math.abs(a.realSol - prev) > 1e-9) {
-          setTimeout(() => {
-            if (coin.lastSlot >= slot || coin.covHold || coin.phase !== 'curve' || !tracker.coins.has(coin.mint)) return;
-            checks.missed++;
-            feed.noteMiss(coin.curve);
-            repair(coin, Date.now());
-          }, 8000);
-        }
+        sync.curve(coin, a, slot);
       },
-      onTrade: (mint, evs, sig, slot) => {
-        const coin = tracker.coins.get(mint);
-        if (!coin) return;
-        const now = Date.now();
-        tracker.markSig(coin, sig);
-        for (const ev of evs) {
-          if (ev.type === 'TradeEvent' && ev.mint === mint) { tracker.noteLatency(now, ev.ts); tracker.addTrade(mint, ev, sig, slot, now); }
-          else if (ev.type === 'CompleteEvent' && ev.mint === mint) tracker.migrate(mint, now, null);
-        }
-      },
-      onTradeAck: (curve, mint, at) => { const coin = tracker.coins.get(mint); if (coin) repair(coin, at); },
-      onTradeGap: (metas) => { for (const m of metas) { const c = tracker.coins.get(m.mint); if (c) c.covHold = true; } },
+      onTx: (evs, sig, slot) => sync.tx(evs, sig, slot),
+      onTradeUp: (t) => sync.up(t),
+      onTradeGap: (from, lastMsgAt) => sync.gap(lastMsgAt),
       onUp: (name, t) => { if (name === 'curves') tracker.curvesLiveSince = t; },
-      onGap: (name) => {
-        if (name !== 'curves') return;
-        tracker.curvesLiveSince = null;
-        // بدون بث المنحنيات لا نعرف إن عادت عملة متوقف بث صفقاتها للنشاط → سجلها لم يعد مضموناً
-        for (const c of tracker.coins.values()) if (c.tradeCov != null && !feed.isWatched(c.curve)) c.tradeCov = null;
-      },
+      onGap: (name) => { if (name === 'curves') tracker.curvesLiveSince = null; },
     });
-    tracker.onMigrate = (coin) => feed.unwatchTrades(coin.curve);
-    tracker.onRemove = (coin) => feed.unwatchTrades(coin.curve);
   }
 
   const pp = new PumpPortalFeed({
-    onCreate: (c) => { if (c.sig) knownSigs.add(c.sig); watch(tracker.addCreate({ ...c, t: Date.now() }, 'pp')); },
+    onCreate: (c) => { if (c.sig) knownSigs.add(c.sig); cover(tracker.addCreate({ ...c, t: Date.now() }, 'pp')); },
     onMigrate: (m) => tracker.migrate(m.mint, Date.now(), m.pool),
   });
   const chain = new ChainCreates({
     rpcUrls, intervalMs: 4000, graceMs: 1500, // احتياط إذا انقطع البث: يلتقط أي إطلاق فات خلال ثوانٍ
     isKnownSig: (s) => knownSigs.has(s),
-    onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'chain')); },
+    onCreate: (c) => { knownSigs.add(c.sig); cover(tracker.addCreate(c, 'chain')); },
   });
   const markets = new Markets({ tracker });
-  const backfill = new Backfill({ tracker });
+  const backfill = new Backfill({ tracker, onAdd: (coin) => cover(coin) });
   const curves = new CurveWatcher({ tracker, rpcUrls });
 
   /** المحافظ الأهم لفحص التمويل: المطور، ثم المحافظ التي تصنع أكبر حصة من فوليوم كل عملة نشطة. */
   function wantFunding(now) {
-    if (!funding) return;
     for (const c of tracker.coins.values()) {
       if (c.phase !== 'curve' || !c.trades.length) continue;
       const vol = new Map(); let tot = 0;
@@ -140,18 +84,12 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     }
   }
 
-  /** صيانة دورية: بث صفقات كل عملة نشطة على المنحنى، وإيقافه للعملات الخامدة. */
+  /** صيانة دورية: محافظ فحص التمويل، وحفظ سجل الرموز، وتنظيف الصفقات المنتظرة لعملات لم تصل. */
   function maintain() {
-    if (!feed) return;
     const now = Date.now();
     wantFunding(now);
+    sync.prune(now);
     if (now - namesSavedAt > 30_000) { namesSavedAt = now; tracker.names.save(); }
-    for (const c of tracker.coins.values()) {
-      if (c.phase !== 'curve' || !c.curve) continue;
-      const idle = now - tracker.lastActivity(c) > IDLE_UNWATCH_MS;
-      if (feed.isWatched(c.curve)) { if (idle && tracker.curvesLiveSince != null) feed.unwatchTrades(c.curve); }
-      else if (!idle) watch(c);
-    }
   }
 
   function start() {
@@ -167,8 +105,9 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   }
 
   const status = () => ({
-    live: feed ? feed.status() : null, liveTrades: !!feed && TRADES, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
-    fill: fill.info(), checks: { ...checks }, trades: tracker.stats.trades, funding: funding ? funding.info() : null,
+    live: feed ? feed.status() : null, liveTrades: !!feed, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
+    tradeStream: sync.info(fill.added),
+    fill: fill.info(), checks: { ...sync.checks }, trades: tracker.stats.trades, funding: funding.info(),
     limits: { publicnode: LIMITS.publicnode.info(), gecko: LIMITS.gecko.info() }, curveFixed: tracker.stats.curveFixed || 0,
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
@@ -188,7 +127,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     },
     detail: (mint) => {
       const c = tracker.coins.get(mint);
-      return c ? { ...tracker.row(c), uri: c.uri, curve: c.curve, sig: c.sig, solUsd: tracker.solUsd, tradesKnown: c.tot.n, watched: !!feed?.isWatched(c.curve) } : null;
+      return c ? { ...tracker.row(c), uri: c.uri, curve: c.curve, sig: c.sig, solUsd: tracker.solUsd, tradesKnown: c.tot.n, watched: sync.since != null && c.tradeCov != null } : null;
     },
   };
 }
