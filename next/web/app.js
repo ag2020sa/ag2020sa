@@ -158,6 +158,8 @@ import { createEngine } from './engine.js';
     ].join('');
   }
 
+  const row = (k, v, f = '') => `<tr><td>${k}${f ? `<div class="f">${f}</div>` : ''}</td><td>${v}</td></tr>`;
+
   // القسم 5: الفوليوم الحقيقي — تفصيل المستبعد حسب القاعدة
   function orgSection(r, m) {
     const o = m.org;
@@ -204,7 +206,7 @@ import { createEngine } from './engine.js';
     if (!r) { $('#detail').innerHTML = '<p class="note">خرجت العملة من مدة التتبع.</p>'; return; }
     const m = r.m, el = $('#drawer'), top = el.scrollTop;
     const pair = r.pair ? esc(r.pair) : '';
-    const row = (k, v, f = '') => `<tr><td>${k}${f ? `<div class="f">${f}</div>` : ''}</td><td>${v}</td></tr>`;
+
     const real = isNum(m.realSol) ? m.realSol : null;
     $('#detail').innerHTML = `
       <div class="dh">${coinCell(r).replace('class="coin"', 'class="coin" style="min-width:0"')}</div>
