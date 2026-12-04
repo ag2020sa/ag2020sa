@@ -8,7 +8,7 @@ import { decodeLogs } from '../solana/decode.js';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class TradeFill {
-  constructor({ tracker, rpcUrls, fetchImpl = (...a) => globalThis.fetch(...a), gapMs = 120, delayMs = 2000, log = () => {} }) {
+  constructor({ tracker, rpcUrls, fetchImpl = (...a) => globalThis.fetch(...a), gapMs = 200, delayMs = 2000, log = () => {} }) {
     Object.assign(this, { tracker, rpcUrls, fetch: fetchImpl, gapMs, delayMs, log });
     this.jobs = new Map(); // mint -> job
     this.workers = 0; this.status = 'idle';
@@ -42,7 +42,7 @@ export class TradeFill {
 
   kick() {
     // حتى 3 عمليات جلب متوازية حتى لا يتأخر الجلب في أوقات الإطلاقات الكثيفة
-    while ((this.workers || 0) < 3 && this.jobs.size > (this.workers || 0)) {
+    while ((this.workers || 0) < 2 && this.jobs.size > (this.workers || 0)) {
       this.workers = (this.workers || 0) + 1;
       this.loop().finally(() => { this.workers--; });
     }

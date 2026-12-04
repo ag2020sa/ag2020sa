@@ -3,6 +3,7 @@
 // DexScreener وGeckoTerminal احتياط فقط للعملات التي لا تغطيها صفقات البث (مثل ما انطلق قبل فتح الصفحة، أو بعد التخرج).
 
 import { WIN_MS, CURVE, docRelations } from './doc.js';
+import { organicWindow } from './organic.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
@@ -91,7 +92,7 @@ export class Tracker {
     const key = sig + ':' + (ev.order ?? 0);
     if (coin.tradeKeys.has(key)) return false;
     coin.tradeKeys.add(key);
-    const tr = { t, sol: ev.sol, isBuy: ev.isBuy, user: ev.user, key };
+    const tr = { t, sol: ev.sol, tok: ev.tok, isBuy: ev.isBuy, user: ev.user, key, sig };
     const arr = coin.trades;
     if (!arr.length || arr[arr.length - 1].t <= t) arr.push(tr);
     else { let i = arr.length - 1; while (i > 0 && arr[i - 1].t > t) i--; arr.splice(i, 0, tr); }
@@ -265,6 +266,7 @@ export class Tracker {
       holders: null, // لا يوجد مصدر مجاني يعطي عدد الهولدرز لكل عملة لحظياً
       prev5: null, netBuy5Sol: null, buy5: null, sell5: null, flowNote: null,
       volSrc: d ? 'dex' : null, tradeCov: coin.tradeCov, trades5: null,
+      orgVol5: null, orgPct: null, org: null, orgNetBuy: null, orgWhy: null,
       dexAt: d?.at ?? null, gtAt: coin.gt?.at ?? null,
     };
 
@@ -279,12 +281,22 @@ export class Tracker {
       m.buys5 = w.buys; m.sells5 = w.sells; m.txs5 = w.buys + w.sells;
       m.uniqueBuyers5 = w.buyers.size; m.uniqueSellers5 = w.sellers.size;
       m.netBuy5Sol = w.buySol - w.sellSol;
+      // الفوليوم الحقيقي: نفس النافذة ونفس الصفقات بعد استبعاد المشبوه (organic.js)
+      const o = organicWindow(coin.trades, now - WIN_MS, now);
+      m.orgPct = o.sol > 0 ? o.orgSol / o.sol : null;
+      if (sol) {
+        m.orgVol5 = o.orgSol * sol;
+        m.orgNetBuy = (o.orgBuySol - o.orgSellSol) * sol;
+        m.org = { ...o, usd: sol };
+      }
       if (sol) {
         m.vol5 = w.sol * sol; m.buy5 = w.buySol * sol; m.sell5 = w.sellSol * sol;
         if (sinceBirth) m.vol24 = coin.tot.sol * sol; // كل صفقات العملة منذ إطلاقها (عمرها أقل من يوم)
         if (sinceBirth || cov <= now - 2 * WIN_MS) m.prev5 = age <= WIN_MS ? 0 : this.tradeWindow(coin, now - 2 * WIN_MS, now - WIN_MS).sol * sol;
       } else { m.vol5 = null; m.buy5 = null; m.sell5 = null; }
     } else {
+      // لماذا لا يوجد فوليوم حقيقي لهذه العملة الآن؟
+      m.orgWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : coin.covHold || cov == null ? 'pending' : 'window';
       // ===== الاحتياط: DexScreener للفوليوم، والصافي من تغيّر الاحتياطي الحقيقي =====
       const pastVol = this.snapAt(coin, now - WIN_MS, (s) => s.vol5 != null);
       if (pastVol) m.prev5 = pastVol.vol5;

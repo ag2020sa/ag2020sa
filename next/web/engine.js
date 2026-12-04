@@ -15,14 +15,18 @@ import { TradeFill } from '../src/sources/tradefill.js';
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
 const IDLE_UNWATCH_MS = 10 * 60_000; // عملة بلا أي نشاط 10 دقائق: نوقف بث صفقاتها، ويعود تلقائياً عند أول تغيّر في منحناها
-// بث صفقات كل عملة متوقف: قياس الكلاود (3 ديسمبر) أظهر أن المزود المجاني لا يوصلها كاملة (إشعارات ناقصة
-// وإعادة اتصال متكررة)، ويرفض طلبات الترميم (HTTP 403)، ويستهلك ~100KB/ث إضافية. الفوليوم من DexScreener.
-const TRADES = false;
+// بث صفقات كل عملة يحتاج مزوداً موثوقاً: العقدة العامة المجانية لا توصلها كاملة (قياس 4 ديسمبر من جهاز المستخدم:
+// 10.6% فقط — اتصال يوصل ~97% وآخر يؤكد الاشتراك ولا يوصل شيئاً). لذلك يعمل البث بمفتاح Helius المجاني
+// الذي يلصقه المستخدم في الصفحة (يُحفظ في متصفحه فقط). بدونه: الفوليوم من DexScreener ولا يوجد فوليوم حقيقي.
+const heliusWs = (key) => `wss://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(key)}`;
 
-export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, live = true } = {}) {
+export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, live = true, tradeKey = '' } = {}) {
+  const TRADES = !!tradeKey;
   const tracker = new Tracker({ retainMs: retainMin * 60_000 });
+  tracker.tradesOn = TRADES;
   const knownSigs = new Set();
-  const fill = new TradeFill({ tracker, rpcUrls });
+  // جلب ما فات: العقدة العامة أولاً (مجانية)، وHelius احتياط فقط إذا رفضت (يستهلك من رصيد المفتاح)
+  const fill = new TradeFill({ tracker, rpcUrls: tradeKey ? [rpcUrls[0], `https://mainnet.helius-rpc.com/?api-key=${encodeURIComponent(tradeKey)}`] : rpcUrls });
   const checks = { missed: 0, repairs: 0 };
   let feed = null;
 
@@ -55,7 +59,8 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
 
   if (live && globalThis.WebSocket) {
     feed = new LiveFeed({
-      urls: wsUrls, trades: TRADES,
+      urls: wsUrls, trades: TRADES, tradeUrls: TRADES ? [heliusWs(tradeKey)] : null,
+      perShard: 150, maxShards: 3, // الخطة المجانية: 5 اتصالات متزامنة (3 للصفقات)
       onCreate: (c) => { knownSigs.add(c.sig); watch(tracker.addCreate(c, 'live')); },
       onCurve: (curve, a, slot) => {
         const coin = tracker.coinByCurve(curve);
