@@ -82,4 +82,20 @@ export class CurveWatcher {
     }
     this.timer = setTimeout(() => this.tick(), this.gapMs);
   }
+
+  /** قراءة فورية لاحتياطي منحنيات عملات محددة (100 في الطلب) → Map(mint → حالة المنحنى). تُطبَّق على المتتبع أيضاً. */
+  async readMany(coins) {
+    const out = new Map();
+    const list = coins.filter((c) => c.curve);
+    for (let i = 0; i < list.length; i += 100) {
+      const part = list.slice(i, i + 100);
+      const res = await this.rpc('getMultipleAccounts', [part.map((c) => c.curve), { encoding: 'base64', commitment: 'confirmed' }]);
+      const slot = res.context?.slot ?? null;
+      res.value.forEach((acc, k) => {
+        const a = acc && parseCurveAccount(acc.data[0]);
+        if (a) { out.set(part[k].mint, a); this.tracker.applyChain(part[k].mint, a, slot, 'acct'); this.reads++; }
+      });
+    }
+    return out;
+  }
 }

@@ -5,14 +5,14 @@ import { Tracker } from '../src/core/tracker.js';
 import { StreamCoverage } from '../src/core/coverage.js';
 
 // أداة بناء: متتبع بساعة يدوية، وجلب وهمي يسجل الطلبات، ومؤقتات تُشغَّل يدوياً
-function setup() {
+function setup({ streamSlot = () => null, readCurves = null } = {}) {
   const clock = { t: 10_000_000 };
   const tracker = new Tracker({ now: () => clock.t });
   const reqs = [];
   const fill = { request: (mint, job) => reqs.push({ mint, ...job }) };
   const timers = [];
   const misses = [];
-  const sync = new StreamCoverage({ tracker, fill, now: () => clock.t, setTimer: (f) => timers.push(f), onMiss: (c) => misses.push(c.mint) });
+  const sync = new StreamCoverage({ tracker, fill, now: () => clock.t, setTimer: (f) => timers.push(f), onMiss: (c) => misses.push(c.mint), streamSlot, readCurves });
   const runTimers = () => { const fs = timers.splice(0); fs.forEach((f) => f()); };
   return { clock, tracker, reqs, sync, timers, runTimers, misses };
 }
@@ -75,6 +75,9 @@ test('تسلسل الاحتياطي: صفقات متصلة بلا فجوة، و�
   assert.deepEqual(misses, [MINT]);
   assert.equal(reqs.length, 1);
   assert.equal(reqs[0].until, 'T3'); // نجلب ما بعد آخر صفقة متصلة
+  assert.equal(coin.covHold, false); // في الخلفية: العملة تبقى معروضة
+  reqs[0].onDone(false);
+  assert.equal(coin.tradeCov, coin.createdAt - 1); // تعذر جلب صفقة مفردة لا يُسقط تغطية العملة
   // صفقة متأخرة عن ترتيبها لا تُقارن ولا تكسر التسلسل
   sync.tx([trade({ sol: 9, realSol: 99 })], 'Tlate', 90);
   assert.equal(sync.checks.breaks, 1);
@@ -96,6 +99,59 @@ test('آخر صفقة فاتت البث ولا تليها صفقة: تُكتشف
   assert.equal(sync.checks.tail, 1);
   assert.equal(reqs.length, 1);
   assert.equal(reqs[0].until, 'T1');
+  assert.equal(coin.covHold, false);
+});
+
+test('تأخر البث نفسه ليس فقداً: لا نحكم بالفوات حتى يتجاوز البث بلوك التغيّر', () => {
+  let ss = 100;
+  const { clock, tracker, reqs, sync, runTimers } = setup({ streamSlot: () => ss });
+  sync.up(clock.t - 60_000);
+  const coin = sync.cover(tracker.addCreate({ mint: MINT, sig: 'C0', t: clock.t, slot: 100 }, 'live'));
+  sync.curve(coin, acct(1), 100);
+  sync.curve(coin, acct(2), 110); // المنحنى تغيّر عند البلوك 110 والبث ما زال عند 100
+  runTimers();
+  assert.equal(sync.checks.tail, 0); // أُجّل الحكم
+  sync.tx([trade({ sol: 2, realSol: 2 })], 'T1', 110); ss = 111; // وصلت متأخرة
+  runTimers();
+  assert.equal(sync.checks.tail, 0);
+  assert.equal(reqs.length, 0);
+  // أما إذا تجاوز البث البلوك ولم تصل: فائتة
+  sync.curve(coin, acct(3), 120); ss = 130;
+  runTimers();
+  assert.equal(sync.checks.tail, 1);
+});
+
+test('أثناء جلب ما فات بعد انقطاع: الفوليوم الحقيقي يظهر تقريبياً بدل «يُجمع»، والسكور ينتظر الاكتمال', () => {
+  const { clock, tracker, reqs, sync } = setup();
+  tracker.solUsd = 200; tracker.curvesLiveSince = null; tracker.tradesOn = true;
+  sync.up(clock.t - 60_000);
+  const coin = sync.cover(tracker.addCreate({ mint: MINT, sig: 'C0', t: clock.t - 30_000, slot: 100, dev: 'Dev' }, 'live'));
+  sync.tx([trade({ sol: 1, realSol: 1, user: 'A' })], 'T1', 101);
+  let m = tracker.metrics(coin);
+  assert.ok(m.orgVol5 > 0); assert.equal(m.orgApprox, false); assert.ok(m.score);
+  sync.gap(clock.t); clock.t += 3000; sync.up(clock.t); // انقطاع: كل العملات المغطاة تُجلب (بث المنحنيات لم يكن ثابتاً)
+  assert.equal(reqs.length, 1); assert.equal(coin.covHold, true);
+  m = tracker.metrics(coin);
+  assert.ok(m.orgVol5 > 0); assert.equal(m.orgApprox, true); assert.equal(m.score, null); assert.equal(m.scoreWhy, 'pending');
+  reqs[0].onDone(true);
+  m = tracker.metrics(coin);
+  assert.equal(m.orgApprox, false); assert.ok(m.score);
+});
+
+test('تغيّر الفوليوم الحقيقي عن الـ5 دقائق السابقة', () => {
+  const { clock, tracker, sync } = setup();
+  tracker.solUsd = 100;
+  sync.up(clock.t - 60_000);
+  const coin = sync.cover(tracker.addCreate({ mint: MINT, sig: 'C0', t: clock.t, slot: 100, dev: 'Dev' }, 'live'));
+  let rs = 0;
+  const buy = (user, sol, slot) => { rs += sol; sync.tx([trade({ user, sol, realSol: rs })], 'S' + slot, slot); };
+  buy('A', 1, 101); buy('B', 1, 102); // الدقائق الخمس الأولى: 2 SOL
+  clock.t += 6 * 60_000;
+  buy('C', 1, 201); buy('D', 2, 202); // الحالية: 3 SOL
+  const m = tracker.metrics(coin);
+  assert.ok(Math.abs(m.orgVol5 - 300) < 1e-6);
+  assert.ok(Math.abs(m.orgPrev5 - 200) < 1e-6);
+  assert.ok(Math.abs(m.orgChg - 0.5) < 1e-9); // ▲50%
 });
 
 test('انقطاع البث: لا نعتمد على السجل، وعند العودة نجلب فقط للعملات التي تغيّر منحناها أثناءه', () => {
@@ -140,4 +196,38 @@ test('عملة من قبل فتح الصفحة: التغطية من الآن ب�
   assert.equal(reqs.length, 0);
   assert.equal(coin.tradeCov, clock.t);
   assert.equal(coin.covHold, false);
+});
+
+test('بعد انقطاع شمل المنحنيات: قراءة المنحنى تحسم — نفس احتياطي ما قبل الانقطاع = لا جلب، وغيره = جلب صفقات الانقطاع', async () => {
+  const B = 'Bm11111111111111111111111111111111111111112';
+  const reads = new Map([[MINT, acct(1)], [B, acct(7)]]);
+  const { clock, tracker, reqs, sync } = setup({ readCurves: async () => reads });
+  tracker.curvesLiveSince = null;
+  sync.up(clock.t - 60_000);
+  const a = sync.cover(tracker.addCreate({ mint: MINT, sig: 'C0', t: clock.t - 50_000, slot: 100 }, 'live'));
+  const b = sync.cover(tracker.addCreate({ mint: B, sig: 'C1', t: clock.t - 50_000, slot: 100 }, 'live'));
+  sync.tx([trade({ sol: 1, realSol: 1 })], 'TA', 101);
+  sync.tx([trade({ mint: B, sol: 1, realSol: 1 })], 'TB', 101);
+  sync.gap(clock.t); clock.t += 30_000; sync.up(clock.t);
+  assert.equal(a.covHold, true); assert.equal(b.covHold, true);
+  await new Promise((r) => setTimeout(r, 0)); await new Promise((r) => setTimeout(r, 0));
+  assert.equal(a.covHold, false); // لم يتداول أثناء الانقطاع
+  assert.equal(reqs.length, 1); assert.equal(reqs[0].mint, B); assert.equal(reqs[0].until, 'TB'); // جلب صفقات الانقطاع فقط
+});
+
+test('بعد الانقطاع: أول صفقة تحسم — احتياطيها قبل الصفقة يطابق ما قبل الانقطاع = لم يفت شيء، وإلا يُجلب', () => {
+  const B = 'Bm11111111111111111111111111111111111111112';
+  const { clock, tracker, reqs, sync } = setup({ readCurves: () => new Promise(() => {}) }); // قراءة لا تنتهي: الحسم من البث
+  tracker.curvesLiveSince = null;
+  sync.up(clock.t - 60_000);
+  const a = sync.cover(tracker.addCreate({ mint: MINT, sig: 'C0', t: clock.t - 50_000, slot: 100 }, 'live'));
+  const b = sync.cover(tracker.addCreate({ mint: B, sig: 'C1', t: clock.t - 50_000, slot: 100 }, 'live'));
+  sync.tx([trade({ sol: 1, realSol: 1 })], 'TA', 101);
+  sync.tx([trade({ mint: B, sol: 1, realSol: 1 })], 'TB', 101);
+  sync.gap(clock.t); clock.t += 20_000; sync.up(clock.t);
+  sync.tx([trade({ sol: 1, realSol: 2 })], 'TA2', 200);             // قبلها 1 = ما قبل الانقطاع
+  sync.tx([trade({ mint: B, sol: 1, realSol: 5 })], 'TB2', 200);    // قبلها 4 ≠ 1: فاتت صفقات
+  assert.equal(a.covHold, false);
+  assert.equal(b.covHold, true);
+  assert.equal(reqs.length, 1); assert.equal(reqs[0].mint, B); assert.equal(reqs[0].until, 'TB');
 });

@@ -89,9 +89,10 @@ test('المتتبع: الإطلاق مع صفقة المطور يعطي الس�
   assert.ok(near(m.prev5, te.sol * 200));
   assert.ok(near(m.vol24, (te.sol + 2) * 200)); // كل التداول منذ الإطلاق
 
-  // أثناء ترميم فجوة في البث: لا نعتمد على السجل
+  // أثناء ترميم فجوة في البث: نعرض ما نعرفه بعلامة «تقريبي»، ولا سكور حتى يكتمل
   coin.covHold = true;
-  assert.notEqual(tr.metrics(coin).volSrc, 'live');
+  m = tr.metrics(coin);
+  assert.equal(m.volSrc, 'live'); assert.equal(m.orgApprox, true); assert.equal(m.score, null);
 });
 
 test('المتتبع: قراءة حساب أقدم لا تكتب فوق احتياطي أحدث، والصفقة لا تكتب فوق نهاية نفس البلوك', () => {

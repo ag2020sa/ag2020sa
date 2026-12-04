@@ -153,15 +153,17 @@ class Channel {
 
 export class LiveFeed {
   constructor({ urls = ['wss://solana-rpc.publicnode.com'], tradeUrls = null, onCreate, onCurve, onTx, onTradeUp, onTradeGap, onUp, onGap, log = () => {},
-    WS = globalThis.WebSocket, ackMs = 5000, trades = true, tradeConns = 2, tradeIdleMs = 6000, lagRatio = 0.85, now = () => Date.now() }) {
-    Object.assign(this, { urls, tradeUrls: tradeUrls || urls, onCreate, onCurve, onTx, onTradeUp, onTradeGap, onUp, onGap, log, WS, ackMs, trades, tradeConns, tradeIdleMs, lagRatio, now });
+    WS = globalThis.WebSocket, ackMs = 5000, trades = true, tradeConns = 2, tradeIdleMs = 12_000, tradeAckMs = 30_000, lagRatio = 0.85, now = () => Date.now() }) {
+    Object.assign(this, { urls, tradeUrls: tradeUrls || urls, onCreate, onCurve, onTx, onTradeUp, onTradeGap, onUp, onGap, log, WS, ackMs, trades, tradeConns, tradeIdleMs, tradeAckMs, lagRatio, now });
     this.seenSigs = new Set();
     this.creates = 0; this.curveNotes = 0;
     // قناتا إطلاقات متطابقتان على اتصالين مستقلين: إذا أغلق المزود أحدهما لا تفوت أي عملة أثناء إعادة الاتصال
     this.ch = { creates: this.mk('creates', 60_000), creates2: this.mk('creates2', 60_000), curves: this.mk('curves', 20_000, 20_000) };
-    // بث الصفقات: اشتراك واحد على البرنامج كله، على عدة اتصالات متطابقة (pump.fun لا يسكت ثوانٍ: السكوت = اتصال معطوب)
+    // بث الصفقات: اشتراك واحد على البرنامج كله، على عدة اتصالات متطابقة (pump.fun لا يسكت طويلاً: السكوت = اتصال معطوب).
+    // تأكيد اشتراك بهذا الحجم قد يتأخر عشرات الثواني عند العقدة العامة (قيس 14.6ث لاشتراك المنحنيات)، فلا نقطعه مبكراً.
     this.tch = [];
-    if (trades) for (let i = 0; i < tradeConns; i++) this.tch.push(this.mk(i ? 'trades' + (i + 1) : 'trades', tradeIdleMs, ackMs, this.tradeUrls));
+    if (trades) for (let i = 0; i < tradeConns; i++) this.tch.push(this.mk(i ? 'trades' + (i + 1) : 'trades', tradeIdleMs, tradeAckMs, this.tradeUrls));
+    this.maxSlot = null; // أعلى بلوك وصل من بث البرنامج: لمعرفة هل تجاوز البث بلوكاً معيناً (فحص الفائت لا يتأثر بتأخر البث)
     this.txSeen = new Set(); this.txSeenOld = new Set(); // توقيعات وصلت (من أي اتصال) لحذف التكرار
     this.tx = 0; this.dupes = 0; this.lagRestarts = 0; this.missRestarts = 0; this.misses = [];
     this.tradeUp = false; this.tradeUpSince = null;
@@ -223,14 +225,17 @@ export class LiveFeed {
     this.win = { at: now, uniq: 0 };
   }
 
-  /** صفقة فاتت البث (اكتُشفت من تغيّر احتياطي منحنى): كثرتها خلال دقيقة = عقدة تسقط رسائل → نعيد أضعف اتصال. */
+  /**
+   * صفقة فاتت البث (فجوة في تسلسل الاحتياطي): كثرتها خلال دقيقة = عقدة تسقط رسائل → نعيد أضعف اتصال،
+   * بشرط وجود اتصال حي آخر يغطي أثناء إعادته (لا نصنع انقطاعاً بأيدينا).
+   */
   noteMiss() {
     const now = this.now();
     this.misses = this.misses.filter((t) => now - t < 60_000);
     this.misses.push(now);
     if (this.misses.length < 15 || now - (this.lastMissRestart || 0) < 60_000) return;
     const live = this.tch.filter((c) => c.upSince != null).sort((a, b) => (a.wgot || 0) - (b.wgot || 0));
-    if (!live.length) return;
+    if (live.length < 2) return;
     this.lastMissRestart = now; this.misses = []; this.missRestarts++;
     live[0].restart('missed');
   }
@@ -272,6 +277,8 @@ export class LiveFeed {
     const v = res?.value;
     if (!v?.signature) return;
     c.wgot = (c.wgot || 0) + 1; c.got = (c.got || 0) + 1; c.lastTxAt = this.now();
+    const sl = res.context?.slot;
+    if (sl != null && (this.maxSlot == null || sl > this.maxSlot)) this.maxSlot = sl;
     if (this.txSeen.has(v.signature) || this.txSeenOld.has(v.signature)) { this.dupes++; return; }
     this.txSeen.add(v.signature);
     if (this.txSeen.size > 40_000) { this.txSeenOld = this.txSeen; this.txSeen = new Set(); }
@@ -292,7 +299,7 @@ export class LiveFeed {
       conns: tc.length, live: tc.filter((x) => x.status === 'live').length, upSince: this.tradeUpSince,
       kb: tc.reduce((a, x) => a + x.kb, 0), notes: tc.reduce((a, x) => a + x.notes, 0), tx: this.tx, dupes: this.dupes,
       reconnects: tc.reduce((a, x) => a + x.reconnects, 0), noAck: tc.reduce((a, x) => a + x.noAck, 0), rejected: tc.reduce((a, x) => a + x.rejected, 0),
-      lagRestarts: this.lagRestarts, missRestarts: this.missRestarts,
+      lagRestarts: this.lagRestarts, missRestarts: this.missRestarts, maxSlot: this.maxSlot,
       each: this.tch.map((c) => ({ status: c.status, got: c.got || 0, reconnects: c.reconnects })),
     };
     return out;

@@ -89,6 +89,7 @@ h3{font-size:15px;margin:18px 0 6px}
 
 /* الفوليوم الحقيقي */
 .orgp{font-size:11px;margin-inline-start:2px}
+.orgc{font-size:11px;margin-inline-start:3px;white-space:nowrap}
 .warn{color:var(--warn)}
 button.pill{font:inherit;cursor:pointer;border:1px solid transparent}
 button.pill:hover{border-color:var(--line)}

@@ -296,13 +296,16 @@ export class Tracker {
       holders: null, // لا يوجد مصدر مجاني يعطي عدد الهولدرز لكل عملة لحظياً
       prev5: null, netBuy5Sol: null, buy5: null, sell5: null, flowNote: null,
       volSrc: d ? 'dex' : null, tradeCov: coin.tradeCov, trades5: null,
-      orgVol5: null, orgPct: null, org: null, orgNetBuy: null, orgWhy: null, score: null, scoreWhy: null,
+      orgVol5: null, orgPct: null, org: null, orgNetBuy: null, orgWhy: null, orgPrev5: null, orgChg: null, orgApprox: false, score: null, scoreWhy: null,
       dexAt: d?.at ?? null, gtAt: coin.gt?.at ?? null,
     };
 
     // ===== المصدر الأول: صفقات البلوكتشين نفسها (لحظية ودقيقة) إذا كانت مغطاة كاملة للنافذة =====
-    const cov = coin.covHold ? null : coin.tradeCov; // أثناء ترميم فجوة في البث لا نعتمد على سجل الصفقات
+    // أثناء جلب صفقات فاتت (انقطاع البث أو بداية التغطية) نعرض ما نعرفه «تقريبياً» بدل إخفائه، ولا سكور حتى يكتمل
+    const approx = !!coin.covHold;
+    const cov = coin.tradeCov ?? (approx && coin.fresh ? coin.createdAt - 1 : null);
     const sinceBirth = cov != null && cov <= coin.createdAt;
+    m.orgApprox = approx;
     const cur = coin.phase === 'curve' && cov != null && (sinceBirth || cov <= now - WIN_MS);
     if (cur) {
       const w = this.tradeWindow(coin, now - WIN_MS, now);
@@ -317,7 +320,7 @@ export class Tracker {
       if (ring) o.ringSisters = [...ring.sisters].map((m) => this.coins.get(m)?.symbol || m.slice(0, 4));
       if (this.fundKnown) { let k = 0; for (const tr of coin.trades) if (tr.t > now - WIN_MS && this.fundKnown(tr.user)) k += tr.sol; o.fundCheckedSol = k; }
       m.orgPct = o.sol > 0 ? o.orgSol / o.sol : null;
-      if (sinceBirth) {
+      if (sinceBirth && !approx) {
         const d = coin.dv;
         m.score = migrationScore({
           progress: m.progress, realSol: m.realSol, trades: coin.tot.n, devTrades: d?.n || 0, devNetSol: d ? d.bSol - d.sSol : 0,
@@ -331,6 +334,16 @@ export class Tracker {
         m.orgVol5 = o.orgSol * sol;
         m.orgNetBuy = (o.orgBuySol - o.orgSellSol) * sol;
         m.org = { ...o, usd: sol };
+        // تغيّر الفوليوم الحقيقي عن الـ5 دقائق السابقة (إذا كانت مغطاة كاملة)؛ يُحسب كل 15 ثانية لأنها تتغير ببطء
+        if (age > WIN_MS && (sinceBirth || cov <= now - 2 * WIN_MS)) {
+          let pc = coin.orgPrevCache;
+          if (!pc || now - pc.at > 15_000) {
+            const p = organicWindow(coin.trades, now - 2 * WIN_MS, now - WIN_MS, undefined, { dev: coin.dev, launchWallets: coin.launchWallets, funderOf: this.funderOf, ringWallets: ring?.wallets, createSig: coin.sig });
+            pc = coin.orgPrevCache = { at: now, sol: p.orgSol };
+          }
+          m.orgPrev5 = pc.sol * sol;
+          m.orgChg = pc.sol > 0 ? o.orgSol / pc.sol - 1 : o.orgSol > 0 ? 'new' : null;
+        }
       }
       if (sol) {
         m.vol5 = w.sol * sol; m.buy5 = w.buySol * sol; m.sell5 = w.sellSol * sol;
@@ -339,7 +352,7 @@ export class Tracker {
       } else { m.vol5 = null; m.buy5 = null; m.sell5 = null; }
     } else {
       // لماذا لا يوجد فوليوم حقيقي لهذه العملة الآن؟
-      m.orgWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : coin.covHold || cov == null ? 'pending' : 'window';
+      m.orgWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : cov == null ? 'pending' : 'window';
       // ===== الاحتياط: DexScreener للفوليوم، والصافي من تغيّر الاحتياطي الحقيقي =====
       const pastVol = this.snapAt(coin, now - WIN_MS, (s) => s.vol5 != null);
       if (pastVol) m.prev5 = pastVol.vol5;
@@ -376,7 +389,7 @@ export class Tracker {
 
     Object.assign(m, docRelations({ mc: m.mc, liq: m.liq, vol5: m.vol5, buy5: m.buy5, sell5: m.sell5, prev5: m.prev5 }));
     // لماذا لا يوجد سكور؟
-    if (!m.score) m.scoreWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : coin.covHold || cov == null ? 'pending' : 'history';
+    if (!m.score) m.scoreWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : approx || cov == null ? 'pending' : 'history';
     return m;
   }
 
