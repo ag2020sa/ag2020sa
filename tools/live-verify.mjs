@@ -95,7 +95,7 @@ async function main() {
   page.on('response', (r) => { if (r.status() >= 400) log('HTTP', r.status(), r.url().slice(0, 140), r.headers()['content-type']); });
   // نختبر الرابط المنشور فعلاً إن وُجد، وإلا نسخة الكود المحلية من نفس الـ commit
   let target = 'http://localhost:8787/';
-  const HOST = process.env.TARGET_URL;
+  const HOST = process.env.TARGET_URL === 'local' ? '' : process.env.TARGET_URL;
   if (HOST && !MOCK) {
     // ننتظر حتى ينشر GitHub Pages نفس النسخة (نقارن ملف version.json) — حتى 6 دقائق
     const want = (await readF('version.json', 'utf8').catch(() => '')).trim();
@@ -239,6 +239,59 @@ async function main() {
     if (c && Math.abs(c.vSol - 30 - c.realSol) > 0.01 && curveOdd.length < 6) curveOdd.push({ mint: r.mint, name: r.name, init: r.init, phase: r.m.phase, chain: c });
   }
 
+  // (5) بث الصفقات من برنامج pump.fun كله: هل تصل كل صفقات العملات المغطاة؟ مقارنة بتواقيع منحنياتها على البلوكتشين
+  const PUMP = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
+  const upSec = Math.max(1, (tEnd - openedAt) / 1000);
+  let pumpRate = null;
+  try {
+    const ps = await rpc('getSignaturesForAddress', [PUMP, { limit: 1000 }]);
+    const ts = ps.filter((x) => x.blockTime).map((x) => x.blockTime);
+    if (ts.length > 10) pumpRate = { sigs: ps.length, failed: ps.filter((x) => x.err).length, perSec: ps.length / Math.max(1, Math.max(...ts) - Math.min(...ts)) };
+  } catch (e) { errors.push('pump rate: ' + e.message); }
+  const tstat = final.status.live?.trades || null;
+  const stream = { trades: tstat, tradeStream: final.status.tradeStream, checks: final.status.checks, fill: final.status.fill,
+    notesPerSec: tstat ? tstat.notes / upSec : null, txPerSec: tstat ? tstat.tx / upSec : null, kbPerSec: tstat ? tstat.kb / upSec : null, pumpChain: pumpRate };
+  const act = rows.filter((r) => r.m.phase === 'curve' && r.curve && (r.m.txs5 || 0) >= 2).sort((a, b) => (b.m.txs5 || 0) - (a.m.txs5 || 0)).slice(0, 30);
+  const winFrom = tEnd - 6 * 60_000, winTo = tEnd - 25_000;
+  const tradeComp = [], missDetail = [];
+  for (const r of act) {
+    const pt = await page.evaluate((m) => window.MI.trades(m), r.mint);
+    if (!pt || pt.cov == null) { tradeComp.push({ mint: r.mint, name: r.name, cov: null }); continue; }
+    const from = Math.max(winFrom, pt.cov + 3000);
+    let sigs; try { sigs = await rpc('getSignaturesForAddress', [r.curve, { limit: 1000 }]); } catch (e) { errors.push('curve sigs: ' + e.message); continue; }
+    const chainS = sigs.filter((x) => !x.err && x.blockTime && x.blockTime * 1000 >= from && x.blockTime * 1000 <= winTo);
+    const pageSigs = new Set(pt.list.map((x) => x[0]));
+    const miss = chainS.filter((x) => !pageSigs.has(x.signature));
+    tradeComp.push({ mint: r.mint, name: r.name, chainTx: chainS.length, missing: miss.length, hold: pt.hold, txs5: r.m.txs5, vol5: r.m.vol5, org5: r.m.orgVol5, orgPct: r.m.orgPct, volSrc: r.m.volSrc });
+    for (const x of miss.slice(0, 2)) {
+      if (missDetail.length >= 14) break;
+      try {
+        const tx = await rpc('getTransaction', [x.signature, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+        const logs = tx?.meta?.logMessages || [];
+        const evs = decodeLogs(logs);
+        missDetail.push({ sig: x.signature.slice(0, 20), coin: r.name, slot: tx?.slot, ix: logs.filter((l) => /Instruction: /.test(l)).map((l) => l.replace(/^Program log: Instruction: /, '')).slice(0, 6),
+          events: evs.map((e) => e.type + (e.mint && e.mint !== r.mint ? '(other)' : '')), dataDiscs: logs.filter((l) => l.startsWith('Program data: ')).map((l) => Buffer.from(l.slice(14), 'base64').subarray(0, 8).toString('hex')),
+          truncated: logs.some((l) => /truncated/i.test(l)), top: [...new Set(logs.filter((l) => / invoke \[1\]/.test(l)).map((l) => l.split(' ')[1]))] });
+      } catch (e) { missDetail.push({ sig: x.signature.slice(0, 20), err: e.message }); }
+    }
+  }
+  const tcTot = tradeComp.reduce((a, x) => a + (x.chainTx || 0), 0), tcMiss = tradeComp.reduce((a, x) => a + (x.missing || 0), 0);
+
+  // (6) الفوليوم الحقيقي: كم عملة لها رقم، وكم نسبته من الكلي، وأي القواعد استبعدت أكثر
+  const cr = rows.filter((r) => r.m.phase === 'curve');
+  const withOrg = cr.filter((r) => r.m.orgVol5 != null);
+  const byWhy = cr.reduce((a, r) => { const k = r.m.orgVol5 != null ? (r.m.orgApprox ? 'approx' : 'value') : (r.m.orgWhy || 'none'); a[k] = (a[k] || 0) + 1; return a; }, {});
+  const sumSol = withOrg.reduce((a, r) => a + (r.m.org?.sol || 0), 0), sumOrg = withOrg.reduce((a, r) => a + (r.m.org?.orgSol || 0), 0);
+  const ruleSol = {};
+  for (const r of withOrg) for (const [k, v] of Object.entries(r.m.org?.byRule || {})) ruleSol[k] = (ruleSol[k] || 0) + v;
+  const realVol = { curveCoins: cr.length, states: byWhy, totalSol5: sumSol, organicSol5: sumOrg, organicShare: sumSol ? sumOrg / sumSol : null,
+    excludedByRuleSol: Object.fromEntries(Object.entries(ruleSol).sort((a, b) => b[1] - a[1])),
+    top: withOrg.sort((a, b) => (b.m.vol5 || 0) - (a.m.vol5 || 0)).slice(0, 15).map((r) => ({ name: r.name, ageMin: Math.round((tEnd - r.createdAt) / 60000), vol5: Math.round(r.m.vol5 || 0), org5: Math.round(r.m.orgVol5 || 0), pct: r.m.orgPct != null ? Math.round(r.m.orgPct * 100) : null, chg: r.m.orgChg,
+      rules: Object.entries(r.m.org?.byRule || {}).filter((e) => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ':' + v.toFixed(2)) })) };
+  log('STREAM', JSON.stringify({ notesPerSec: stream.notesPerSec, txPerSec: stream.txPerSec, kbPerSec: stream.kbPerSec, pumpChain: pumpRate, checks: stream.checks, fill: stream.fill, tradeStream: stream.tradeStream }));
+  log('TRADES vs CHAIN', tcTot, 'missing', tcMiss);
+  log('REALVOL', JSON.stringify({ states: byWhy, share: realVol.organicShare, rules: realVol.excludedByRuleSol }));
+
   // لقطات الشاشة
   await page.screenshot({ path: `${OUT}/desktop.png` });
   const first = await page.$('#rows tr');
@@ -260,6 +313,8 @@ async function main() {
     netBuy5: { compared: net.length, medianAbsErrSol: median(netAbs), within0_25Sol: netAbs.filter((e) => e <= 0.25).length, sample: net.slice(0, 15) },
     dexscreener: { compared: dex.length, mcMedianRelErr: median(mcErr), sample: dex.slice(0, 10) },
     diagnostics: { rpcProbe, errorKinds: errors.reduce((a, e) => { const k = e.replace(/https?:\/\/[^ ']+/g, 'URL').slice(0, 90); a[k] = (a[k] || 0) + 1; return a; }, {}), ppPools: final.status.ppPools, ppOtherSample: final.status.ppOtherSample, missingDecoded, curveOdd, finalStatus: final.status },
+    stream, tradeVsChain: { coins: tradeComp.length, chainTx: tcTot, missing: tcMiss, complete: tcTot ? 1 - tcMiss / tcTot : null, perCoin: tradeComp, missDetail },
+    realVolume: realVol,
     timeline,
   };
   await writeFile(`${OUT}/report.json`, JSON.stringify(report, null, 2));
@@ -273,6 +328,9 @@ async function main() {
     `## القيمة السوقية مقابل البلوكتشين`, `قورنت ${report.mcVsChain.n} · الخطأ النسبي الوسيط ${report.mcVsChain.median != null ? pct(report.mcVsChain.median) : '—'} · ضمن 2%: ${report.mcVsChain.within2}`,
     `للمقارنة: قيمة DexScreener مقابل البلوكتشين — الخطأ الوسيط ${report.dexVsChainMc.median != null ? pct(report.dexVsChainMc.median) : '—'} · أكثر من 20%: ${report.dexVsChainMc.over20pct} من ${report.dexVsChainMc.n}`,
     `## مصادر السيولة في الصفحة`, JSON.stringify(report.realLiquidityBySrc),
+    `## بث الصفقات (البرنامج كله)`, `رسائل/ث ${stream.notesPerSec?.toFixed(1)} · معاملات مفكوكة/ث ${stream.txPerSec?.toFixed(1)} · KB/ث ${stream.kbPerSec?.toFixed(1)} · معدل البرنامج على البلوكتشين/ث ${pumpRate?.perSec?.toFixed(1)} · ${JSON.stringify(stream.checks)} · ${JSON.stringify(stream.fill)}`,
+    `## صفقات العملات النشطة مقابل البلوكتشين`, `${tradeComp.length} عملة · معاملات على البلوكتشين ${tcTot} · ناقصة في الصفحة ${tcMiss} (${tcTot ? pct(1 - tcMiss / tcTot) : '—'} مكتمل)`,
+    `## الفوليوم الحقيقي`, `حالات الخانة: ${JSON.stringify(byWhy)} · نسبة الحقيقي من الكلي ${realVol.organicShare != null ? pct(realVol.organicShare) : '—'} · المستبعد حسب القاعدة (SOL): ${JSON.stringify(realVol.excludedByRuleSol)}`,
   ].join('\n\n');
   await writeFile(`${OUT}/report.md`, md + '\n');
   log(md);

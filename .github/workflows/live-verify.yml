@@ -6,6 +6,9 @@ on:
       minutes:
         description: 'مدة التشغيل بالدقائق'
         default: '9'
+      target:
+        description: 'الرابط المختبَر (local = نسخة الكود نفسها من هذا الفرع)'
+        default: 'https://ag2020sa.github.io/ag2020sa/'
   push:
     branches: [meme-intelligence]
     paths-ignore: ['verify/**', '**.md', 'tools/stream-test.mjs', 'tools/latency-test.mjs', 'tools/ws-probe.mjs', 'tools/pn-probe.mjs', 'tools/trade-probe.mjs', 'tools/key-check.mjs', '.github/workflows/**']
@@ -30,7 +33,7 @@ jobs:
       - name: Live verification on real data
         env:
           VERIFY_MINUTES: ${{ github.event.inputs.minutes || '9' }}
-          TARGET_URL: https://ag2020sa.github.io/ag2020sa/
+          TARGET_URL: ${{ github.event.inputs.target || 'https://ag2020sa.github.io/ag2020sa/' }}
         run: node tools/live-verify.mjs
       - name: Save report
         if: always()
