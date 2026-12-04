@@ -4,6 +4,8 @@
 // - الممول العام (منصات التداول ومحافظ الخدمات: 1000 معاملة أو أكثر خلال أقل من يوم) لا يُعد رابطاً بين المحافظ.
 // النتائج تُحفظ في المتصفح (مصدر تمويل المحفظة لا يتغير)، والطلبات من العقدة العامة المجانية بمعدل محدود.
 
+import { guardedFetch, limiterFor } from '../util/limiter.js';
+
 const LS_KEY = 'mi.funding.v1';
 const MAX_SAVED = 20000;
 const MAX_QUEUE = 400;
@@ -59,8 +61,11 @@ export class FundingResolver {
     this.calls++;
     let last;
     for (const url of this.rpcUrls) {
+      // مزود في تهدئة بعد رفض (429) ويوجد بديل: نتخطاه بدل الانتظار
+      const lim = limiterFor(url);
+      if (lim && lim.cooling() && url !== this.rpcUrls[this.rpcUrls.length - 1]) continue;
       try {
-        const r = await this.fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+        const r = await guardedFetch(this.fetch, url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }, { low: true });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json();
         if (j.error) throw new Error(j.error.message || 'rpc');
