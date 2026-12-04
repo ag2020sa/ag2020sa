@@ -1,7 +1,14 @@
 name: ws-probe
-# فحص مصادر البث المجانية من داخل المتصفح: الاكتمال والتأخير واستهلاك البيانات لكل مزود (دقيقتان ونصف)
+# تشغيل فحوص البث من داخل المتصفح على سيرفر GitHub (السكربت يُختار عند التشغيل اليدوي)
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: 'سكربت الفحص'
+        default: 'tools/ws-probe.mjs'
+      seconds:
+        description: 'المدة بالثواني'
+        default: '150'
   push:
     branches: [meme-intelligence]
     paths: ['tools/ws-probe.mjs', '.github/workflows/ws-probe.yml']
@@ -10,22 +17,22 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-save playwright-core@1.49.1
-      - name: Probe (150s)
+      - name: Probe
         env:
-          TEST_SECONDS: '150'
-        run: node tools/ws-probe.mjs
+          TEST_SECONDS: ${{ github.event.inputs.seconds || '150' }}
+        run: node ${{ github.event.inputs.script || 'tools/ws-probe.mjs' }}
       - name: Save result
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add verify/ws-probe.* || true
-          git commit -m "نتيجة فحص مصادر البث [skip ci]" || echo "no changes"
+          git add verify/ || true
+          git commit -m "نتيجة فحص البث [skip ci]" || echo "no changes"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push failed"
