@@ -90,3 +90,8 @@ test('المتتبع: السكور لعملة رُصدت منذ إطلاقها،
   assert.equal(m.score.parts.name.val, false);
   assert.ok(near(m.score.parts.devBuy.val, te.sol));
 });
+
+test('بعد تصريف المطور: السرعة تُحسب من SOL الموجود الآن فقط ولا تتضخم بما سحبه', () => {
+  // المطور اشترى 1 وباع 21 (devNet = -20)، والمنحنى فيه 0.3 SOL الآن
+  assert.equal(migrationScore({ realSol: 0.3, trades: 60, devTrades: 2, devNetSol: -20 }).parts.velocity.pts < 0.5, true);
+});

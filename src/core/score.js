@@ -43,7 +43,8 @@ export function migrationScore(f, opt = SCORE) {
   const M = opt.MAX, parts = {};
   if (f.progress != null) parts.progress = { pts: M.progress * clamp(f.progress, 0, 1), max: M.progress, val: f.progress };
   if (f.realSol != null && f.trades != null) {
-    const sol = Math.max(0, f.realSol - (f.devNetSol || 0));
+    // SOL الموجود الآن في المنحنى بدون ما وضعه المطور؛ وإن صرّف المطور لا يُضاف ما سحبه (الانهيار يخفض السرعة)
+    const sol = Math.max(0, f.realSol - Math.max(0, f.devNetSol || 0));
     const n = Math.max(1, f.trades - (f.devTrades || 0));
     const spt = sol / n;
     const norm = spt > 0 ? clamp((Math.log10(spt) - Math.log10(opt.VEL_LOW)) / (Math.log10(opt.VEL_HIGH) - Math.log10(opt.VEL_LOW)), 0, 1) : 0;
