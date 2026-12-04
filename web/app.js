@@ -189,7 +189,8 @@ import { createEngine } from './engine.js';
     }
     const u = (x) => usd(x * o.usd);
     const sis = o.ringSisters || [];
-    const RING_TXT = `نفس المحافظ تتداول هذه العملة و${sis.length} ${sis.length > 2 && sis.length < 11 ? 'عملات' : 'عملة'} أخرى معاً${sis.length ? ': ' + esc(sis.slice(0, 6).join('، ')) + (sis.length > 6 ? '…' : '') : ''} (8 محافظ مشتركة على الأقل ونصف محافظ العملة الأصغر)`;
+    const n = sis.length, others = n === 1 ? 'عملة أخرى' : n === 2 ? 'عملتين أخريين' : n <= 10 ? `${n} عملات أخرى` : `${n} عملة أخرى`;
+    const RING_TXT = `نفس المحافظ تتداول هذه العملة و${others} معاً${n ? ': ' + esc(sis.slice(0, 6).join('، ')) + (n > 6 ? '…' : '') : ''} (8 محافظ مشتركة على الأقل ونصف محافظ العملة الأصغر)`;
     const R = [
       ['dev', 'صفقات المطور نفسه', 'شراء الإطلاق والتصريف من محفظة منشئ العملة — طلب داخلي'],
       ['launchBundle', 'حزمة الإطلاق', 'محافظ اشترت في نفس بلوك الإنشاء (Bundle مع المطور)'],
