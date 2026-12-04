@@ -176,3 +176,17 @@ test('R10 محفظتان بممول واحد: إحداهما تشتري والأ
   const r2 = winC([tr(1000, 'W1', true, 1, 40), tr(90000, 'W2', true, 0.95, 38)], { funderOf: fo });
   assert.equal(r2.byRule.fundCluster, 0);
 });
+
+test('R11 ساندويتش بخروج مجزأ (حالة حية): دخول قبل مشترٍ كبير، بيع جزء في نفس البلوك والباقي بعد 5 بلوكات', () => {
+  const r = winC([
+    trs(1000, 'ATK', true, 4.938, 128, 695), trs(1001, 'BIG', true, 35, 409, 695), trs(1002, 'ATK', false, 4.557, 29, 695), trs(3000, 'ATK', false, 11.75, 98, 700),
+    trs(9000, 'C', true, 1, 10, 720),
+  ], {});
+  assert.ok(close(r.byRule.sandwich, 4.938 + 4.557 + 11.75));
+  assert.ok(close(r.orgSol, 36)); // الضحية والمشتري العادي يبقيان
+});
+
+test('R11 لا يُعد ساندويتش إذا لم يُغلق المركز خلال ثوانٍ (احتفظ بأغلب الكمية)', () => {
+  const r = winC([trs(1000, 'ATK', true, 5, 128, 695), trs(1001, 'BIG', true, 35, 409, 695), trs(1002, 'ATK', false, 4.6, 29, 695), trs(60000, 'ATK', false, 9, 98, 850)], {});
+  assert.equal(r.byRule.sandwich, 0);
+});

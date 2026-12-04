@@ -22,8 +22,9 @@
 //      - مرتبطة بالإطلاق: ممولها هو المطور أو ممول المطور أو إحدى محافظ حزمة الإطلاق أو ممولها (أو هي نفسها ممول لهم).
 //      - عنقود: 3 محافظ أو أكثر بممول خاص واحد، أو محفظتان بممول واحد تشتري إحداهما وتبيع الأخرى بمجموعين متقاربين.
 //  R12 محافظ مشتركة بين العملات (حلقة): نفس مجموعة المحافظ تتداول هذه العملة وعملات أخرى معاً (rings.js).
-//  R11 هجوم ساندويتش (MEV): نفس المحفظة تشتري ثم تبيع (أو العكس) في نفس البلوك، وبينهما صفقة لمحفظة أخرى في نفس
-//      اتجاه الصفقة الأولى (الضحية)، وكمية الخروج 90%–110% من كمية الدخول — استدلالات Qin, Zhou & Gervais (IEEE S&P 2022).
+//  R11 هجوم ساندويتش (MEV): نفس المحفظة تدخل ثم تبدأ الخروج في نفس البلوك، وبينهما صفقة لمحفظة أخرى في نفس اتجاه
+//      الدخول (الضحية)، ومجموع الخروج 90%–110% من كمية الدخول — استدلالات Qin, Zhou & Gervais (IEEE S&P 2022)،
+//      مع السماح بخروج مجزأ يُغلق المركز خلال ~4 ثوانٍ.
 //
 // "غير مصنف كمشبوه" لا يعني أنه عضوي بالكامل (كما ينص المستند): قد توجد عمليات لم تُكتشف.
 
@@ -43,6 +44,8 @@ export const ORGANIC = {
   SANDWICH_SLOTS: 0,   // R11: نفس البلوك
   SANDWICH_TOK_TOL: 0.1, // R11: كمية الخروج ضمن 90%–110% من كمية الدخول
   SANDWICH_MS: 1500,   // R11: عند عدم معرفة البلوك
+  SANDWICH_CLOSE_SLOTS: 10, // R11: إغلاق المركز (الخروج المجزأ) خلال 10 بلوكات (~4 ثوانٍ)
+  SANDWICH_CLOSE_MS: 4000,
 };
 
 export const RULES = ['atomic', 'atomicMulti', 'dev', 'launchBundle', 'devFunded', 'fundCluster', 'sharedRing', 'sandwich', 'fastRoundTrip', 'repeatPairs', 'zeroRisk', 'roundTrip', 'botChurn', 'dust'];
@@ -105,23 +108,32 @@ export function organicWindow(trades, from, to, opt = ORGANIC, coin = {}) {
   // R12 محافظ مشتركة مع عملات أخرى (حلقة)
   if (ringWallets && ringWallets.size) for (const x of ctx) if (ringWallets.has(x.user)) mark(x, 'sharedRing');
 
-  // R11 ساندويتش: صفقتا المهاجم متعاكستان في نفس البلوك بكمية توكن متقاربة، وبينهما ضحية في اتجاه الأولى
-  const gapOk = (a, b) => (a.slot != null && b.slot != null ? Math.abs(b.slot - a.slot) <= opt.SANDWICH_SLOTS : Math.abs(b.t - a.t) <= opt.SANDWICH_MS);
+  // R11 ساندويتش: المهاجم يدخل قبل الضحية ويبدأ الخروج بعدها في نفس البلوك، ويغلق مركزه (90%–110% من الكمية) خلال ثوانٍ
+  //     — دفعة واحدة كما في استدلالات Qin et al.، أو مجزأً على عدة صفقات بيع (نمط شائع على المنحنى).
+  const sameBlock = (a, b) => (a.slot != null && b.slot != null ? Math.abs(b.slot - a.slot) <= opt.SANDWICH_SLOTS : Math.abs(b.t - a.t) <= opt.SANDWICH_MS);
+  const closeBy = (a, b) => (a.slot != null && b.slot != null ? b.slot - a.slot <= opt.SANDWICH_CLOSE_SLOTS : b.t - a.t <= opt.SANDWICH_CLOSE_MS);
   for (let i = 0; i < ctx.length; i++) {
     const a = ctx[i];
     if (flag.has(a)) continue;
+    let victim = false, first = -1;
     for (let j = i + 1; j < ctx.length && ctx[j].t - a.t <= opt.FAST_MS; j++) {
-      const b = ctx[j];
-      if (b.user !== a.user || flag.has(b)) continue;
-      if (b.isBuy === a.isBuy) continue;
-      // أول صفقة معاكسة لنفس المحفظة هي التي تُفحص
-      if (gapOk(a, b) && b.tok >= a.tok * (1 - opt.SANDWICH_TOK_TOL) && b.tok <= a.tok * (1 + opt.SANDWICH_TOK_TOL)) {
-        let victim = false;
-        for (let k = i + 1; k < j && !victim; k++) victim = ctx[k].user !== a.user && ctx[k].isBuy === a.isBuy;
-        if (victim) { mark(a, 'sandwich'); mark(b, 'sandwich'); }
-      }
+      const x = ctx[j];
+      if (!sameBlock(a, x)) continue;
+      if (x.user !== a.user) { if (x.isBuy === a.isBuy) victim = true; continue; }
+      if (x.isBuy === a.isBuy) break; // دخول آخر لنفس المحفظة قبل أي خروج
+      if (victim && !flag.has(x)) first = j;
       break;
     }
+    if (first < 0) continue;
+    const exits = []; let sum = 0;
+    for (let k = first; k < ctx.length && closeBy(a, ctx[k]) && ctx[k].t - a.t <= opt.FAST_MS; k++) {
+      const y = ctx[k];
+      if (y.user !== a.user || flag.has(y)) continue;
+      if (y.isBuy === a.isBuy) break;
+      exits.push(y); sum += y.tok;
+      if (sum >= a.tok * (1 - opt.SANDWICH_TOK_TOL)) break;
+    }
+    if (sum >= a.tok * (1 - opt.SANDWICH_TOK_TOL) && sum <= a.tok * (1 + opt.SANDWICH_TOK_TOL)) { mark(a, 'sandwich'); for (const y of exits) mark(y, 'sandwich'); }
   }
 
   // تجميع حسب المحفظة
