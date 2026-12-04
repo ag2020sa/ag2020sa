@@ -48,6 +48,16 @@ import { createEngine } from './engine.js';
 
   const S = { rows: [], status: null, phase: 'curve', sort: 'new', col: 'mc', dir: -1, q: '', paused: false, order: null, open: null, seen: new Set(), first: true };
 
+  // صفحة العملة في Axiom: عنوان الزوج (حساب منحنى الربط قبل التخرج، ومجمع PumpSwap بعده)
+  function axiomUrl(r) {
+    const pair = r.m.phase === 'amm' ? (r.ammPool || (r.pair && r.pair !== r.curve ? r.pair : null) || r.curve) : (r.curve || r.pair);
+    return pair ? `https://axiom.trade/meme/${encodeURIComponent(pair)}?chain=sol` : null;
+  }
+  function axBtn(r) {
+    const u = axiomUrl(r);
+    return u ? `<a class="ax" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="افتح العملة في Axiom" aria-label="افتح ${esc(r.name || 'العملة')} في Axiom">AX<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 8l4-4M5 4h3v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : '';
+  }
+
   function coinCell(r) {
     const mono = esc((r.symbol || r.name || r.mint).slice(0, 2).toUpperCase());
     const img = r.image ? `<img class="av" src="${esc(r.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'av',textContent:'${mono}'}))">` : `<span class="av">${mono}</span>`;
@@ -55,7 +65,7 @@ import { createEngine } from './engine.js';
       (r.source === 'chain' ? '<span class="tag" title="لم تصل من البث فاستُردت من البلوكتشين">مُستردة</span>' : '') +
       (r.source === 'backfill' ? '<span class="tag" title="انطلقت قبل فتح الصفحة؛ مؤشرات الخمس دقائق تكتمل بعد 5 دقائق من الفتح">قبل الفتح</span>' : '');
     const short = r.mint.slice(0, 4) + '…' + r.mint.slice(-4);
-    return `<div class="coin">${img}<div><div class="nm">${esc(r.name || short)}${tags}</div><div class="sy">${r.symbol ? '$' + esc(r.symbol) : esc(short)}</div></div></div>`;
+    return `<div class="coin">${img}<div><div class="nm">${esc(r.name || short)}${tags}</div><div class="sy">${r.symbol ? '$' + esc(r.symbol) : esc(short)}</div></div>${axBtn(r)}</div>`;
   }
 
   function renderHead() {
@@ -153,6 +163,7 @@ import { createEngine } from './engine.js';
       <div class="dh">${coinCell(r).replace('class="coin"', 'class="coin" style="min-width:0"')}</div>
       <div class="addr">${esc(r.mint)}</div>
       <div class="links">
+        ${axiomUrl(r) ? `<a href="${esc(axiomUrl(r))}" target="_blank" rel="noopener noreferrer">Axiom</a>` : ''}
         <a href="https://pump.fun/coin/${esc(r.mint)}" target="_blank" rel="noopener">pump.fun</a>
         <a href="https://dexscreener.com/solana/${esc(r.mint)}" target="_blank" rel="noopener">DexScreener</a>
         <a href="https://solscan.io/token/${esc(r.mint)}" target="_blank" rel="noopener">Solscan</a>
@@ -232,7 +243,7 @@ import { createEngine } from './engine.js';
     S.paused = !S.paused; e.target.classList.toggle('on', S.paused);
     e.target.textContent = S.paused ? 'استئناف الترتيب' : 'تجميد الترتيب'; render();
   });
-  $('#rows').addEventListener('click', (e) => { const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.mint); });
+  $('#rows').addEventListener('click', (e) => { if (e.target.closest('a')) return; const tr = e.target.closest('tr'); if (tr) openDetail(tr.dataset.mint); });
   $('#close').addEventListener('click', closeDetail);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
 
