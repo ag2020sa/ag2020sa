@@ -63,11 +63,14 @@
       <a href="https://dashboard.helius.dev" target="_blank" rel="noopener">dashboard.helius.dev</a>
       وانسخ مفتاح API والصقه هنا. يُحفظ في متصفحك فقط، ويُستخدم للاتصال بـ Helius فقط.</p>
     <input id="keyin" type="password" autocomplete="off" spellcheck="false" placeholder="الصق المفتاح هنا" dir="ltr">
-    <p class="small">للأمان: من لوحة Helius قيّد المفتاح بالنطاق <span dir="ltr">ag2020sa.github.io</span>.</p>
+    <p class="small" id="keystate"></p>
+    <p class="small">«حفظه لكل المتصفحات» ينشر المفتاح مع الصفحة العامة، فيقدر أي أحد يشوفه. لذلك اقفله على الصفحة من لوحة Helius:
+      RPCs ← المفتاح ← Access Control ← Allowed Domains ← <span dir="ltr">ag2020sa.github.io</span>. المفتاح لا يحرك أموالاً؛ أقصى ضرر استهلاك رصيده المجاني.</p>
     <div class="dlg-btns">
-      <button class="btn pri" value="save">حفظ وتشغيل</button>
-      <button class="btn" value="remove" id="keyrm">حذف المفتاح</button>
-      <button class="btn" value="cancel" formnovalidate>إلغاء</button>
+      <button class="btn pri" type="button" id="keypub">حفظه لكل المتصفحات</button>
+      <button class="btn" value="save">حفظ في هذا المتصفح</button>
+      <button class="btn" value="remove" id="keyrm">حذف من هذا المتصفح</button>
+      <button class="btn" value="cancel" formnovalidate>إغلاق</button>
     </div>
   </form>
 </dialog>
