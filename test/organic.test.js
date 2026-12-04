@@ -149,3 +149,30 @@ test('R9 غبار: صفقات أقل من 0.001 SOL لتضخيم العدد', ()
   assert.ok(close(r.orgSol, 1));
   assert.equal(r.orgTrades, 1);
 });
+
+test('R1b محافظ متعددة في معاملة واحدة (شراء من 3 محافظ معاً) تُستبعد، إلا معاملة الإنشاء', () => {
+  const list = [tr(1000, 'G1', true, 1.541, 40, 'TX'), tr(1000, 'G2', true, 2.183, 55, 'TX'), tr(1000, 'G3', true, 2.42, 60, 'TX'), tr(5000, 'A', true, 1, 20)];
+  const r = winC(list, {});
+  assert.ok(close(r.byRule.atomicMulti, 6.144));
+  assert.ok(close(r.orgSol, 1));
+  const r2 = winC(list.map((x) => ({ ...x })), { createSig: 'TX' });
+  assert.equal(r2.byRule.atomicMulti, 0);
+});
+
+test('R10 مرتبطة بالحزمة: محفظة اشترت لاحقاً وممولها هو ممول إحدى محافظ حزمة الإطلاق', () => {
+  const funders = { P: 'HUB', L1: 'HUB', L2: 'P' };
+  const r = winC([tr(1000, 'P', true, 3, 90), tr(60000, 'L1', true, 1, 20), tr(70000, 'L2', true, 0.5, 9), tr(80000, 'A', true, 1, 18)],
+    { dev: 'DEV', launchWallets: new Set(['P']), funderOf: (w) => funders[w] || null });
+  assert.ok(close(r.byRule.launchBundle, 3));
+  assert.ok(close(r.byRule.devFunded, 1.5));
+  assert.ok(close(r.orgSol, 1));
+});
+
+test('R10 محفظتان بممول واحد: إحداهما تشتري والأخرى تبيع بمجموعين متقاربين → عنقود؛ وكلتاهما تشتريان فقط → لا', () => {
+  const funders = { W1: 'F', W2: 'F' };
+  const fo = (w) => funders[w] || null;
+  const r = winC([tr(1000, 'W1', true, 1, 40), tr(90000, 'W2', false, 0.95, 40), tr(5000, 'A', true, 1, 30)], { funderOf: fo });
+  assert.ok(close(r.byRule.fundCluster, 1.95));
+  const r2 = winC([tr(1000, 'W1', true, 1, 40), tr(90000, 'W2', true, 0.95, 38)], { funderOf: fo });
+  assert.equal(r2.byRule.fundCluster, 0);
+});
