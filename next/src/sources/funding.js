@@ -6,6 +6,7 @@
 
 const LS_KEY = 'mi.funding.v1';
 const MAX_SAVED = 20000;
+const MAX_QUEUE = 400;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class FundingResolver {
@@ -46,6 +47,11 @@ export class FundingResolver {
     if (!wallet || this.w.has(wallet)) return;
     const p = this.queue.get(wallet);
     if (p == null || priority > p) this.queue.set(wallet, priority);
+    if (this.queue.size > MAX_QUEUE) {
+      // الطابور محدود: تُترك المحافظ الأقل تأثيراً (أقل فوليوم)
+      const keep = [...this.queue.entries()].sort((a, b) => b[1] - a[1]).slice(0, MAX_QUEUE >> 1);
+      this.queue = new Map(keep);
+    }
     if (!this.running) { this.running = true; this.loop().finally(() => { this.running = false; }); }
   }
 
@@ -91,7 +97,8 @@ export class FundingResolver {
     const i = keys.indexOf(wallet), payer = keys[0];
     const funded = i > 0 && tx?.meta && tx.meta.postBalances[i] > tx.meta.preBalances[i];
     const f = funded && payer && payer !== wallet ? payer : null;
-    this.w.set(wallet, { f, t: first.blockTime ?? null, old: false });
+    // أقدم معاملة متاحة دفعت المحفظة رسومها من رصيدها: تمويلها أقدم من سجل العقدة العامة (~يوم) → محفظة قائمة وليست مستحدثة
+    this.w.set(wallet, { f, t: first.blockTime ?? null, old: !f && i === 0 });
     if (f && !this.pub.has(f)) {
       // ممول عام؟ (منصة تداول أو خدمة: نشاط كثيف جداً)
       const fs = await this.rpc('getSignaturesForAddress', [f, { limit: 1000 }]);

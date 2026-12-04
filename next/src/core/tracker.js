@@ -4,6 +4,7 @@
 
 import { WIN_MS, CURVE, docRelations } from './doc.js';
 import { organicWindow } from './organic.js';
+import { findRings } from './rings.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
@@ -114,6 +115,12 @@ export class Tracker {
     const cut = this.now() - TRADE_KEEP_MS;
     while (arr.length && arr[0].t < cut) coin.tradeKeys.delete(arr.shift().key);
     return true;
+  }
+
+  /** المحافظ المشتركة بين هذه العملة وعملات أخرى (حلقة)، تُحسب لكل العملات معاً كل 3 ثوانٍ. */
+  ringsFor(coin, now = this.now()) {
+    if (!this._rings || now - this._ringsAt > 3000) { this._rings = findRings(this.coins.values(), now - TRADE_KEEP_MS); this._ringsAt = now; }
+    return this._rings.get(coin.mint) || null;
   }
 
   markSig(coin, sig) {
@@ -287,7 +294,9 @@ export class Tracker {
       m.uniqueBuyers5 = w.buyers.size; m.uniqueSellers5 = w.sellers.size;
       m.netBuy5Sol = w.buySol - w.sellSol;
       // الفوليوم الحقيقي: نفس النافذة ونفس الصفقات بعد استبعاد المشبوه (organic.js)
-      const o = organicWindow(coin.trades, now - WIN_MS, now, undefined, { dev: coin.dev, launchWallets: coin.launchWallets, funderOf: this.funderOf });
+      const ring = this.ringsFor(coin, now);
+      const o = organicWindow(coin.trades, now - WIN_MS, now, undefined, { dev: coin.dev, launchWallets: coin.launchWallets, funderOf: this.funderOf, ringWallets: ring?.wallets, createSig: coin.sig });
+      if (ring) o.ringSisters = [...ring.sisters].map((m) => this.coins.get(m)?.symbol || m.slice(0, 4));
       if (this.fundKnown) { let k = 0; for (const tr of coin.trades) if (tr.t > now - WIN_MS && this.fundKnown(tr.user)) k += tr.sol; o.fundCheckedSol = k; }
       m.orgPct = o.sol > 0 ? o.orgSol / o.sol : null;
       if (sol) {

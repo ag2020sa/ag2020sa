@@ -3,8 +3,8 @@
 //
 // قواعد الكشف (كلها على مستوى الصفقة والمحفظة، من الأبحاث المنشورة):
 //  R1 تداول ذري (Meme Coin Factories, CCS 2026 — WT1): نفس المحفظة تشتري وتبيع نفس العملة داخل نفس المعاملة.
-//  R1b ذري متعدد المحافظ: داخل نفس المعاملة شراء من محفظة وبيع من أخرى بكمية متطابقة. المعاملة الواحدة يوقّعها
-//      الطرفان، فالمحفظتان تحت سيطرة جهة واحدة (امتداد لـ WT1 ولدورات Victor & Weintraud 2021).
+//  R1b محافظ متعددة في معاملة واحدة: صفقات لمحفظتين أو أكثر داخل نفس المعاملة (غير معاملة الإنشاء). المعاملة الواحدة
+//      يوقّعها كل أصحابها، فالمحافظ تحت سيطرة جهة واحدة (امتداد لـ WT1 ولدورات Victor & Weintraud 2021).
 //  R2 ذهاب وعودة سريع (CCS 2026 — WT2، نافذة 5 ثوانٍ): نفس المحفظة، اتجاهان متعاكسان، نفس كمية التوكن ونفس السعر تقريباً.
 //  R3 أزواج متكررة (Chainalysis 2025): نفس المحفظة لها 3 أزواج شراء/بيع متطابقة أو أكثر خلال النافذة (فرق القيمة أقل من 1%).
 //  R4 محفظة صفرية المخاطرة (Midsummer Meme's Dream 2025 بسماحية 2% + Bitquery 2026 نسبة ذهاب وعودة 0.95–1.00):
@@ -18,10 +18,12 @@
 //  R8 بوت تداول متكرر: محفظة لها 8 صفقات أو أكثر خلال 5 دقائق في الجهتين ومجموعاها متقاربان (≥70%)
 //      (Bitquery 2026: عدد الصفقات لكل محفظة ونسبة الذهاب والعودة ضمن مؤشر Wash المركب).
 //  R9 غبار: صفقات أقل من 0.001 SOL لتضخيم عدد الصفقات (CCS 2026: المتلاعبون يضخمون العدد أكثر من الحجم).
-//  R10 عنقود تمويل: محافظ يمولها نفس المصدر (أول تحويل SOL لها) أو مموَّلة من المطور، تتداول نفس العملة
-//      (Bitquery 2026 المرحلة الثانية، وDisperse عند Chainalysis 2025). يحتاج جلب مصدر التمويل لكل محفظة.
-//  R11 هجوم ساندويتش (MEV): نفس المحفظة تشتري ثم تبيع نفس كمية التوكن (أو العكس) خلال بلوك أو بلوكين، وبينهما
-//      صفقة لمحفظة أخرى في نفس اتجاه الصفقة الأولى (الضحية) — تعريف Qin, Zhou & Gervais (IEEE S&P 2022).
+//  R10 عنقود تمويل (Bitquery 2026 المرحلة الثانية، وDisperse عند Chainalysis 2025) — من أول تحويل SOL لكل محفظة:
+//      - مرتبطة بالإطلاق: ممولها هو المطور أو ممول المطور أو إحدى محافظ حزمة الإطلاق أو ممولها (أو هي نفسها ممول لهم).
+//      - عنقود: 3 محافظ أو أكثر بممول خاص واحد، أو محفظتان بممول واحد تشتري إحداهما وتبيع الأخرى بمجموعين متقاربين.
+//  R12 محافظ مشتركة بين العملات (حلقة): نفس مجموعة المحافظ تتداول هذه العملة وعملات أخرى معاً (rings.js).
+//  R11 هجوم ساندويتش (MEV): نفس المحفظة تشتري ثم تبيع (أو العكس) في نفس البلوك، وبينهما صفقة لمحفظة أخرى في نفس
+//      اتجاه الصفقة الأولى (الضحية)، وكمية الخروج 90%–110% من كمية الدخول — استدلالات Qin, Zhou & Gervais (IEEE S&P 2022).
 //
 // "غير مصنف كمشبوه" لا يعني أنه عضوي بالكامل (كما ينص المستند): قد توجد عمليات لم تُكتشف.
 
@@ -37,11 +39,13 @@ export const ORGANIC = {
   CHURN_RT: 0.7,       // R8
   DUST_SOL: 0.001,     // R9
   CLUSTER_MIN: 3,      // R10: أقل عدد محافظ من نفس الممول في نفس العملة
-  SANDWICH_SLOTS: 1,   // R11: فرق البلوكات بين صفقتي المهاجم
+  PAIR_WASH_RT: 0.8,   // R10: محفظتان بممول واحد — نسبة الأصغر إلى الأكبر من مجموعي الشراء والبيع
+  SANDWICH_SLOTS: 0,   // R11: نفس البلوك
+  SANDWICH_TOK_TOL: 0.1, // R11: كمية الخروج ضمن 90%–110% من كمية الدخول
   SANDWICH_MS: 1500,   // R11: عند عدم معرفة البلوك
 };
 
-export const RULES = ['atomic', 'atomicMulti', 'dev', 'launchBundle', 'devFunded', 'fundCluster', 'sandwich', 'fastRoundTrip', 'repeatPairs', 'zeroRisk', 'roundTrip', 'botChurn', 'dust'];
+export const RULES = ['atomic', 'atomicMulti', 'dev', 'launchBundle', 'devFunded', 'fundCluster', 'sharedRing', 'sandwich', 'fastRoundTrip', 'repeatPairs', 'zeroRisk', 'roundTrip', 'botChurn', 'dust'];
 
 const near = (a, b, tol) => Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b), 1e-12);
 
@@ -55,21 +59,17 @@ export function organicWindow(trades, from, to, opt = ORGANIC, coin = {}) {
   const inWin = (x) => x.t > from && x.t <= to;
   const flag = new Map(); // trade -> سبب
   const mark = (x, why) => { if (!flag.has(x)) flag.set(x, why); };
-  const { dev = null, launchWallets = null, funderOf = null } = coin;
+  const { dev = null, launchWallets = null, funderOf = null, ringWallets = null, createSig = null } = coin;
 
   // R1 / R1b: داخل نفس المعاملة
   const bySig = new Map();
   for (const x of ctx) { if (!x.sig) continue; const a = bySig.get(x.sig); a ? a.push(x) : bySig.set(x.sig, [x]); }
-  for (const list of bySig.values()) {
+  for (const [sig, list] of bySig) {
     if (list.length < 2) continue;
     const users = new Map();
     for (const x of list) { const u = users.get(x.user) || { b: false, s: false }; x.isBuy ? (u.b = true) : (u.s = true); users.set(x.user, u); }
     for (const x of list) if (users.get(x.user).b && users.get(x.user).s) mark(x, 'atomic');
-    const buys = list.filter((x) => x.isBuy && !flag.has(x)), sells = list.filter((x) => !x.isBuy && !flag.has(x));
-    for (const b of buys) {
-      const s = sells.find((y) => !flag.has(y) && near(b.tok, y.tok, opt.TOK_TOL));
-      if (s) { mark(b, 'atomicMulti'); mark(s, 'atomicMulti'); }
-    }
+    if (users.size >= 2 && sig !== createSig) for (const x of list) mark(x, 'atomicMulti');
   }
 
   // R5 المطور، R6 حزمة الإطلاق
@@ -79,18 +79,33 @@ export function organicWindow(trades, from, to, opt = ORGANIC, coin = {}) {
   }
   // R10 عناقيد التمويل (لمن عُرف مصدر تمويله)
   if (funderOf) {
-    const devFunder = dev ? funderOf(dev) : null;
+    // جهات الإطلاق: المطور ومموله ومحافظ الحزمة وممولوها
+    const insiders = new Set();
+    if (dev) { insiders.add(dev); const f = funderOf(dev); if (f) insiders.add(f); }
+    if (launchWallets) for (const w of launchWallets) { insiders.add(w); const f = funderOf(w); if (f) insiders.add(f); }
     const groups = new Map();
     for (const u of new Set(ctx.map((x) => x.user))) {
+      if (u === dev || (launchWallets && launchWallets.has(u))) continue;
       const f = funderOf(u);
+      if (insiders.has(u) || (f && insiders.has(f))) { for (const x of ctx) if (x.user === u) mark(x, 'devFunded'); continue; }
       if (!f) continue;
-      if (dev && (f === dev || (devFunder && f === devFunder))) { for (const x of ctx) if (x.user === u) mark(x, 'devFunded'); continue; }
       const g = groups.get(f); g ? g.push(u) : groups.set(f, [u]);
     }
-    for (const us of groups.values()) if (us.length >= opt.CLUSTER_MIN) for (const x of ctx) if (us.includes(x.user)) mark(x, 'fundCluster');
+    for (const us of groups.values()) {
+      let hit = us.length >= opt.CLUSTER_MIN;
+      if (!hit && us.length === 2) {
+        // محفظتان بممول واحد: إحداهما تشتري والأخرى تبيع بمجموعين متقاربين (تداول متقاطع)
+        let B = 0, S = 0;
+        for (const x of ctx) if (us.includes(x.user) && inWin(x)) x.isBuy ? (B += x.sol) : (S += x.sol);
+        hit = B > 0 && S > 0 && Math.min(B, S) / Math.max(B, S) >= opt.PAIR_WASH_RT;
+      }
+      if (hit) for (const x of ctx) if (us.includes(x.user)) mark(x, 'fundCluster');
+    }
   }
+  // R12 محافظ مشتركة مع عملات أخرى (حلقة)
+  if (ringWallets && ringWallets.size) for (const x of ctx) if (ringWallets.has(x.user)) mark(x, 'sharedRing');
 
-  // R11 ساندويتش: صفقتا المهاجم متعاكستان بنفس كمية التوكن خلال بلوك أو بلوكين، وبينهما ضحية في اتجاه الأولى
+  // R11 ساندويتش: صفقتا المهاجم متعاكستان في نفس البلوك بكمية توكن متقاربة، وبينهما ضحية في اتجاه الأولى
   const gapOk = (a, b) => (a.slot != null && b.slot != null ? Math.abs(b.slot - a.slot) <= opt.SANDWICH_SLOTS : Math.abs(b.t - a.t) <= opt.SANDWICH_MS);
   for (let i = 0; i < ctx.length; i++) {
     const a = ctx[i];
@@ -100,7 +115,7 @@ export function organicWindow(trades, from, to, opt = ORGANIC, coin = {}) {
       if (b.user !== a.user || flag.has(b)) continue;
       if (b.isBuy === a.isBuy) continue;
       // أول صفقة معاكسة لنفس المحفظة هي التي تُفحص
-      if (gapOk(a, b) && near(a.tok, b.tok, opt.TOK_TOL)) {
+      if (gapOk(a, b) && b.tok >= a.tok * (1 - opt.SANDWICH_TOK_TOL) && b.tok <= a.tok * (1 + opt.SANDWICH_TOK_TOL)) {
         let victim = false;
         for (let k = i + 1; k < j && !victim; k++) victim = ctx[k].user !== a.user && ctx[k].isBuy === a.isBuy;
         if (victim) { mark(a, 'sandwich'); mark(b, 'sandwich'); }

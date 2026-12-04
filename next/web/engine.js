@@ -172,10 +172,11 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   return {
     start,
     snapshot: () => ({ t: Date.now(), status: status(), rows: [...tracker.coins.values()].map((c) => tracker.row(c)) }),
-    /** للتحقق الآلي: سجل صفقات عملة كما تعرفه الصفحة (التوقيع، الوقت، المبلغ، الاتجاه، المحفظة). */
+    /** للتحقق الآلي: سجل صفقات عملة كما تعرفه الصفحة (التوقيع، الوقت، المبلغ، الاتجاه، المحفظة، التوكن، البلوك). */
     trades: (mint) => {
       const c = tracker.coins.get(mint);
-      return c ? { cov: c.tradeCov, hold: c.covHold, createdAt: c.createdAt, list: c.trades.map((t) => [t.key.split(':')[0], t.t, t.sol, t.isBuy, t.user]) } : null;
+      return c ? { cov: c.tradeCov, hold: c.covHold, createdAt: c.createdAt, createSlot: c.createSlot, launch: [...c.launchWallets], ring: tracker.ringsFor(c)?.wallets.size ?? 0,
+        list: c.trades.map((t) => [t.key.split(':')[0], t.t, t.sol, t.isBuy, t.user, t.tok, t.slot]) } : null;
     },
     detail: (mint) => {
       const c = tracker.coins.get(mint);
