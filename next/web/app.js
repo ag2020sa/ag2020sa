@@ -48,6 +48,25 @@ import { createEngine } from './engine.js';
     return `<span class="mute" title="${esc(w[1])}">${w[0]}</span>`;
   }
 
+  // السكور: فرصة الهجرة من 100 حسب عوامل الدراسات (src/core/score.js)
+  const SCORE_WHY = {
+    off: ['—', 'يحتاج مفتاح Helius المجاني (بث صفقات كل عملة)'],
+    pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
+    history: ['—', 'رُصدت بعد إطلاقها: السكور يحتاج سجل صفقاتها كاملاً منذ الإطلاق'],
+    amm: ['هاجرت', 'هاجرت إلى PumpSwap'],
+  };
+  const SCORE_PARTS = [['progress', 'التقدم'], ['velocity', 'السرعة'], ['organic', 'الحقيقي'], ['devBuy', 'شراء المطور'], ['name', 'الاسم'], ['devBehavior', 'سلوك المطور']];
+  const scoreCls = (v) => v >= 70 ? 'up' : v >= 40 ? 'warn' : 'down';
+  function scoreCell(r) {
+    const s = r.m.score;
+    if (s && isNum(s.score)) {
+      const tip = SCORE_PARTS.filter(([k]) => s.parts[k]).map(([k, n]) => `${n} ${Math.round(s.parts[k].pts)}/${s.parts[k].max}`).join(' · ');
+      return `<span class="num score ${scoreCls(s.score)}" title="${esc(tip)}">${s.score}</span>`;
+    }
+    const w = SCORE_WHY[r.m.scoreWhy] || ['—', ''];
+    return `<span class="mute" title="${esc(w[1])}">${w[0]}</span>`;
+  }
+
   const usd = (v) => {
     if (!isNum(v)) return NA;
     const a = Math.abs(v), s = v < 0 ? '-' : '';
@@ -71,6 +90,7 @@ import { createEngine } from './engine.js';
   const COLS = [
     { id: 'coin', ar: 'العملة', key: (r) => r.name, cell: (r) => coinCell(r) },
     { id: 'age', ar: 'العمر', key: (r) => -r.createdAt, cell: (r) => `<span class="age">${age(Date.now() - r.createdAt)}</span>` },
+    { id: 'score', ar: 'السكور', en: 'من 100', key: (r) => r.m.score?.score ?? null, cell: scoreCell },
     { id: 'mc', ar: 'القيمة السوقية', en: 'Market Cap', key: (r) => r.m.mc, cell: (r) => usd(r.m.mc) },
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
@@ -222,6 +242,30 @@ import { createEngine } from './engine.js';
       <p class="note">كل صفقة مصنفة من بياناتها على البلوكتشين (المحفظة والاتجاه والكمية والمعاملة والبلوك والوقت)، والعناقيد من أول تحويل SOL لكل محفظة. عدم تصنيف صفقة كمشبوهة لا يثبت أنها عضوية؛ قد توجد عمليات لم تُكتشف.</p>`;
   }
 
+  // القسم 6: السكور — نقاط كل عامل ومصدره
+  function scoreSection(r, m) {
+    const s = m.score;
+    if (!s) {
+      const w = SCORE_WHY[m.scoreWhy] || ['—', 'غير متاح'];
+      return `<h3>6. السكور (من 100)</h3><p class="note">${w[1] || 'غير متاح لهذه العملة الآن.'}</p>`;
+    }
+    const P = s.parts;
+    const pts = (k) => P[k] ? `<span class="num">${(Math.round(P[k].pts * 10) / 10)} / ${P[k].max}</span>` : NA;
+    const line = (k, name, val, how) => row(name, `${pts(k)}${P[k] && val ? ` <span class="mute">${val}</span>` : ''}`, how);
+    const nm = P.name ? (P.name.val ? `نسخة: الرمز ظهر ${P.name.uses ?? '؟'} مرات` : 'أصلية') : '';
+    const db = P.devBehavior ? `باع ${(Math.min(1, P.devBehavior.val) * 100).toFixed(0)}% مما اشتراه${P.devBehavior.rebuy ? ' · عاد للشراء خلال 10ث' : ''}` : '';
+    return `<h3>6. السكور (من 100): <span class="num ${scoreCls(s.score)}">${s.score}</span></h3>
+      <table class="kv">
+        ${line('progress', 'التقدم في المنحنى', P.progress ? `${(P.progress.val * 100).toFixed(0)}%` : '', 'فرصة الهجرة ترتفع باطراد مع كمية SOL في المنحنى (Marino وآخرون 2026)')}
+        ${line('velocity', 'سرعة السيولة', P.velocity ? `${P.velocity.val.toFixed(3)} SOL لكل صفقة` : '', 'الوصول لمستوى SOL بصفقات أقل أقوى مؤشر على الهجرة؛ 0.19 SOL لكل صفقة ≈ وسيط العملات المهاجرة، وتُحتسب كاملة بعد 20 SOL، بدون صفقات المطور (Marino وآخرون 2026)')}
+        ${line('organic', 'الفوليوم الحقيقي 5د', P.organic ? `${(P.organic.val * 100).toFixed(0)}%` : '', 'سيطرة البوتات تخفض فرصة الهجرة (Marino وآخرون 2026)، والهجرة بالمطلعين والحزم مصطنعة (MemeTrans 2026)')}
+        ${line('devBuy', 'شراء المطور عند الإطلاق', P.devBuy ? `${P.devBuy.val.toFixed(2)} SOL` : '', 'أقوى مؤشر منفرد للوصول إلى 20 SOL؛ النقاط بنسبة معدل كل فئة، وأعلاها أكثر من 4 SOL (Gafarov 2026)')}
+        ${line('name', 'أصالة الاسم', nm, 'الأصلية هاجرت 9.20% مقابل 0.86% للنسخ (Meme Coin Factories 2026)؛ المقارنة بالرمز مع كل ما رصدته الصفحة')}
+        ${line('devBehavior', 'سلوك المطور', db, 'التصريف يقطع مسار العملة (Marino وآخرون 2026)، وعودة المطور للشراء خلال 10 ثوانٍ إشارة سلبية (Gafarov 2026)')}
+      </table>
+      <p class="note">تقدير مبني على عوامل الدراسات وليس احتمالاً معايراً؛ معدل الهجرة نفسه يتغير بقوة بين الفترات. المكون غير المتاح يُستبعد ويُعاد التوزيع على الباقي.</p>`;
+  }
+
   function liqSrcText(m) {
     if (m.liqSrc === 'chain') return `من احتياطي منحنى الربط على البلوكتشين (يتحدث لحظة كل صفقة) · آخر تغيّر قبل ${age(Date.now() - m.chainAt)}`;
     if (m.liqSrc === 'pool') return 'رصيد SOL في مجمع PumpSwap (DexScreener)';
@@ -311,6 +355,7 @@ import { createEngine } from './engine.js';
         ? `<p class="note">الفوليوم والصفقات والمشترون وصافي الشراء محسوبة من صفقات البلوكتشين نفسها (حدث TradeEvent لكل صفقة) لحظة حدوثها: الشراء = مجموع مبالغ الشراء، البيع = مجموع مبالغ البيع، خلال آخر 5 دقائق. سجل صفقات هذه العملة كامل ${m.tradeCov != null && m.tradeCov <= r.createdAt ? 'منذ إطلاقها' : 'منذ ' + age(Date.now() - m.tradeCov) + ' (قبل ذلك من DexScreener)'} · صفقات معروفة: ${int(r.tradesKnown)}.</p>`
         : `<p class="note">صافي الشراء = تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق (من البلوكتشين)، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
       <p class="note">الفوليوم والصفقات من DexScreener (هذه العملة غير مغطاة ببث الصفقات بعد${m.phase === 'amm' ? '، لأنها تخرّجت' : ''}): ${m.dexAt ? 'آخر تحديث قبل ' + age(Date.now() - m.dexAt) : 'لم تُفهرس بعد'} · المشترون الفريدون: ${m.gtAt ? 'GeckoTerminal قبل ' + age(Date.now() - m.gtAt) : 'بانتظار GeckoTerminal'}</p>`}
+      ${scoreSection(r, m)}
       ${pair ? `<p class="addr">pool: ${pair}</p>` : ''}`;
     el.scrollTop = top;
   }

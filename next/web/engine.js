@@ -12,6 +12,7 @@ import { CurveWatcher } from '../src/sources/curves.js';
 import { LiveFeed } from '../src/sources/live.js';
 import { TradeFill } from '../src/sources/tradefill.js';
 import { FundingResolver } from '../src/sources/funding.js';
+import { NameRegistry } from '../src/core/score.js';
 
 const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
@@ -32,6 +33,9 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   // مصدر تمويل المحافظ المؤثرة (لكشف العناقيد): من العقدة العامة المجانية فقط، بمعدل محدود، ومحفوظ في المتصفح
   const funding = TRADES ? new FundingResolver({ rpcUrls: [rpcUrls[0]] }) : null;
   if (funding) { tracker.funderOf = (w) => funding.funderOf(w); tracker.fundKnown = (w) => funding.known(w); }
+  // سجل الرموز محفوظ في المتصفح: يكشف النسخ المقلدة حتى لو ظهرت الأصلية في جلسة سابقة
+  try { tracker.names = new NameRegistry({ store: globalThis.localStorage }); } catch {}
+  let namesSavedAt = Date.now();
   let feed = null;
 
   function watch(coin) {
@@ -139,6 +143,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
     if (!feed) return;
     const now = Date.now();
     wantFunding(now);
+    if (now - namesSavedAt > 30_000) { namesSavedAt = now; tracker.names.save(); }
     for (const c of tracker.coins.values()) {
       if (c.phase !== 'curve' || !c.curve) continue;
       const idle = now - tracker.lastActivity(c) > IDLE_UNWATCH_MS;

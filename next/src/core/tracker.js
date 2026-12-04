@@ -5,6 +5,7 @@
 import { WIN_MS, CURVE, docRelations } from './doc.js';
 import { organicWindow } from './organic.js';
 import { findRings } from './rings.js';
+import { migrationScore, NameRegistry } from './score.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
@@ -22,6 +23,7 @@ export class Tracker {
     this.curvesLiveSince = null; // منذ متى يصل احتياطي كل المنحنيات لحظياً بدون انقطاع
     this.lat = [];               // فرق وقت الوصول عن وقت البلوك لآخر الصفقات (لمحاذاة الصفقات المجلوبة لاحقاً)
     this.stats = { pp: 0, chain: 0, live: 0, backfill: 0, migrations: 0, trades: 0, startedAt: now() };
+    this.names = new NameRegistry(); // سجل الرموز لكشف النسخ (الصفحة تمرر سجلاً محفوظاً في المتصفح)
   }
 
   /** إضافة عملة جديدة من حدث إنشاء (عدة مصادر محتملة؛ الأول يفوز والبقية تؤكد وتكمل الناقص). */
@@ -50,6 +52,7 @@ export class Tracker {
       if (coin.curve) this.byCurve.set(coin.curve, coin.mint);
       this.stats[source] = (this.stats[source] || 0) + 1;
     }
+    if (!coin.nameKey && coin.symbol) coin.nameKey = this.names.add(coin.mint, coin.symbol, coin.createdAt);
     // صفقة المطور داخل معاملة الإنشاء نفسها: أول صفقة، ومنها احتياطي المنحنى بعد الإطلاق مباشرة
     if (c.devTrade && !coin.devSeen) {
       coin.devSeen = true;
@@ -103,6 +106,13 @@ export class Tracker {
     if (!arr.length || arr[arr.length - 1].t <= t) arr.push(tr);
     else { let i = arr.length - 1; while (i > 0 && arr[i - 1].t > t) i--; arr.splice(i, 0, tr); }
     coin.tot.sol += ev.sol; coin.tot.n++;
+    if (coin.dev && ev.user === coin.dev) {
+      // سلوك المطور منذ الإطلاق (للسكور): ما اشتراه وما باعه، وهل عاد للشراء خلال 10 ثوانٍ من الإنشاء
+      const d = coin.dv || (coin.dv = { n: 0, bSol: 0, sSol: 0, bTok: 0, sTok: 0, rebuy10: false });
+      d.n++;
+      if (ev.isBuy) { d.bSol += ev.sol; d.bTok += ev.tok; if (sig !== coin.sig && t - coin.createdAt <= 10_000) d.rebuy10 = true; }
+      else { d.sSol += ev.sol; d.sTok += ev.tok; }
+    }
     this.stats.trades++;
     this.markSig(coin, sig);
     if (sig === coin.sig) coin.devSeen = true;
@@ -278,7 +288,7 @@ export class Tracker {
       holders: null, // لا يوجد مصدر مجاني يعطي عدد الهولدرز لكل عملة لحظياً
       prev5: null, netBuy5Sol: null, buy5: null, sell5: null, flowNote: null,
       volSrc: d ? 'dex' : null, tradeCov: coin.tradeCov, trades5: null,
-      orgVol5: null, orgPct: null, org: null, orgNetBuy: null, orgWhy: null,
+      orgVol5: null, orgPct: null, org: null, orgNetBuy: null, orgWhy: null, score: null, scoreWhy: null,
       dexAt: d?.at ?? null, gtAt: coin.gt?.at ?? null,
     };
 
@@ -299,6 +309,16 @@ export class Tracker {
       if (ring) o.ringSisters = [...ring.sisters].map((m) => this.coins.get(m)?.symbol || m.slice(0, 4));
       if (this.fundKnown) { let k = 0; for (const tr of coin.trades) if (tr.t > now - WIN_MS && this.fundKnown(tr.user)) k += tr.sol; o.fundCheckedSol = k; }
       m.orgPct = o.sol > 0 ? o.orgSol / o.sol : null;
+      if (sinceBirth) {
+        const d = coin.dv;
+        m.score = migrationScore({
+          progress: m.progress, realSol: m.realSol, trades: coin.tot.n, devTrades: d?.n || 0, devNetSol: d ? d.bSol - d.sSol : 0,
+          orgPct: o.sol > 0 ? m.orgPct : 0, // لا صفقات في آخر 5 دقائق = لا نشاط حقيقي
+          devInitSol: coin.fresh ? coin.init.sol : null,
+          nameCopy: this.names.isCopy(coin.mint, coin.nameKey), nameUses: this.names.count(coin.nameKey),
+          devSoldFrac: !d ? 0 : d.bTok > 0 ? d.sTok / d.bTok : d.sTok > 0 ? 1 : 0, devRebuy10: !!d?.rebuy10,
+        });
+      }
       if (sol) {
         m.orgVol5 = o.orgSol * sol;
         m.orgNetBuy = (o.orgBuySol - o.orgSellSol) * sol;
@@ -347,6 +367,8 @@ export class Tracker {
     }
 
     Object.assign(m, docRelations({ mc: m.mc, liq: m.liq, vol5: m.vol5, buy5: m.buy5, sell5: m.sell5, prev5: m.prev5 }));
+    // لماذا لا يوجد سكور؟
+    if (!m.score) m.scoreWhy = coin.phase === 'amm' ? 'amm' : !this.tradesOn ? 'off' : coin.covHold || cov == null ? 'pending' : 'history';
     return m;
   }
 
