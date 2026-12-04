@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { migrationScore, devBuyPoints, NameRegistry, nameKey } from '../src/core/score.js';
+import { migrationScore, devBuyPoints, NameRegistry, nameKey, lockedFrac } from '../src/core/score.js';
 import { Tracker } from '../src/core/tracker.js';
 import { decodeLogs } from '../src/solana/decode.js';
 import { PUMP } from '../src/solana/programs.js';
@@ -10,11 +10,19 @@ import { PUMP } from '../src/solana/programs.js';
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
 const full = { progress: 0.5, realSol: 42.5, trades: 224, devTrades: 0, devNetSol: 0, orgPct: 0.8, devInitSol: 1.5, nameCopy: false, devSoldFrac: 0, devRebuy10: false };
 
+test('SOL المحبوس من نسبة التوكنات المباعة بمعادلة المنحنى', () => {
+  assert.equal(lockedFrac(0), 0);
+  assert.ok(near(lockedFrac(1), 1, 1e-3));
+  // 20 SOL محبوسة = 54% من التوكنات تقريباً
+  assert.ok(near(lockedFrac(0.54) * 85, 20, 0.3));
+});
+
 test('عملة متوسطة: النقاط تطابق المعادلات', () => {
   const s = migrationScore(full);
-  assert.ok(near(s.parts.progress.pts, 15));
-  // 42.5 SOL في 224 صفقة = 0.19 SOL لكل صفقة (وسيط المتخرجات) → ~83% من 20
-  assert.ok(near(s.parts.velocity.pts, 20 * (Math.log10(42.5 / 224) - Math.log10(0.02)) / (Math.log10(0.3) - Math.log10(0.02)), 1e-9));
+  assert.ok(near(s.parts.progress.pts, 30 * lockedFrac(0.5), 1e-9));
+  // 42.5 SOL في 224 صفقة = 0.19 SOL لكل صفقة (وسيط المتخرجات) → كامل نقاط السرعة
+  assert.ok(near(s.parts.velocity.pts, 20, 0.05));
+  assert.ok(near(migrationScore({ ...full, trades: 2240 }).parts.velocity.pts, 20 * (Math.log10(42.5 / 2240) - Math.log10(0.01)) / (Math.log10(0.19) - Math.log10(0.01)), 1e-9));
   assert.ok(near(s.parts.organic.pts, 16));
   assert.ok(near(s.parts.devBuy.pts, 10 * 10.6 / 40.5, 1e-9));
   assert.equal(s.parts.name.pts, 10);
@@ -48,7 +56,7 @@ test('النسخة تأخذ 0.86/9.20 من نقاط الاسم، والتصري�
 
 test('المكون غير المتاح يُستبعد ويُعاد التوزيع', () => {
   const s = migrationScore({ progress: 1, orgPct: 1 });
-  assert.equal(s.score, 100);
+  assert.ok(s.score >= 99);
   assert.equal(Object.keys(s.parts).length, 2);
   assert.equal(migrationScore({}).score, null);
 });
