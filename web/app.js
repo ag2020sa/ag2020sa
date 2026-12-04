@@ -8,8 +8,28 @@ import { createEngine } from './engine.js';
   const PENDING = '<span class="mute" title="DexScreener يفهرس العملة عادة خلال دقيقة من إطلاقها">يُفهرس…</span>';
   const waitingVol = (r) => r.m.volSrc !== 'live' && !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
   const volCell = (fmt) => (r) => (waitingVol(r) ? PENDING : fmt(r));
+  // مفتاح Helius: من هذا المتصفح (إن لُصق فيه)، وإلا من ملف منشور مع الصفحة فيعمل في كل المتصفحات تلقائياً.
+  // الملف مرمّز ترميزاً خفيفاً فقط حتى لا تلتقطه برامج جمع المفاتيح الآلية؛ الحماية الحقيقية قفل المفتاح على نطاق الصفحة في Helius.
   const KEY_LS = 'mi.heliusKey';
-  const getKey = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch { return ''; } };
+  const KEY_FILE = '/ag2020sa/key.txt';
+  const REPO = 'ag2020sa/ag2020sa', PAGES_BRANCH = 'gh-pages';
+  const localKey = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch { return ''; } };
+  const encodeKey = (k) => btoa(k.split('').reverse().join(''));
+  const decodeKey = (t) => { try { return atob(String(t).trim()).split('').reverse().join(''); } catch { return ''; } };
+  const validKey = (k) => /^[A-Za-z0-9_-]{16,100}$/.test(k);
+  async function siteKey() {
+    const ac = new AbortController(); const tm = setTimeout(() => ac.abort(), 2500);
+    try {
+      const r = await fetch(KEY_FILE + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal });
+      if (!r.ok) return '';
+      const k = decodeKey(await r.text());
+      return validKey(k) ? k : '';
+    } catch { return ''; } finally { clearTimeout(tm); }
+  }
+  const SITE_KEY = await siteKey();
+  const KEY = localKey() || SITE_KEY;
+  const KEY_SRC = localKey() ? 'local' : SITE_KEY ? 'site' : 'none';
+  const getKey = () => KEY;
   const ORG_WHY = {
     off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط «الفوليوم الحقيقي: أضف مفتاح» في الشريط العلوي'],
     pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
@@ -305,8 +325,26 @@ import { createEngine } from './engine.js';
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.keybtn')) return;
     $('#keyin').value = '';
-    $('#keyrm').hidden = !getKey();
+    $('#keyrm').hidden = !localKey();
+    $('#keystate').textContent = KEY_SRC === 'site' ? 'المفتاح الحالي: منشور مع الصفحة، ويعمل في كل المتصفحات.'
+      : KEY_SRC === 'local' ? (SITE_KEY ? 'المفتاح الحالي: محفوظ في هذا المتصفح (ويوجد مفتاح منشور للبقية).' : 'المفتاح الحالي: محفوظ في هذا المتصفح فقط. اضغط «حفظه لكل المتصفحات» ليعمل في أي متصفح.')
+      : 'لا يوجد مفتاح بعد.';
     dlg.showModal();
+  });
+  // نشر المفتاح مع الصفحة: يفتح GitHub بملف key.txt جاهز، وأنت تضغط Commit بنفسك (المفتاح لا يمر على أي جهة ثالثة)
+  $('#keypub').addEventListener('click', async () => {
+    const k = $('#keyin').value.trim() || localKey();
+    if (!validKey(k)) { $('#keystate').textContent = 'الصق المفتاح أولاً ثم اضغط «حفظه لكل المتصفحات».'; return; }
+    const val = encodeKey(k);
+    if (SITE_KEY) {
+      try { await navigator.clipboard.writeText(val); } catch {}
+      window.open(`https://github.com/${REPO}/edit/${PAGES_BRANCH}/key.txt`, '_blank', 'noopener');
+      $('#keystate').textContent = 'نسخت المفتاح المرمّز. في GitHub استبدل محتوى key.txt باللصق، ثم اضغط Commit changes.';
+    } else {
+      window.open(`https://github.com/${REPO}/new/${PAGES_BRANCH}?filename=key.txt&value=${encodeURIComponent(val)}`, '_blank', 'noopener');
+      $('#keystate').textContent = 'فتحت GitHub بملف key.txt جاهز: اضغط Commit changes، وخلال دقيقة يعمل المفتاح في كل المتصفحات.';
+    }
+    try { if (!localKey()) localStorage.setItem(KEY_LS, k); } catch {}
   });
   dlg.addEventListener('close', () => {
     const v = dlg.returnValue, k = $('#keyin').value.trim();
