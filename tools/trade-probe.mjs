@@ -127,7 +127,7 @@ for (const c of sample) {
   for (const s of sigs) {
     const seen = raw.tradeSigs[s.signature];
     if (seen && seen.n > 0) { gt.chainTrades++; gt.gotWithEvent++; continue; }
-    const tx = await rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+    const tx = await rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
     const ev = txEvents(tx, c.mint);
     const isTrade = ev.fromLogs + ev.fromCpi > 0;
     if (!isTrade) { if (seen) gt.notifiedNotTrade++; continue; }

@@ -119,7 +119,7 @@ for (const r of sample) {
   for (const s of inWin) {
     if (have.has(s.signature)) { tx.chainTrades++; tx.matched++; continue; }
     // ليست في الصفحة: هل هي صفقة فعلاً؟ (قد تكون معاملة أخرى تذكر حساب المنحنى)
-    const t = await rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }]);
+    const t = await rpc('getTransaction', [s.signature, { encoding: 'json', maxSupportedTransactionVersion: 1, commitment: 'confirmed' }]);
     const isTrade = !!t && decodeLogs(t.meta?.logMessages).some((e) => e.type === 'TradeEvent' && e.mint === r.mint);
     if (isTrade) { tx.chainTrades++; tx.missing++; if (tx.missingSample.length < 8) tx.missingSample.push({ coin: r.name, sig: s.signature, blockTime: s.blockTime }); }
     else tx.notTrades++;
