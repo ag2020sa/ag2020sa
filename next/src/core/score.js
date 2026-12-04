@@ -2,9 +2,11 @@
 // ليس احتمالاً معايراً: معدل الهجرة نفسه يتغير بقوة بين الفترات (0.26% في يونيو 2026، و2.5%–6.7% بعد BOOST).
 //
 // المكونات (من 100):
-//  1. التقدم في المنحنى — 30: احتمال الهجرة يرتفع باطراد مع كمية SOL في المنحنى (Marino et al. 2026).
-//  2. سرعة السيولة — 20: الوصول لمستوى SOL بصفقات أقل أقوى مؤشر على الهجرة (Marino et al. 2026). المقياس = SOL المتراكم
-//     لكل صفقة (بدون المطور)؛ 0.19 SOL لكل صفقة ≈ وسيط المتخرجات (85 SOL في ~457 صفقة). يُحتسب كاملاً بعد 20 SOL.
+//  1. SOL المحبوس في المنحنى — 30: احتمال الهجرة يرتفع باطراد مع SOL المحبوس (Marino et al. 2026)؛ النقاط خطية من 0 إلى 85 SOL،
+//     ويُحسب من نسبة التوكنات المباعة بمعادلة المنحنى (vSol × vTok ثابت).
+//  2. سرعة السيولة — 20: الوصول لمستوى SOL بصفقات أقل أقوى مؤشر على الهجرة (Marino et al. 2026). المقياس = SOL في المنحنى
+//     لكل صفقة (بدون مساهمة المطور)؛ كامل النقاط عند 0.19 SOL لكل صفقة = وسيط المتخرجات (85 SOL في ~457 صفقة)، وصفر عند 0.01.
+//     تُحتسب كاملة بعد 20 SOL.
 //  3. الفوليوم الحقيقي — 20: العملات التي تسيطر عليها البوتات احتمال هجرتها أقل (Marino et al. 2026)، والهجرة المصطنعة
 //     بالمطلعين والحزم أخطر (MemeTrans 2026). المقياس = نسبة الفوليوم الحقيقي في آخر 5 دقائق.
 //  4. شراء المطور عند الإطلاق — 10: أقوى مؤشر منفرد للوصول إلى 20 SOL (Gafarov 2026)؛ النقاط بنسبة معدلات الوصول المنشورة
@@ -13,10 +15,12 @@
 //  6. سلوك المطور — 10: التصريف يقطع المسار (Marino et al. 2026)، وعودة المطور للشراء خلال 10 ثوانٍ إشارة سلبية (Gafarov 2026).
 // المكون غير المتاح يُستبعد ويُعاد التوزيع على الباقي.
 
+import { CURVE } from './doc.js';
+
 export const SCORE = {
   MAX: { progress: 30, velocity: 20, organic: 20, devBuy: 10, name: 10, devBehavior: 10 },
-  VEL_LOW: 0.02,   // SOL لكل صفقة: صفر نقاط
-  VEL_HIGH: 0.3,   // SOL لكل صفقة: كامل النقاط
+  VEL_LOW: 0.01,   // SOL لكل صفقة: صفر نقاط
+  VEL_HIGH: 0.19,  // SOL لكل صفقة: كامل النقاط (وسيط العملات المهاجرة عند Marino et al.)
   VEL_FULL_SOL: 20, // السرعة تُحتسب كاملة بعد هذا القدر من SOL (معلم 20 SOL عند Gafarov)
   DEV_BUY: [[0.5, 2.1], [1, 13.4], [2, 10.6], [4, 17.8], [Infinity, 40.5]], // [حد أعلى للفئة، معدل الوصول إلى 20 SOL %]
   DEV_NONE: 5.3,
@@ -26,6 +30,13 @@ export const SCORE = {
 };
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/** نسبة SOL المحبوس من حد الهجرة (85 SOL) بدلالة نسبة التوكنات المباعة من المنحنى (0–1). */
+export function lockedFrac(p) {
+  const vTok = CURVE.V_TOK0 - CURVE.REAL_TOK0 * clamp(p, 0, 1);
+  const end = CURVE.K / (CURVE.V_TOK0 - CURVE.REAL_TOK0) - CURVE.V_SOL0;
+  return clamp((CURVE.K / vTok - CURVE.V_SOL0) / end, 0, 1);
+}
 
 /** نقاط شراء المطور الأولي بنسبة معدل الوصول إلى 20 SOL في فئته. */
 export function devBuyPoints(solIn, opt = SCORE) {
@@ -41,7 +52,7 @@ export function devBuyPoints(solIn, opt = SCORE) {
  */
 export function migrationScore(f, opt = SCORE) {
   const M = opt.MAX, parts = {};
-  if (f.progress != null) parts.progress = { pts: M.progress * clamp(f.progress, 0, 1), max: M.progress, val: f.progress };
+  if (f.progress != null) { const lf = lockedFrac(f.progress); parts.progress = { pts: M.progress * lf, max: M.progress, val: lf }; }
   if (f.realSol != null && f.trades != null) {
     // SOL الموجود الآن في المنحنى بدون ما وضعه المطور؛ وإن صرّف المطور لا يُضاف ما سحبه (الانهيار يخفض السرعة)
     const sol = Math.max(0, f.realSol - Math.max(0, f.devNetSol || 0));

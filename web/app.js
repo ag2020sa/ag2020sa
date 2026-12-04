@@ -55,7 +55,7 @@ import { createEngine } from './engine.js';
     history: ['—', 'رُصدت بعد إطلاقها: السكور يحتاج سجل صفقاتها كاملاً منذ الإطلاق'],
     amm: ['هاجرت', 'هاجرت إلى PumpSwap'],
   };
-  const SCORE_PARTS = [['progress', 'التقدم'], ['velocity', 'السرعة'], ['organic', 'الحقيقي'], ['devBuy', 'شراء المطور'], ['name', 'الاسم'], ['devBehavior', 'سلوك المطور']];
+  const SCORE_PARTS = [['progress', 'SOL المحبوس'], ['velocity', 'السرعة'], ['organic', 'الحقيقي'], ['devBuy', 'شراء المطور'], ['name', 'الاسم'], ['devBehavior', 'سلوك المطور']];
   const scoreCls = (v) => v >= 70 ? 'up' : v >= 40 ? 'warn' : 'down';
   function scoreCell(r) {
     const s = r.m.score;
@@ -256,8 +256,8 @@ import { createEngine } from './engine.js';
     const db = P.devBehavior ? `باع ${(Math.min(1, P.devBehavior.val) * 100).toFixed(0)}% مما اشتراه${P.devBehavior.rebuy ? ' · عاد للشراء خلال 10ث' : ''}` : '';
     return `<h3>6. السكور (من 100): <span class="num ${scoreCls(s.score)}">${s.score}</span></h3>
       <table class="kv">
-        ${line('progress', 'التقدم في المنحنى', P.progress ? `${(P.progress.val * 100).toFixed(0)}%` : '', 'فرصة الهجرة ترتفع باطراد مع كمية SOL في المنحنى (Marino وآخرون 2026)')}
-        ${line('velocity', 'سرعة السيولة', P.velocity ? `${P.velocity.val.toFixed(3)} SOL لكل صفقة` : '', 'الوصول لمستوى SOL بصفقات أقل أقوى مؤشر على الهجرة؛ 0.19 SOL لكل صفقة ≈ وسيط العملات المهاجرة، وتُحتسب كاملة بعد 20 SOL، بدون صفقات المطور (Marino وآخرون 2026)')}
+        ${line('progress', 'SOL المحبوس في المنحنى', P.progress ? `${(P.progress.val * 85).toFixed(1)} من 85 SOL` : '', 'فرصة الهجرة ترتفع باطراد مع SOL المحبوس في المنحنى (Marino وآخرون 2026)')}
+        ${line('velocity', 'سرعة السيولة', P.velocity ? `${P.velocity.val.toFixed(3)} SOL لكل صفقة` : '', 'الوصول لمستوى SOL بصفقات أقل أقوى مؤشر على الهجرة؛ كامل النقاط عند 0.19 SOL لكل صفقة = وسيط العملات المهاجرة (85 SOL في نحو 457 صفقة)، وتُحتسب كاملة بعد 20 SOL، بدون مساهمة المطور (Marino وآخرون 2026)')}
         ${line('organic', 'الفوليوم الحقيقي 5د', P.organic ? `${(P.organic.val * 100).toFixed(0)}%` : '', 'سيطرة البوتات تخفض فرصة الهجرة (Marino وآخرون 2026)، والهجرة بالمطلعين والحزم مصطنعة (MemeTrans 2026)')}
         ${line('devBuy', 'شراء المطور عند الإطلاق', P.devBuy ? `${P.devBuy.val.toFixed(2)} SOL` : '', 'أقوى مؤشر منفرد للوصول إلى 20 SOL؛ النقاط بنسبة معدل كل فئة، وأعلاها أكثر من 4 SOL (Gafarov 2026)')}
         ${line('name', 'أصالة الاسم', nm, 'الأصلية هاجرت 9.20% مقابل 0.86% للنسخ (Meme Coin Factories 2026)؛ المقارنة بالرمز مع كل ما رصدته الصفحة')}
