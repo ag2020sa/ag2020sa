@@ -30,3 +30,44 @@ test('الأولوية المنخفضة لا تأخذ الرصيد المحجو�
   L.tokens = 3;
   assert.equal(L.ready({ low: true }), true);
 });
+
+// مخزن وهمي يحاكي localStorage المشترك بين نوافذ المتصفح
+const memStore = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), m }; };
+
+test('المشاركة: نافذتان في نفس المتصفح تتقاسمان حداً واحداً (طلب كل 10 ثوانٍ للاثنتين معاً)', async () => {
+  let t = 1_000_000;
+  const store = memStore();
+  const mk = () => new Limiter({ name: 'g', perSec: 1 / 10, burst: 1, baseBackoffMs: 30_000, maxBackoffMs: 300_000, shared: { store, key: 'k' }, now: () => t });
+  const A = mk(), B = mk();
+  assert.equal(A.ready(), true); assert.equal(B.ready(), true);
+  await A.take();
+  assert.equal(B.ready(), false, 'B ينتظر دوره لأن A أرسل للتو');
+  t += 9_999; assert.equal(B.ready(), false);
+  t += 1; assert.equal(B.ready(), true);
+});
+
+test('المشاركة: رفض في نافذة يهدّئ الأخرى، ويبقى بعد إعادة التحميل، والتهدئة تتضاعف من المستوى المشترك', () => {
+  let t = 5_000_000;
+  const store = memStore();
+  const mk = () => new Limiter({ name: 'g', perSec: 1 / 10, burst: 1, baseBackoffMs: 30_000, maxBackoffMs: 300_000, shared: { store, key: 'k' }, now: () => t });
+  const A = mk(), B = mk();
+  A.limited();
+  assert.equal(B.cooling(), true); assert.equal(B.ready(), false);
+  const C = mk(); // إعادة تحميل الصفحة = نسخة جديدة بنفس المخزن
+  assert.equal(C.ready(), false);
+  B.limited(); assert.equal(B.backoff, 60_000, 'تضاعف من 30 ثانية المشتركة');
+  t += 60_001;
+  assert.equal(C.ready(), true);
+  C.ok(); assert.equal(C.info().backoffMs, 30_000, 'النجاح يخفف التهدئة المشتركة');
+});
+
+test('المشاركة: القيم التالفة أو البعيدة جداً في المستقبل تُهمل ولا تجمّد الصفحة', () => {
+  let t = 10_000;
+  const store = memStore();
+  const L = new Limiter({ name: 'g', perSec: 1 / 10, burst: 1, maxBackoffMs: 300_000, shared: { store, key: 'k' }, now: () => t });
+  store.setItem('k', '{bad json');
+  assert.equal(L.ready(), true);
+  store.setItem('k', JSON.stringify({ next: t + 86_400_000, cool: t + 86_400_000, backoff: 1e12 }));
+  assert.equal(L.ready(), true);
+  assert.ok(L.sh().backoff <= 300_000);
+});
