@@ -6,8 +6,8 @@ import { guardedFetch } from '../util/limiter.js';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Backfill {
-  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 5, gapMs = 0 }) {
-    Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs });
+  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 5, gapMs = 0, onAdd = null }) {
+    Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs, onAdd });
     this.status = 'idle'; this.added = 0;
   }
 
@@ -35,8 +35,9 @@ export class Backfill {
           const mint = String(rel.base_token?.data?.id || '').replace(/^solana_/, '');
           if (mint.length < 32 || this.tracker.coins.has(mint)) continue;
           const name = String(a.name || '').split(' / ')[0];
-          this.tracker.addCreate({ mint, name, symbol: '', curve: a.address, t: created }, 'backfill');
+          const coin = this.tracker.addCreate({ mint, name, symbol: '', curve: a.address, t: created }, 'backfill');
           this.added++;
+          this.onAdd?.(coin); // بث الصفقات يغطيها من الآن
         }
         if (older || !(j?.data || []).length) break;
         if (this.gapMs) await sleep(this.gapMs);

@@ -31,7 +31,7 @@ import { createEngine } from './engine.js';
   const KEY_SRC = localKey() ? 'local' : SITE_KEY ? 'site' : 'none';
   const getKey = () => KEY;
   const ORG_WHY = {
-    off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط «الفوليوم الحقيقي: أضف مفتاح» في الشريط العلوي'],
+    off: ['—', 'بث الصفقات غير متاح الآن'],
     pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
     window: ['قريباً', 'سجل صفقاتها مكتمل منذ أقل من 5 دقائق؛ يظهر عند اكتمال نافذة كاملة'],
     amm: ['—', 'بعد التخرج: صفقات PumpSwap غير مغطاة'],
@@ -182,13 +182,13 @@ import { createEngine } from './engine.js';
     const L = s.live || {};
     const ch = (c) => !c ? 'wait' : c.status === 'live' ? 'live' : String(c.status || '').startsWith('error') || c.status === 'no-ack' || c.status === 'closed' ? 'err' : 'wait';
     const tr = L.trades || {};
-    const trDot = !tr.shards ? 'wait' : tr.live === tr.shards ? 'live' : tr.live ? 'wait' : 'err';
+    const trDot = !tr.conns ? 'wait' : tr.live ? 'live' : 'err';
+    const ts = s.tradeStream || {}, cp = ts.complete;
+    const pct = cp == null || (ts.live || 0) + (ts.filled || 0) < 20 ? '' : `<span class="num">${cp >= 0.9995 ? '100' : (cp * 100).toFixed(1)}%</span>`;
     $('#status').innerHTML = [
       `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
-      s.liveTrades
-        ? `<button type="button" class="pill keybtn" title="بث صفقات كل عملة عبر Helius (الفوليوم الحقيقي والصفقات والمشترون) — اضغط لتغيير المفتاح"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></button>`
-        : `<button type="button" class="pill keybtn warnpill" title="الفوليوم الحقيقي يحتاج بث كل صفقة بمحفظتها: أضف مفتاح Helius المجاني"><i class="dot"></i>الفوليوم الحقيقي: أضف مفتاح</button>`,
+      `<button type="button" class="pill keybtn" title="بث واحد مجاني لكل صفقات pump.fun من العقدة العامة (${tr.live ?? 0} من ${tr.conns ?? 0} اتصال حي). النسبة = الصفقات التي وصلت من البث مباشرة (${ts.live ?? 0}) من كل الصفقات المعروفة (${(ts.live || 0) + (ts.filled || 0)})؛ أي صفقة تفوته تُكتشف من تسلسل احتياطي المنحنى وتُجلب من البلوكتشين تلقائياً. اضغط لمفتاح Helius الاختياري"><i class="dot ${trDot}"></i>الصفقات ${pct}</button>`,
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
