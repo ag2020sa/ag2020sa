@@ -31,7 +31,7 @@ import { createEngine } from './engine.js';
   const KEY_SRC = localKey() ? 'local' : SITE_KEY ? 'site' : 'none';
   const getKey = () => KEY;
   const ORG_WHY = {
-    off: ['—', 'بث الصفقات غير متاح الآن'],
+    off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط «الفوليوم الحقيقي: أضف مفتاح» في الشريط العلوي'],
     pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
     window: ['قريباً', 'سجل صفقاتها مكتمل منذ أقل من 5 دقائق؛ يظهر عند اكتمال نافذة كاملة'],
     amm: ['—', 'بعد التخرج: صفقات PumpSwap غير مغطاة'],
@@ -105,7 +105,7 @@ import { createEngine } from './engine.js';
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
     { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: volCell((r) => usd(r.m.vol5)) },
-    { id: 'org', ar: 'الفوليوم الحقيقي 5د', en: 'Real Volume · ▲▼ عن السابقة', key: (r) => r.m.orgVol5, cell: orgCell },
+    { id: 'org', ar: 'الفوليوم الحقيقي 5د', en: getKey() ? 'Real Volume · ▲▼ عن السابقة' : 'يحتاج مفتاح Helius', key: (r) => r.m.orgVol5, cell: orgCell },
     { id: 'acc', ar: 'التسارع', en: 'V5 / V prev5', key: (r) => r.m.acc === 'new' ? Infinity : r.m.acc, cell: (r) => acc(r.m.acc) },
     { id: 'net', ar: 'صافي الشراء 5د', en: 'Net Buy', key: (r) => r.m.netBuy, cell: (r) => r.m.netBuy == null ? NA : `<span class="${r.m.netBuy > 0 ? 'up' : r.m.netBuy < 0 ? 'down' : ''}">${usd(r.m.netBuy)}</span>` },
     { id: 'nbr', ar: 'نسبة صافي الشراء', en: 'Net Buy Ratio', key: (r) => r.m.netBuyRatio, cell: (r) => pct(r.m.netBuyRatio, true) },
@@ -192,13 +192,15 @@ import { createEngine } from './engine.js';
     const L = s.live || {};
     const ch = (c) => !c ? 'wait' : c.status === 'live' ? 'live' : String(c.status || '').startsWith('error') || c.status === 'no-ack' || c.status === 'closed' ? 'err' : 'wait';
     const tr = L.trades || {};
-    const trDot = !tr.conns ? 'wait' : tr.live ? 'live' : 'err';
+    const trDot = !tr.shards ? 'wait' : tr.live === tr.shards ? 'live' : tr.live ? 'wait' : 'err';
     const ts = s.tradeStream || {}, cp = ts.complete;
-    const pct = cp == null || (ts.live || 0) + (ts.filled || 0) < 20 ? '' : `<span class="num">${cp >= 0.9995 ? '100' : (cp * 100).toFixed(1)}%</span>`;
+    const pct = cp == null || (ts.curveOk || 0) + (ts.tail || 0) < 20 ? '' : `<span class="num">${cp >= 0.9995 ? '100' : (cp * 100).toFixed(1)}%</span>`;
     $('#status').innerHTML = [
       `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
-      `<button type="button" class="pill keybtn" title="بث واحد مجاني لكل صفقات pump.fun من العقدة العامة (${tr.live ?? 0} من ${tr.conns ?? 0} اتصال حي). النسبة = الصفقات التي وصلت من البث مباشرة (${ts.live ?? 0}) من كل الصفقات المعروفة (${(ts.live || 0) + (ts.filled || 0)})؛ أي صفقة تفوته تُكتشف من تسلسل احتياطي المنحنى وتُجلب من البلوكتشين تلقائياً. إعادات الاتصال ${tr.reconnects ?? 0} · جلب في الانتظار ${s.fill?.queued ?? 0} · انقطاعات كاملة ${s.checks?.gaps ?? 0}. اضغط لمفتاح Helius الاختياري"><i class="dot ${trDot}"></i>الصفقات ${pct}</button>`,
+      s.liveTrades
+        ? `<button type="button" class="pill keybtn" title="بث صفقات كل عملة عبر Helius (${tr.subs ?? 0} من ${tr.wanted ?? 0} عملة مؤكد، ${tr.live ?? 0} من ${tr.shards ?? 0} اتصال حي). النسبة = تغيّرات المنحنيات التي وصلت صفقتها من البث مباشرة (${ts.curveOk ?? 0} من ${(ts.curveOk || 0) + (ts.tail || 0)})؛ الفائت يُجلب من البلوكتشين تلقائياً، والعملة التي يفوتها بثها يُعاد اشتراكها. إعادات الاتصال ${tr.reconnects ?? 0} · مرفوض أُعيد ${tr.rejectMoves ?? 0} · أعيد لفوات ${tr.missMoves ?? 0} · نُقل من اتصال معطل ${tr.rescued ?? 0} · جلب في الانتظار ${s.fill?.queued ?? 0}. اضغط لتغيير المفتاح"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span> ${pct}</button>`
+        : `<button type="button" class="pill keybtn warnpill" title="الفوليوم الحقيقي يحتاج بث كل صفقة بمحفظتها: أضف مفتاح Helius المجاني"><i class="dot"></i>الفوليوم الحقيقي: أضف مفتاح</button>`,
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
