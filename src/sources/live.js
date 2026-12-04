@@ -149,9 +149,10 @@ class Channel {
 }
 
 export class LiveFeed {
-  constructor({ urls = ['wss://solana-rpc.publicnode.com'], onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log = () => {},
+  constructor({ urls = ['wss://solana-rpc.publicnode.com'], tradeUrls = null, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log = () => {},
     WS = globalThis.WebSocket, ackMs = 5000, trades = true, perShard = 100, maxShards = 6 }) {
-    Object.assign(this, { urls, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log, WS, ackMs, trades, perShard, maxShards });
+    // tradeUrls: مزود مستقل لبث صفقات كل عملة (مثل Helius بمفتاح المستخدم)؛ الإطلاقات والمنحنيات تبقى على urls
+    Object.assign(this, { urls, tradeUrls: tradeUrls || urls, onCreate, onCurve, onTrade, onTradeAck, onTradeGap, onUp, onGap, log, WS, ackMs, trades, perShard, maxShards });
     this.seenSigs = new Set();
     this.creates = 0; this.curveNotes = 0; this.tradeNotes = 0; this.moved = 0;
     // قناتا إطلاقات متطابقتان على اتصالين مستقلين: إذا أغلق المزود أحدهما لا تفوت أي عملة أثناء إعادة الاتصال
@@ -161,8 +162,8 @@ export class LiveFeed {
     this.started = false;
   }
 
-  mk(name, idleMs, ackMs = this.ackMs) {
-    return new Channel({ name, urls: this.urls, WS: this.WS, log: this.log, ackMs, idleMs,
+  mk(name, idleMs, ackMs = this.ackMs, urls = this.urls) {
+    return new Channel({ name, urls, WS: this.WS, log: this.log, ackMs, idleMs,
       onUp: (t) => this.onUp?.(name, t),
       onDown: (from, to) => {
         this.onGap?.(name, from, to);
@@ -189,6 +190,7 @@ export class LiveFeed {
     const sh = this.shardOf.get(curve);
     if (!sh) return;
     const now = Date.now();
+    if (now - sh.lastMsgAt < 30_000) return; // الاتصال يوصل صفقات: الفائت يُستكمل لعملته فقط بدون قطع البقية
     sh.misses = (sh.misses || []).filter((t) => now - t < 60_000);
     sh.misses.push(now);
     if (sh.misses.length >= 3) { sh.misses = []; sh.restart('missed'); }
@@ -215,7 +217,7 @@ export class LiveFeed {
     for (const x of this.shards) if (x !== avoid && x.want.size < this.perShard && (!sh || x.want.size < sh.want.size)) sh = x;
     if (!sh) {
       if (this.shards.length >= this.maxShards) return false;
-      sh = this.mk('trades' + this.shards.length, 0);
+      sh = this.mk('trades' + this.shards.length, 0, this.ackMs, this.tradeUrls);
       this.shards.push(sh);
       sh.start();
     }

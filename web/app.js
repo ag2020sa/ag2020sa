@@ -8,6 +8,25 @@ import { createEngine } from './engine.js';
   const PENDING = '<span class="mute" title="DexScreener يفهرس العملة عادة خلال دقيقة من إطلاقها">يُفهرس…</span>';
   const waitingVol = (r) => r.m.volSrc !== 'live' && !r.m.dexAt && Date.now() - r.createdAt < 3 * 60_000;
   const volCell = (fmt) => (r) => (waitingVol(r) ? PENDING : fmt(r));
+  const KEY_LS = 'mi.heliusKey';
+  const getKey = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch { return ''; } };
+  const ORG_WHY = {
+    off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط «الفوليوم الحقيقي: أضف مفتاح» في الشريط العلوي'],
+    pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
+    window: ['قريباً', 'سجل صفقاتها مكتمل منذ أقل من 5 دقائق؛ يظهر عند اكتمال نافذة كاملة'],
+    amm: ['—', 'بعد التخرج: صفقات PumpSwap غير مغطاة'],
+  };
+  // الفوليوم الحقيقي 5د: بعد استبعاد الصفقات المشبوهة، ونسبته من الفوليوم الكلي
+  function orgCell(r) {
+    const m = r.m;
+    if (isNum(m.orgVol5)) {
+      const p = isNum(m.orgPct) ? Math.round(m.orgPct * 100) : null;
+      const cls = p == null ? '' : p >= 80 ? 'up' : p < 50 ? 'down' : 'warn';
+      return `${usd(m.orgVol5)}${p == null ? '' : ` <span class="num orgp ${cls}" title="نسبة الفوليوم غير المصنف كمشبوه">${p}%</span>`}`;
+    }
+    const w = ORG_WHY[m.orgWhy] || ['—', ''];
+    return `<span class="mute" title="${esc(w[1])}">${w[0]}</span>`;
+  }
 
   const usd = (v) => {
     if (!isNum(v)) return NA;
@@ -36,6 +55,7 @@ import { createEngine } from './engine.js';
     { id: 'liq', ar: 'السيولة الحقيقية', en: 'Liquidity', key: (r) => r.m.liq, cell: (r) => usd(r.m.liq) },
     { id: 'liqMc', ar: 'السيولة / القيمة', en: 'Liq / MC', key: (r) => r.m.liqMc, cell: (r) => pct(r.m.liqMc) },
     { id: 'vol5', ar: 'فوليوم 5د', en: 'm5 Volume', key: (r) => r.m.vol5, cell: volCell((r) => usd(r.m.vol5)) },
+    { id: 'org', ar: 'الفوليوم الحقيقي 5د', en: getKey() ? 'Real Volume' : 'يحتاج مفتاح Helius', key: (r) => r.m.orgVol5, cell: orgCell },
     { id: 'acc', ar: 'التسارع', en: 'V5 / V prev5', key: (r) => r.m.acc === 'new' ? Infinity : r.m.acc, cell: (r) => acc(r.m.acc) },
     { id: 'net', ar: 'صافي الشراء 5د', en: 'Net Buy', key: (r) => r.m.netBuy, cell: (r) => r.m.netBuy == null ? NA : `<span class="${r.m.netBuy > 0 ? 'up' : r.m.netBuy < 0 ? 'down' : ''}">${usd(r.m.netBuy)}</span>` },
     { id: 'nbr', ar: 'نسبة صافي الشراء', en: 'Net Buy Ratio', key: (r) => r.m.netBuyRatio, cell: (r) => pct(r.m.netBuyRatio, true) },
@@ -126,7 +146,9 @@ import { createEngine } from './engine.js';
     $('#status').innerHTML = [
       `<span class="pill" title="بث سولانا المباشر (اتصالان): كل إطلاق على pump.fun لحظة حدوثه"><i class="dot ${[ch(L.creates), ch(L.creates2)].includes('live') ? 'live' : ch(L.creates)}"></i>الإطلاقات</span>`,
       `<span class="pill" title="بث سولانا المباشر: احتياطي كل منحنى ربط بعد كل تغيير (السيولة والقيمة السوقية)"><i class="dot ${ch(L.curves)}"></i>المنحنيات</span>`,
-      s.liveTrades ? `<span class="pill" title="بث سولانا المباشر: كل صفقة لكل عملة (الفوليوم والصفقات والمشترون)"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></span>` : '',
+      s.liveTrades
+        ? `<button type="button" class="pill keybtn" title="بث صفقات كل عملة عبر Helius (الفوليوم الحقيقي والصفقات والمشترون) — اضغط لتغيير المفتاح"><i class="dot ${trDot}"></i>الصفقات <span class="num">${tr.subs ?? 0}</span></button>`
+        : `<button type="button" class="pill keybtn warnpill" title="الفوليوم الحقيقي يحتاج بث كل صفقة بمحفظتها: أضف مفتاح Helius المجاني"><i class="dot"></i>الفوليوم الحقيقي: أضف مفتاح</button>`,
       s.backfill === 'running' ? `<span class="pill"><i class="dot wait"></i>جلب ما قبل الفتح…</span>` : '',
       `<span class="pill" title="إطلاقات رصدها البلوكتشين منذ فتح الصفحة / منها ما استُرد لأنه لم يصل من البث"><i class="dot ${s.chain === 'live' ? 'live' : s.chain === 'disabled' ? '' : String(s.chain).startsWith('error') ? 'err' : 'wait'}"></i>اكتمال: <span class="num">${s.chainCreates} / ${s.chainRecovered}</span></span>`,
       `<span class="pill"><i class="dot ${d(s.dex, s.dexAt)}"></i>DexScreener</span>`,
@@ -134,6 +156,31 @@ import { createEngine } from './engine.js';
       `<span class="pill">SOL ${isNum(s.solUsd) ? `<span class="num">$${s.solUsd.toFixed(2)}</span>` : '—'}</span>`,
       `<span class="pill">مفتوحة منذ ${age(now - s.startedAt)}</span>`,
     ].join('');
+  }
+
+  // القسم 5: الفوليوم الحقيقي — تفصيل المستبعد حسب القاعدة
+  function orgSection(r, m) {
+    const o = m.org;
+    if (!o) {
+      const w = ORG_WHY[m.orgWhy] || ['—', 'غير متاح'];
+      return `<h3>5. الفوليوم الحقيقي (بعد استبعاد المشبوه)</h3><p class="note">${w[1] || 'غير متاح لهذه العملة الآن.'}</p>`;
+    }
+    const u = (x) => usd(x * o.usd);
+    const rule = (k, name, how) => o.byRule[k] > 0 ? row(name, `${u(o.byRule[k])} <span class="mute num">${pct(o.byRule[k] / o.sol)}</span>`, how) : '';
+    return `<h3>5. الفوليوم الحقيقي (بعد استبعاد المشبوه)</h3>
+      <table class="kv">
+        ${row('الفوليوم الكلي 5د', u(o.sol), `${int(o.trades)} صفقة من ${int(o.wallets)} محفظة`)}
+        ${row('الفوليوم الحقيقي 5د', `${u(o.orgSol)} <span class="mute num">${pct(o.sol ? o.orgSol / o.sol : null)}</span>`, 'غير مصنف كمشبوه')}
+        ${rule('atomic', 'شراء وبيع في نفس المعاملة', 'نفس المحفظة (WT1 — Meme Coin Factories, CCS 2026)')}
+        ${rule('atomicMulti', 'شراء وبيع متطابق بمحفظتين في نفس المعاملة', 'المعاملة الواحدة يوقّعها الطرفان → نفس الجهة')}
+        ${rule('fastRoundTrip', 'ذهاب وعودة خلال 5 ثوانٍ', 'نفس المحفظة ونفس الكمية والسعر (WT2 — CCS 2026)، ويشمل بوتات الساندويتش')}
+        ${rule('repeatPairs', 'أزواج شراء/بيع متكررة', '3 أزواج متطابقة أو أكثر بفرق أقل من 1% (Chainalysis 2025)')}
+        ${rule('zeroRisk', 'محفظة صفرية المخاطرة', 'مجموع شرائها ≈ مجموع بيعها (±2%) — Midsummer 2025 وBitquery 2026')}
+        ${row('محافظ مشبوهة', `${int(o.flaggedWallets)} من ${int(o.wallets)}`)}
+        ${row('تركّز الفوليوم في أكبر 5 محافظ', pct(o.top5Share), 'كلما ارتفع زادت أهمية معرفة من يصنع الفوليوم')}
+        ${row('صافي الشراء العضوي', usd(m.orgNetBuy), 'الشراء غير المشبوه − البيع غير المشبوه')}
+      </table>
+      <p class="note">كل صفقة مصنفة من بياناتها على البلوكتشين (المحفظة والاتجاه والكمية والمعاملة والوقت). عدم تصنيف صفقة كمشبوهة لا يثبت أنها عضوية: المحافظ المختلفة التي يمولها مصدر واحد وتتداول في معاملات منفصلة (Sybil) لا تُكشف هنا لأنها تحتاج تتبع تمويل كل محفظة.</p>`;
   }
 
   function liqSrcText(m) {
@@ -215,8 +262,12 @@ import { createEngine } from './engine.js';
         ${row('Net Buy', m.netBuy == null ? NA : usd(m.netBuy), 'Buy − Sell')}
         ${row('Net Buy Ratio', pct(m.netBuyRatio, true), 'Net Buy / Volume 5m')}
         ${row('Volume Acceleration', acc(m.acc), 'Volume 5m / Previous 5m Volume')}
-        ${row('Suspected Volume Share / Adjusted Volume', '<span class="mute">غير مطبّق</span>', 'يتطلب تحليل المحافظ (القسم 3–4) — متوقف بطلبك')}
+        ${row('Suspected Volume Share', isNum(m.orgPct) ? pct(1 - m.orgPct) : NA, 'من تصنيف كل صفقة (القسم 5)')}
+        ${row('Adjusted Volume', isNum(m.orgVol5) ? usd(m.orgVol5) : NA, 'Volume 5m بعد استبعاد المشبوه')}
+        ${row('Adjusted Volume / Liquidity', isNum(m.orgVol5) && isNum(m.liq) && m.liq > 0 ? times(m.orgVol5 / m.liq) : NA)}
+        ${row('Adjusted Net Buy', isNum(m.orgNetBuy) ? usd(m.orgNetBuy) : NA, 'Adjusted BuyVol − Adjusted SellVol')}
       </table>
+      ${orgSection(r, m)}
       ${m.volSrc === 'live'
         ? `<p class="note">الفوليوم والصفقات والمشترون وصافي الشراء محسوبة من صفقات البلوكتشين نفسها (حدث TradeEvent لكل صفقة) لحظة حدوثها: الشراء = مجموع مبالغ الشراء، البيع = مجموع مبالغ البيع، خلال آخر 5 دقائق. سجل صفقات هذه العملة كامل ${m.tradeCov != null && m.tradeCov <= r.createdAt ? 'منذ إطلاقها' : 'منذ ' + age(Date.now() - m.tradeCov) + ' (قبل ذلك من DexScreener)'} · صفقات معروفة: ${int(r.tradesKnown)}.</p>`
         : `<p class="note">صافي الشراء = تغيّر احتياطي SOL الحقيقي خلال آخر 5 دقائق (من البلوكتشين)، ثم: الشراء = (الفوليوم + الصافي) ÷ 2، البيع = (الفوليوم − الصافي) ÷ 2.${m.flowNote ? ' (تم ضبط الصافي ليبقى ضمن الفوليوم بسبب فرق توقيت المصادر.)' : ''}</p>
@@ -247,8 +298,24 @@ import { createEngine } from './engine.js';
   $('#close').addEventListener('click', closeDetail);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetail(); });
 
+  // مفتاح Helius: يلصقه المستخدم بنفسه، ويُحفظ في متصفحه فقط
+  const dlg = $('#keydlg');
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.keybtn')) return;
+    $('#keyin').value = '';
+    $('#keyrm').hidden = !getKey();
+    dlg.showModal();
+  });
+  dlg.addEventListener('close', () => {
+    const v = dlg.returnValue, k = $('#keyin').value.trim();
+    try {
+      if (v === 'save' && k) { localStorage.setItem(KEY_LS, k); location.reload(); }
+      else if (v === 'remove') { localStorage.removeItem(KEY_LS); location.reload(); }
+    } catch {}
+  });
+
   renderHead();
-  const engine = createEngine();
+  const engine = createEngine({ tradeKey: getKey() });
   engine.start();
   window.MI = { snapshot: () => engine.snapshot(), detail: (m) => engine.detail(m), trades: (m) => engine.trades(m) }; // للتحقق الآلي فقط
   const tick = () => {

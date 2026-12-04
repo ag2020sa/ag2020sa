@@ -56,8 +56,24 @@
   </div>
 </aside>
 
+<dialog class="dlg" id="keydlg">
+  <form method="dialog">
+    <h3>مفتاح Helius للفوليوم الحقيقي</h3>
+    <p>الفوليوم الحقيقي يُحسب من كل صفقة بمحفظتها، ويحتاج بث صفقات موثوقاً. أنشئ حساباً مجانياً في
+      <a href="https://dashboard.helius.dev" target="_blank" rel="noopener">dashboard.helius.dev</a>
+      وانسخ مفتاح API والصقه هنا. يُحفظ في متصفحك فقط، ويُستخدم للاتصال بـ Helius فقط.</p>
+    <input id="keyin" type="password" autocomplete="off" spellcheck="false" placeholder="الصق المفتاح هنا" dir="ltr">
+    <p class="small">للأمان: من لوحة Helius قيّد المفتاح بالنطاق <span dir="ltr">ag2020sa.github.io</span>.</p>
+    <div class="dlg-btns">
+      <button class="btn pri" value="save">حفظ وتشغيل</button>
+      <button class="btn" value="remove" id="keyrm">حذف المفتاح</button>
+      <button class="btn" value="cancel" formnovalidate>إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
 <footer class="foot">
-  تعمل الصفحة كاملة داخل متصفحك وتتصل مباشرة بمصادر مجانية: PumpPortal (الإطلاق والتخرّج) · البلوكتشين عبر RPC عام (اكتمال الإطلاقات) · DexScreener (السعر، الفوليوم، الصفقات) · GeckoTerminal (المشترون الفريدون والعملات قبل فتح الصفحة) · Coinbase (سعر SOL).
+  تعمل الصفحة كاملة داخل متصفحك وتتصل مباشرة بمصادر مجانية: PumpPortal (الإطلاق والتخرّج) · البلوكتشين عبر RPC عام (اكتمال الإطلاقات) · DexScreener (السعر، الفوليوم، الصفقات) · GeckoTerminal (المشترون الفريدون والعملات قبل فتح الصفحة) · Coinbase (سعر SOL) · Helius (بث كل صفقة للفوليوم الحقيقي، بمفتاحك المجاني).
   التتبع يبدأ عند فتح الصفحة ويتوقف عند إغلاقها. الأرقام ليست توصية استثمارية.
 </footer>
 <script type="module" src="./web/app.js"></script>
