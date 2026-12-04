@@ -1,0 +1,31 @@
+name: trade-probe
+# فحص مصادر البث المجانية من داخل المتصفح: الاكتمال والتأخير واستهلاك البيانات لكل مزود (دقيقتان ونصف)
+on:
+  workflow_dispatch:
+  push:
+    branches: [meme-intelligence]
+    paths: ['tools/trade-probe.mjs', '.github/workflows/trade-probe.yml']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright-core@1.49.1
+      - name: Trade completeness probe (180s)
+        env:
+          TEST_SECONDS: '180'
+        run: node tools/trade-probe.mjs
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verify/trade-probe.* || true
+          git commit -m "نتيجة فحص جدوى الفوليوم الحقيقي [skip ci]" || echo "no changes"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" || echo "push failed"
