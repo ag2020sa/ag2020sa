@@ -1,0 +1,67 @@
+{
+  "ranAt": "2026-12-04T01:20:25.246Z",
+  "seconds": 180,
+  "coins": 120,
+  "acked": 85,
+  "subErrors": 0,
+  "noAck": 35,
+  "ackDelaySec": {
+    "median": 0.074,
+    "max": 42.468
+  },
+  "notifications": {
+    "ok": 66,
+    "withEvent": 66,
+    "noEvent": 0,
+    "truncated": 0,
+    "failed": 0
+  },
+  "kbPerSec": 7.1,
+  "conns": [
+    {
+      "name": "creates",
+      "opened": true,
+      "closes": [],
+      "kb": 1082
+    },
+    {
+      "name": "t0",
+      "opened": true,
+      "closes": [],
+      "kb": 25
+    },
+    {
+      "name": "t1",
+      "opened": true,
+      "closes": [],
+      "kb": 178
+    }
+  ],
+  "groundTruth": {
+    "coins": 2,
+    "chainTrades": 35,
+    "gotWithEvent": 32,
+    "gotNoEventCpiOnly": 0,
+    "gotNoEventOther": 0,
+    "notNotified": 3,
+    "notifiedNotTrade": 0,
+    "notNotifiedCpiOnly": 0,
+    "details": [
+      {
+        "coin": "BcJt7u",
+        "sigs": 32,
+        "missing": 3,
+        "cpiOnly": 0
+      },
+      {
+        "coin": "GcTdGt",
+        "sigs": 3,
+        "missing": 0,
+        "cpiOnly": 0
+      }
+    ],
+    "completenessPct": 91.43
+  },
+  "noEventIx": [],
+  "samplesNoEvent": []
+}
