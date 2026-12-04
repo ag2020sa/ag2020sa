@@ -11,7 +11,7 @@ import { createEngine } from './engine.js';
   const KEY_LS = 'mi.heliusKey';
   const getKey = () => { try { return localStorage.getItem(KEY_LS) || ''; } catch { return ''; } };
   const ORG_WHY = {
-    off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط "الفوليوم الحقيقي" في الشريط العلوي'],
+    off: ['—', 'يحتاج مفتاح Helius المجاني: اضغط «الفوليوم الحقيقي: أضف مفتاح» في الشريط العلوي'],
     pending: ['يُجمع…', 'تُجمع صفقات العملة من البلوكتشين (ثوانٍ)'],
     window: ['قريباً', 'سجل صفقاتها مكتمل منذ أقل من 5 دقائق؛ يظهر عند اكتمال نافذة كاملة'],
     amm: ['—', 'بعد التخرج: صفقات PumpSwap غير مغطاة'],
@@ -25,7 +25,7 @@ import { createEngine } from './engine.js';
       return `${usd(m.orgVol5)}${p == null ? '' : ` <span class="num orgp ${cls}" title="نسبة الفوليوم غير المصنف كمشبوه">${p}%</span>`}`;
     }
     const w = ORG_WHY[m.orgWhy] || ['—', ''];
-    return `<span class="mute" title="${w[1]}">${w[0]}</span>`;
+    return `<span class="mute" title="${esc(w[1])}">${w[0]}</span>`;
   }
 
   const usd = (v) => {
