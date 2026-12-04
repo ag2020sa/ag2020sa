@@ -6,6 +6,7 @@ import { WIN_MS, CURVE, docRelations } from './doc.js';
 import { organicWindow } from './organic.js';
 import { findRings } from './rings.js';
 import { migrationScore, NameRegistry } from './score.js';
+import { bondingCurveOf } from '../solana/pda.js';
 
 const SNAP_KEEP_MS = 15 * 60 * 1000;
 const SNAP_TOL_MS = 45 * 1000;
@@ -28,6 +29,13 @@ export class Tracker {
 
   /** إضافة عملة جديدة من حدث إنشاء (عدة مصادر محتملة؛ الأول يفوز والبقية تؤكد وتكمل الناقص). */
   addCreate(c, source) {
+    // عنوان منحنى الربط يُشتق من عنوان العملة نفسه (PDA) ولا نعتمد على ما يرسله المصدر:
+    // رُصدت مصادر خارجية ترسل أحياناً عنواناً آخر (محفظة)، فتفسد قراءة المنحنى ورابط Axiom وطلبات GeckoTerminal.
+    const pda = bondingCurveOf(c.mint);
+    if (pda) {
+      if (c.curve && c.curve !== pda) this.stats.curveFixed = (this.stats.curveFixed || 0) + 1;
+      c = { ...c, curve: pda };
+    }
     let coin = this.coins.get(c.mint);
     if (coin) {
       coin.confirmedBy.add(source);

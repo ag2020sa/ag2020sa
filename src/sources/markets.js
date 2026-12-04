@@ -4,6 +4,8 @@
 // - Coinbase: سعر SOL بالدولار.
 // كل العملات تمر بالدور حسب أقدم تحديث (بدون عينات ولا اختيار عشوائي).
 
+import { guardedFetch, LIMITS } from '../util/limiter.js';
+
 const num = (x) => { const n = Number(x); return Number.isFinite(n) ? n : null; };
 
 export function parseDexPairs(arr, mints) {
@@ -38,7 +40,7 @@ export function parseDexPairs(arr, mints) {
 }
 
 export class Markets {
-  constructor({ tracker, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), dexEveryMs = 2000, gtEveryMs = 4000 }) {
+  constructor({ tracker, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), dexEveryMs = 2000, gtEveryMs = 10_000 }) {
     Object.assign(this, { tracker, log, fetch: fetchImpl, dexEveryMs, gtEveryMs });
     this.status = { dex: 'idle', gt: 'idle', sol: 'idle' };
     this.lastOk = { dex: null, gt: null, sol: null };
@@ -53,12 +55,12 @@ export class Markets {
     if (gt) this.startGt();
   }
 
-  startGt() { this.loop(() => this.gtTick(), this.gtEveryMs); } // ≈ 23 طلباً/دقيقة (حد GeckoTerminal 30 طلباً/دقيقة)
+  startGt() { this.loop(() => this.gtTick(), this.gtEveryMs); } // 6 طلبات/دقيقة كحد أقصى (حد GeckoTerminal بدون مفتاح ≈ 10/دقيقة)
 
   stop() { this.timers.forEach(clearTimeout); }
 
   async getJson(url) {
-    const r = await this.fetch(url, { headers: { accept: 'application/json' } });
+    const r = await guardedFetch(this.fetch, url, { headers: { accept: 'application/json' } });
     if (r.status === 429) throw new Error('429');
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
@@ -95,11 +97,17 @@ export class Markets {
 
   async gtTick() {
     const now = Date.now();
-    if (now < (this.gtPauseUntil || 0)) return; // تهدئة بعد رفض/حد طلبات
-    const due = this.tracker.queue('gt', (c) => c.pair && c.dex && (c.dex.vol5 > 0 || !c.gt) && now - Math.max(c.gt?.at || 0, c._gtTry || 0) >= 20_000).slice(0, 30);
+    if (now < (this.gtPauseUntil || 0) || !LIMITS.gecko.ready()) return; // تهدئة بعد رفض/حد طلبات: لا نرسل ولا ننتظر
+    // GeckoTerminal يُستخدم فقط لما لا يغطيه بث الصفقات (المشترون الفريدون بعد التخرج، أو بدون مفتاح):
+    // العملات المغطاة ببث كل صفقة يُحسب مشتروها من الصفقات نفسها.
+    const tradesOn = !!this.tracker.tradesOn;
+    const need = (c) => !tradesOn || c.phase === 'amm' || c.tradeCov == null;
+    const seen = new Set(), dup = new Set();
+    for (const c of this.tracker.coins.values()) if (c.pair) { if (seen.has(c.pair)) dup.add(c.pair); seen.add(c.pair); }
+    const due = this.tracker.queue('gt', (c) => c.pair && !dup.has(c.pair) && c.dex && need(c) && (c.dex.vol5 > 0 || !c.gt) && now - Math.max(c.gt?.at || 0, c._gtTry || 0) >= 20_000).slice(0, 30);
     if (!due.length) return;
     try {
-      const j = await this.getJson('https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/' + due.map((c) => c.pair).join(','));
+      const j = await this.getJson('https://api.geckoterminal.com/api/v2/networks/solana/pools/multi/' + [...new Set(due.map((c) => c.pair))].join(','));
       const byPool = new Map();
       for (const p of j?.data || []) byPool.set(p?.attributes?.address, p.attributes);
       for (const c of due) {

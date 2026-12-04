@@ -1,10 +1,12 @@
 // عند فتح الصفحة: جلب العملات التي انطلقت قبل الفتح مباشرة (أحدث مجمعات pump.fun في GeckoTerminal)،
 // حتى لا تبدأ القائمة فارغة. العملات التي تنطلق بعد الفتح تأتي من البث لحظياً.
 
+import { guardedFetch } from '../util/limiter.js';
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export class Backfill {
-  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 10, gapMs = 3500 }) {
+  constructor({ tracker, fetchImpl = (...a) => globalThis.fetch(...a), windowMs = 20 * 60_000, maxPages = 5, gapMs = 0 }) {
     Object.assign(this, { tracker, fetch: fetchImpl, windowMs, maxPages, gapMs });
     this.status = 'idle'; this.added = 0;
   }
@@ -17,10 +19,11 @@ export class Backfill {
         let j = null;
         for (let attempt = 0; attempt < 3 && !j; attempt++) {
           try {
-            const r = await this.fetch(`https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=${page}`, { headers: { accept: 'application/json' } });
+            // الحد المشترك ينظم المسافة بين الصفحات ويهدّئ بعد أي رفض (كل طلب مرفوض يُحسب على الحد أيضاً)
+            const r = await guardedFetch(this.fetch, `https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=dex,base_token&page=${page}`, { headers: { accept: 'application/json' } });
             if (!r.ok) throw new Error('HTTP ' + r.status);
             j = await r.json();
-          } catch (e) { if (attempt === 2) throw e; await sleep(15_000); } // غالباً حد الطلبات: ننتظر ونعيد
+          } catch (e) { if (attempt === 2) throw e; }
         }
         let older = false;
         for (const p of j?.data || []) {
@@ -36,7 +39,7 @@ export class Backfill {
           this.added++;
         }
         if (older || !(j?.data || []).length) break;
-        await sleep(this.gapMs);
+        if (this.gapMs) await sleep(this.gapMs);
       }
       this.status = 'done';
     } catch (e) {

@@ -4,6 +4,7 @@
 // كل معاملة تُفك من سجلاتها (أحداث TradeEvent) وتضاف بنفس مفتاحها، فلا تتكرر صفقة وصلت من البث.
 
 import { decodeLogs } from '../solana/decode.js';
+import { guardedFetch, limiterFor } from '../util/limiter.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -18,8 +19,11 @@ export class TradeFill {
   async rpc(method, params) {
     let last;
     for (const url of this.rpcUrls) {
+      // مزود في تهدئة بعد رفض (429) ويوجد بديل: نتخطاه بدل الانتظار
+      const lim = limiterFor(url);
+      if (lim && lim.cooling() && url !== this.rpcUrls[this.rpcUrls.length - 1]) continue;
       try {
-        const r = await this.fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+        const r = await guardedFetch(this.fetch, url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json();
         if (j.error) throw new Error(j.error.message || 'rpc error');

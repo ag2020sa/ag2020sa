@@ -4,6 +4,7 @@
 
 import { PUMP_MINT_AUTHORITY } from '../solana/programs.js';
 import { decodeLogs } from '../solana/decode.js';
+import { guardedFetch } from '../util/limiter.js';
 
 export class ChainCreates {
   constructor({ rpcUrls, onCreate, isKnownSig, log = () => {}, fetchImpl = (...a) => globalThis.fetch(...a), intervalMs = 6_000, graceMs = 3_000, startAt = Date.now() }) {
@@ -16,7 +17,7 @@ export class ChainCreates {
     let last;
     for (const url of this.rpcUrls) {
       try {
-        const r = await this.fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
+        const r = await guardedFetch(this.fetch, url, { method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json();

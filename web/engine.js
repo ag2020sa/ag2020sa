@@ -13,8 +13,10 @@ import { LiveFeed } from '../src/sources/live.js';
 import { TradeFill } from '../src/sources/tradefill.js';
 import { FundingResolver } from '../src/sources/funding.js';
 import { NameRegistry } from '../src/core/score.js';
+import { LIMITS } from '../src/util/limiter.js';
 
-const RPCS = ['https://solana-rpc.publicnode.com', 'https://api.mainnet-beta.solana.com'];
+// العقدة العامة فقط: api.mainnet-beta.solana.com ترفض طلبات المتصفح (403) فكانت تضيف أخطاء بلا فائدة
+const RPCS = ['https://solana-rpc.publicnode.com'];
 const WSS = ['wss://solana-rpc.publicnode.com'];
 const IDLE_UNWATCH_MS = 10 * 60_000; // عملة بلا أي نشاط 10 دقائق: نوقف بث صفقاتها، ويعود تلقائياً عند أول تغيّر في منحناها
 // بث صفقات كل عملة يحتاج مزوداً موثوقاً: العقدة العامة المجانية لا توصلها كاملة (قياس 4 ديسمبر من جهاز المستخدم:
@@ -167,6 +169,7 @@ export function createEngine({ retainMin = 120, rpcUrls = RPCS, wsUrls = WSS, li
   const status = () => ({
     live: feed ? feed.status() : null, liveTrades: !!feed && TRADES, liveCreates: feed?.creates ?? 0, curvesLiveSince: tracker.curvesLiveSince,
     fill: fill.info(), checks: { ...checks }, trades: tracker.stats.trades, funding: funding ? funding.info() : null,
+    limits: { publicnode: LIMITS.publicnode.info(), gecko: LIMITS.gecko.info() }, curveFixed: tracker.stats.curveFixed || 0,
     pumpportal: pp.status, ppLastMsgAt: pp.lastMsgAt, ppPools: pp.pools, ppOtherSample: pp.otherSample,
     chain: chain.status, chainCreates: chain.total, chainRecovered: chain.recovered, curves: curves.status, curveReads: curves.reads, curveErrors: curves.errors,
     backfill: backfill.status, backfilled: backfill.added,
